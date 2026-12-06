@@ -2,23 +2,44 @@ name: Prueba Render MP4
 
 on:
   workflow_dispatch:
+    inputs:
+      titulo:
+        description: "Título del vídeo"
+        required: false
+        default: "TestShort"
+        type: string
+      guion:
+        description: "Guion o texto"
+        required: false
+        default: ""
+        type: string
 
 jobs:
-  render:
+  renderizar:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
-          node-version: '20'
-      - name: Instalar Remotion
+          node-version: "20"
+
+      - name: Guardar datos de entrada
+        run: |
+          mkdir -p out
+          printf "%s\n" "${{ inputs.guion }}" > out/guion.txt
+
+      - name: Instalar dependencias y Remotion
         run: |
           npm install
           npx remotion browser ensure
-      - name: Renderizar MP4 de 5 segundos
+
+      - name: Renderizar MP4 con Remotion
         run: |
-          mkdir -p out
           npx remotion render src/index.tsx TestShort out/prueba_dev_al_grano.mp4
+
       - name: Subir MP4 listo para descargar
         uses: actions/upload-artifact@v4
         with:
