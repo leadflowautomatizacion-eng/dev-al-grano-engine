@@ -29,6 +29,7 @@ jobs:
       - name: Guardar datos de entrada
         run: |
           mkdir -p out
+          printf "%s\n" "${{ inputs.titulo }}" > out/titulo.txt
           printf "%s\n" "${{ inputs.guion }}" > out/guion.txt
 
       - name: Instalar dependencias y Remotion
@@ -38,7 +39,7 @@ jobs:
 
       - name: Renderizar MP4 con Remotion
         run: |
-          npx remotion render src/index.tsx TestShort out/prueba_dev_al_grano.mp4
+          npx remotion render src/index.tsx TestShort out/prueba_dev_al_grano.mp4 --props="{\"titulo\":\"${{ inputs.titulo }}\",\"guion\":\"${{ inputs.guion }}\"}"
 
       - name: Subir MP4 listo para descargar
         uses: actions/upload-artifact@v4
