@@ -133,7 +133,17 @@ def elegir_clave(texto: str, clave: str | None, dic: dict[str, str]) -> tuple[st
     from generar_niveles_audio import terminos_en
     if clave and len(clave) <= 24 and re.search(re.escape(clave), texto, re.I):
         return clave, None
-    candidatos = terminos_en(texto, dic)
+    candidatos = []
+    if clave:                     # clave larga o desajustada: primer trozo de ella que sí está en el texto
+        for trozo in re.split(r"[,;:.]|\s+[-–—]\s+", clave):
+            for w in [trozo.strip()] + trozo.split():
+                w = w.strip(".,;:!?¿¡ ")
+                if 2 < len(w) <= 24 and re.search(r"(?<!\w)" + re.escape(w) + r"(?!\w)", texto, re.I):
+                    candidatos.append(w)
+                    break
+            if candidatos:
+                break
+    candidatos = candidatos or terminos_en(texto, dic)
     if not candidatos:
         caps = [w.strip(".,;:!?¿¡") for w in texto.split()[1:] if w[:1].isupper() and len(w.strip(".,;:!?")) > 2]
         candidatos = caps or sorted((w.strip(".,;:!?¿¡") for w in texto.split()), key=len, reverse=True)[:1]
