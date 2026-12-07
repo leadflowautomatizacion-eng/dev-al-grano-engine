@@ -41,8 +41,22 @@ Verificar siempre:
 
 **Entregar solo con `QA: OK`**, tras corregir cualquier fallo.
 
-## 7. Pipeline
+## 7. Autocorrección (por defecto, sin órdenes)
+Cada guion subido a `episodios/` pasa por `pipeline.py`, que se corrige solo:
+- **Limpieza** (`autofix.py`): quita emojis, URLs, markdown y comillas tipográficas.
+- **Palabras clave**: si falta, no aparece en el texto o es demasiado larga, elige otra válida.
+- **Fonética automática**: los términos en inglés que no están en el diccionario se adaptan solos.
+  - Siglas deletreadas: `RTX` → «erre te equis».
+  - Reglas inglés→español: `Ghostty` → «gosti», `Qwen4` → «cuen 4».
+  - Se guardan en `diccionario_fonetico.json` → `terminos_auto`. Para corregir una, cópiala a `terminos`: lo manual manda.
+- **Reintentos** (hasta 3):
+  - Si el Short sale de 30–50 s, ajusta la velocidad de la voz (de -10 % a +25 %).
+  - Si hay solapes en pantalla, acorta los subtítulos.
+- **Al terminar con `QA: OK`**, el bot hace commit del diccionario aprendido y del guion limpio.
+
+## 8. Pipeline
 ```bash
+python pipeline.py episodios/<ep>.json --guardar          # TODO en uno: autofix + voz + render + QA + reintentos
 python generar_niveles_audio.py episodios/<ep>.json        # voz + audio_levels.json + timeline.json
 python render_video.py episodios/<ep>.json                 # Playwright + FFmpeg a 60 fps
 python qa_check.py episodios/<ep>.json                     # QA: OK / QA: FAIL
@@ -59,7 +73,7 @@ En la nube: workflow **Render Dev Al Grano** (`.github/workflows/render.yml`) �
 - Fallbacks sin trucos anti-bot: búsqueda pública → `YOUTUBE_API_KEY` (oficial) → `YT_COOKIES` (tu cuenta) → solo datos de búsqueda.
 - **Nunca copiar cifras del vídeo original**: reproducir la prueba y usar números propios.
 
-## 8. Formato de guion (`episodios/*.json`)
+## 9. Formato de guion (`episodios/*.json`)
 ```json
 {
   "id": "ep001",
