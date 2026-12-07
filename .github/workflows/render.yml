@@ -1,0 +1,117 @@
+name: Render Dev Al Grano
+
+on:
+  workflow_dispatch:
+    inputs:
+      episodio:
+        description: "Guion a renderizar (ruta en episodios/)"
+        required: true
+        default: "episodios/ejemplo_short.json"
+        type: string
+      max_seg:
+        description: "Solo los primeros N segundos (0 = completo, para pruebas rápidas)"
+        required: false
+        default: "0"
+        type: string
+  push:
+    paths:
+      - "episodios/*.json"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-${{ github.ref }}-${{ inputs.episodio || github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  preparar:
+    runs-on: ubuntu-latest
+    outputs:
+      episodios: ${{ steps.lista.outputs.episodios }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detectar guiones a renderizar
+        id: lista
+        env:
+          EP_INPUT: ${{ inputs.episodio }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            files="$EP_INPUT"
+          elif [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            files=$(git ls-files 'episodios/*.json')
+          else
+            files=$(git diff --name-only --diff-filter=AM "$BEFORE" "${{ github.sha }}" -- 'episodios/*.json')
+          fi
+          json=$(printf '%s\n' $files | grep -E '^episodios/[^/]+\.json$' | jq -R . | jq -sc .)
+          echo "Guiones: $json"
+          echo "episodios=$json" >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: preparar
+    if: needs.preparar.outputs.episodios != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        episodio: ${{ fromJson(needs.preparar.outputs.episodios) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar FFmpeg y fuentes
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-inter fonts-jetbrains-mono fonts-noto-color-emoji jq
+          ffmpeg -version | head -1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias Python y Playwright Chromium
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: ID del episodio
+        id: ep
+        run: echo "id=$(jq -r .id '${{ matrix.episodio }}')" >> "$GITHUB_OUTPUT"
+
+      - name: 1 · Voz edge-tts + audio_levels.json (60 fps, 20 bandas + rms)
+        run: python generar_niveles_audio.py "${{ matrix.episodio }}"
+
+      - name: 2 · Render Playwright + FFmpeg (60 fps)
+        env:
+          MAX_SEG: ${{ inputs.max_seg || '0' }}
+        run: python render_video.py "${{ matrix.episodio }}" --workers 4 --max-seg "$MAX_SEG"
+
+      - name: 3 · QA automático
+        if: ${{ (inputs.max_seg || '0') == '0' }}
+        run: set -o pipefail; python qa_check.py "${{ matrix.episodio }}" | tee "build/${{ steps.ep.outputs.id }}/qa.txt"
+
+      - name: Subir MP4 (Artifact descargable)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.ep.outputs.id }}-mp4
+          path: build/${{ steps.ep.outputs.id }}/${{ steps.ep.outputs.id }}.mp4
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Subir datos de render y QA
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.ep.outputs.id }}-datos
+          path: |
+            build/${{ steps.ep.outputs.id }}/audio_levels.json
+            build/${{ steps.ep.outputs.id }}/timeline.json
+            build/${{ steps.ep.outputs.id }}/tts_text.json
+            build/${{ steps.ep.outputs.id }}/qa_report.json
+            build/${{ steps.ep.outputs.id }}/qa.txt
+          if-no-files-found: ignore

@@ -1,0 +1,16 @@
+{
+  "id": "ejemplo_short",
+  "formato": "short",
+  "titulo": "Docker en local: 0 $ al mes",
+  "voz": "es-ES-AlvaroNeural",
+  "velocidad": "+5%",
+  "fonetica": {},
+  "escenas": [
+    { "texto": "Estás pagando un servidor en la Cloud para algo que tu portátil hace gratis.", "clave": "Cloud" },
+    { "texto": "Con Docker y un solo archivo de Docker Compose levantas tu propio stack en menos de un minuto.", "clave": "Docker" },
+    { "texto": "Lo he medido con un Benchmark real: misma app, cero euros al mes y latencia más baja.", "clave": "Benchmark" },
+    { "texto": "Y si le sumas Ollama, tienes un LLM en local sin pagar ni un Prompt a nadie.", "clave": "Ollama" },
+    { "texto": "Todo Open Source, todo desde la CLI y sin trampas.", "clave": "Open Source" },
+    { "texto": "En el vídeo largo te enseño la configuración completa paso a paso. Te espero allí.", "clave": "vídeo largo" }
+  ]
+}
