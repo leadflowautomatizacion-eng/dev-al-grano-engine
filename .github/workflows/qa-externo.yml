@@ -1,0 +1,84 @@
+name: QA de vídeo externo
+
+on:
+  push:
+    paths:
+      - "revisar/**.mp4"
+  workflow_dispatch:
+    inputs:
+      video:
+        description: "Ruta del vídeo en el repo (p. ej. revisar/mi_short.mp4)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  preparar:
+    runs-on: ubuntu-latest
+    outputs:
+      videos: ${{ steps.lista.outputs.videos }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: true
+      - id: lista
+        env:
+          VIDEO: ${{ inputs.video }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            files="$VIDEO"
+          elif [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            files=$(git ls-files 'revisar/*.mp4')
+          else
+            files=$(git diff --name-only --diff-filter=AM "$BEFORE" "${{ github.sha }}" -- 'revisar/*.mp4')
+          fi
+          echo "videos=$(printf '%s\n' $files | grep -E '\.mp4$' | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+
+  qa:
+    needs: preparar
+    if: needs.preparar.outputs.videos != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        video: ${{ fromJson(needs.preparar.outputs.videos) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar FFmpeg, OCR y Pillow
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg tesseract-ocr tesseract-ocr-spa
+          pip install pillow numpy
+      - name: QA
+        id: qa
+        run: |
+          set -o pipefail
+          v="${{ matrix.video }}"
+          base="${v%.*}"
+          subs=""
+          for ext in json srt vtt txt; do [ -f "$base.$ext" ] && subs="--subs $base.$ext" && break; done
+          echo "nombre=$(basename "$base")" >> "$GITHUB_OUTPUT"
+          python scripts/qa_video.py "$v" $subs | tee qa.txt
+      - name: Resumen
+        if: always()
+        run: |
+          { echo "### QA · ${{ matrix.video }}"; echo '```'; cat qa.txt 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Subir hoja de fotogramas e informe
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-${{ steps.qa.outputs.nombre }}
+          path: |
+            qa_frames/
+            qa.txt
+          if-no-files-found: ignore

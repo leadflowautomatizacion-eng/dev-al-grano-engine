@@ -16,6 +16,7 @@ import argparse
 import json
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -189,7 +190,18 @@ def main() -> None:
     if timeline.get("tts_mock"):
         AVISOS.append("audio generado con --tts-mock (no publicable)")
 
+    def qa_extra() -> None:
+        print("[5] Salud de imagen/audio y coherencia de moneda (scripts/qa_video.py)")
+        sys.path.insert(0, str(Path(__file__).resolve().parent / "scripts"))
+        import qa_video
+        qa_video.FALLOS, qa_video.AVISOS = FALLOS, AVISOS      # comparte la lista de fallos
+        if video.exists():
+            qa_video.check_ffmpeg_health(video)
+        texto = "\n".join([ep.get("titulo", "")] + [e["texto"] for e in ep["escenas"]])
+        qa_video.check_text_and_currency(texto, "guion + título")
+
     for paso in (lambda: qa_texto(ep, build, timeline),
+                 qa_extra,
                  lambda: qa_video(video, timeline, timeline["formato"]),
                  lambda: qa_dom(build, timeline, args.muestras),
                  lambda: qa_niveles(build, video, timeline)):

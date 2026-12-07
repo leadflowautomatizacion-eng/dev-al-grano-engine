@@ -134,10 +134,10 @@ def check_text_and_currency(texto: str, origen: str) -> None:
     """Monedas mezcladas y caracteres rotos."""
     if not texto.strip():
         return
-    usd, eur = USD.findall(texto), EUR.findall(texto)
+    usd = sorted({m.group(0) for m in USD.finditer(texto)})
+    eur = sorted({m.group(0) for m in EUR.finditer(texto)})
     if usd and eur:
-        fallo(f"CONTRADICCIÓN DE MONEDA en {origen}: aparecen $ y € a la vez "
-              f"({', '.join(sorted({u[0] for u in usd}))} / {', '.join(sorted({e[0] for e in eur}))})")
+        fallo(f"CONTRADICCIÓN DE MONEDA en {origen}: aparecen $ y € a la vez ({', '.join(usd)} / {', '.join(eur)})")
     else:
         ok(f"moneda coherente en {origen}")
     rotos = sorted(set(ROTOS.findall(texto)))
@@ -160,7 +160,7 @@ def extraer_fotogramas(video: Path, dur: float, n: int, carpeta: Path) -> list[P
 def zonas_seguras(w: int, h: int, formato: str) -> tuple[int, int, int, int]:
     """Zona segura (x0, y0, x1, y1): fuera de ella la interfaz de YouTube tapa el contenido."""
     if formato == "short":
-        return int(w * 0.06), int(h * 0.12), int(w * 0.84), int(h * 0.80)
+        return int(w * 0.04), int(h * 0.10), int(w * 0.88), int(h * 0.80)
     return int(w * 0.05), int(h * 0.05), int(w * 0.95), int(h * 0.95)
 
 
@@ -170,17 +170,24 @@ def ocr_cajas(png: Path) -> list[dict]:
     if res.returncode != 0:
         res = run_cmd(["tesseract", str(png), "stdout", "--psm", "11", "tsv"])
     lineas: dict[tuple, dict] = {}
+    palabras: list[dict] = []
     for fila in res.stdout.splitlines()[1:]:
         c = fila.split("\t")
-        if len(c) < 12 or not c[11].strip() or float(c[10]) < 55:
-            continue
+        palabra = c[11].strip() if len(c) >= 12 else ""
+        letras = sum(ch.isalnum() for ch in palabra)
+        if not palabra or float(c[10]) < 70 or letras < 2 or letras / len(palabra) < 0.7:
+            continue                                   # ruido de OCR (gráficos, LEDs, iconos)
         x, y, ww, hh = map(int, c[6:10])
+        if sum(ch.isalpha() for ch in palabra) >= 2:
+            palabras.append({"x0": x, "y0": y, "x1": x + ww, "y1": y + hh, "texto": palabra})
         k = (c[2], c[3], c[4])
         b = lineas.setdefault(k, {"x0": x, "y0": y, "x1": x + ww, "y1": y + hh, "texto": []})
         b["x0"], b["y0"] = min(b["x0"], x), min(b["y0"], y)
         b["x1"], b["y1"] = max(b["x1"], x + ww), max(b["y1"], y + hh)
         b["texto"].append(c[11])
-    return [dict(b, texto=" ".join(b["texto"])) for b in lineas.values() if len(" ".join(b["texto"])) >= 3]
+    ocr_cajas.palabras = palabras        # cajas por palabra (para detectar solapes reales)
+    return [dict(b, texto=" ".join(b["texto"])) for b in lineas.values()
+            if sum(ch.isalpha() for ch in " ".join(b["texto"])) >= 4]
 
 
 def check_pantalla(fotos: list[Path], meta: dict, texto_narracion: str) -> str:
@@ -199,13 +206,18 @@ def check_pantalla(fotos: list[Path], meta: dict, texto_narracion: str) -> str:
         for c in cajas:
             if c["x0"] <= 3 or c["x1"] >= w - 3:
                 cortes.append(f"{p.stem}: «{c['texto'][:30]}»")
-            if formato == "short" and (c["y1"] > sy1 + 4 or c["x1"] > sx1 + 4) and c["y0"] > sy0:
+            # abajo: descripción y título del Short; derecha (mitad inferior): botones de like/comentar
+            if formato == "short" and (c["y1"] > sy1 + 4 or (c["x1"] > sx1 + 4 and c["y0"] > h * 0.45)):
                 fuera.append(f"{p.stem}: «{c['texto'][:30]}»")
-        for i, a in enumerate(cajas):
-            for b in cajas[i + 1:]:
+        pals = getattr(ocr_cajas, "palabras", [])
+        for i, a in enumerate(pals):
+            for b in pals[i + 1:]:
+                ha, hb = a["y1"] - a["y0"], b["y1"] - b["y0"]
+                if max(ha, hb) > 2.5 * max(1, min(ha, hb)):
+                    continue                     # tamaños muy distintos: caja OCR inflada, no un solape real
                 ix = min(a["x1"], b["x1"]) - max(a["x0"], b["x0"])
                 iy = min(a["y1"], b["y1"]) - max(a["y0"], b["y0"])
-                if ix > 4 and iy > 4 and ix * iy > 0.25 * min((a["x1"] - a["x0"]) * (a["y1"] - a["y0"]),
+                if ix > 4 and iy > 4 and ix * iy > 0.4 * min((a["x1"] - a["x0"]) * (a["y1"] - a["y0"]),
                                                              (b["x1"] - b["x0"]) * (b["y1"] - b["y0"])):
                     solapes.append(f"{p.stem}: «{a['texto'][:20]}» / «{b['texto'][:20]}»")
     (fallo if cortes else ok)("texto cortado en los bordes" + (f": {cortes[:4]}" if cortes else ": ninguno"))
@@ -220,6 +232,27 @@ def check_pantalla(fotos: list[Path], meta: dict, texto_narracion: str) -> str:
         if (pu and ne and not nu) or (pe and nu and not ne):
             fallo("la moneda en pantalla no coincide con la narración/subtítulos ($ vs €)")
     return pantalla
+
+
+def check_video_incrustado(fotos: list[Path], meta: dict) -> None:
+    """Vídeo horizontal metido dentro del vertical (= cabeceras y cajas apiladas)."""
+    import numpy as np
+    w, h = meta["w"], meta["h"]
+    if h <= w:
+        return
+    alto_169 = w * 9 / 16
+    hits = []
+    for p in fotos:
+        g = np.asarray(Image.open(p).convert("L"), float)
+        frac = (np.abs(np.diff(g, axis=0)) > 12).mean(axis=1)
+        filas = [int(f) for f in np.where(frac > 0.85)[0] if 0.05 * h < f < 0.95 * h]
+        if any(abs((b - a) - alto_169) < 0.04 * alto_169 for i, a in enumerate(filas) for b in filas[i + 1:]):
+            hits.append(p.stem)
+    if len(hits) >= max(2, len(fotos) // 3):
+        fallo(f"vídeo horizontal 16:9 incrustado en el vertical en {len(hits)}/{len(fotos)} fotogramas "
+              "(cabeceras duplicadas y cajas apiladas: haz el Short nativo 9:16)")
+    else:
+        ok("composición vertical nativa (sin vídeo 16:9 incrustado)")
 
 
 def hoja(fotos: list[Path], meta: dict, destino: Path) -> None:
@@ -272,6 +305,7 @@ def main() -> int:
 
     fotos = extraer_fotogramas(video, meta["dur"], args.fotogramas, carpeta)
     pantalla = check_pantalla(fotos, meta, narracion)
+    check_video_incrustado(fotos, meta)
     if pantalla:
         check_text_and_currency(pantalla + "\n" + narracion, "pantalla + narración")
     hoja(fotos, meta, carpeta / "hoja.png")

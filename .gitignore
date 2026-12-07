@@ -5,3 +5,4 @@ __pycache__/
 node_modules/
 out/
 cookies*.txt
+qa_frames/

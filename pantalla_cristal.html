@@ -111,6 +111,8 @@
   body.short #cab{flex-direction:column;align-items:flex-start}
   body.short #titulo{text-align:left;white-space:normal;font-size:calc(30*var(--u))}
   body.short #eq{height:calc(260*var(--u));gap:calc(7*var(--u))}
+  /* Short: subtítulos por encima del ecualizador, fuera de la franja inferior que tapa la interfaz de YouTube */
+  body.short #panel{grid-template-rows:auto 1fr auto auto;grid-template-areas:"cab" "escena" "subs" "eq"}
 </style>
 </head>
 <body>

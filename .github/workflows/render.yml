@@ -66,7 +66,7 @@ jobs:
       - name: Instalar FFmpeg y fuentes
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-inter fonts-jetbrains-mono fonts-noto-color-emoji jq
+          sudo apt-get install -y -qq ffmpeg fonts-inter fonts-jetbrains-mono fonts-noto-color-emoji jq tesseract-ocr tesseract-ocr-spa
           ffmpeg -version | head -1
 
       - uses: actions/setup-python@v5
@@ -91,6 +91,15 @@ jobs:
           python pipeline.py "${{ matrix.episodio }}" --guardar --intentos 3 --workers 4 \
             | tee "build/${{ steps.ep.outputs.id }}.log"
           cp "build/${{ steps.ep.outputs.id }}.log" "build/${{ steps.ep.outputs.id }}/qa.txt"
+
+      - name: QA de pantalla con OCR (textos cortados, cajas solapadas, vídeo incrustado, moneda)
+        if: ${{ (inputs.max_seg || '0') == '0' }}
+        run: |
+          set -o pipefail
+          id="${{ steps.ep.outputs.id }}"
+          python scripts/qa_video.py "build/$id/$id.mp4" --subs "build/$id/episodio_corregido.json" \
+            | tee -a "build/$id/qa.txt"
+          cp "qa_frames/$id/hoja.png" "build/$id/hoja_qa.png" 2>/dev/null || true
 
       - name: Prueba rápida (solo los primeros segundos, sin QA)
         if: ${{ (inputs.max_seg || '0') != '0' }}
@@ -151,4 +160,5 @@ jobs:
             build/${{ steps.ep.outputs.id }}/autofix.json
             build/${{ steps.ep.outputs.id }}/pipeline.json
             build/${{ steps.ep.outputs.id }}/episodio_corregido.json
+            build/${{ steps.ep.outputs.id }}/hoja_qa.png
           if-no-files-found: ignore
