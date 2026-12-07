@@ -87,6 +87,7 @@ jobs:
         if: ${{ (inputs.max_seg || '0') == '0' }}
         run: |
           set -o pipefail
+          mkdir -p build
           python pipeline.py "${{ matrix.episodio }}" --guardar --intentos 3 --workers 4 \
             | tee "build/${{ steps.ep.outputs.id }}.log"
           cp "build/${{ steps.ep.outputs.id }}.log" "build/${{ steps.ep.outputs.id }}/qa.txt"
