@@ -54,7 +54,9 @@ def _worker(idx: int, ini: int, fin: int, build: str, timeline: dict, seg: str, 
         fps = timeline["fps"]
         ff = subprocess.Popen(
             ["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framerate", str(fps), "-c:v", "mjpeg",
-             "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p",
+             "-i", "-", "-vf", "scale=in_range=pc:out_range=tv,format=yuv420p", "-color_range", "tv",
+             "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+             "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p",
              "-r", str(fps), "-g", str(fps * 2), "-tune", "animation", seg],
             stdin=subprocess.PIPE)
         with sync_playwright() as pw:
