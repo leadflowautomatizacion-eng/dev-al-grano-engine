@@ -69,5 +69,15 @@
     "YouTube": "Yutub",
     "Shorts": "Shorts",
     "Short": "Short"
+  },
+  "terminos_auto": {
+    "DeepSeek": "dip sik",
+    "Ghostty": "gosti",
+    "Jellyfin": "yellifin",
+    "MCP": "eme ce pe",
+    "Nextcloud": "nextclaud",
+    "Qwen4": "cuen 4",
+    "RAG": "erre a ge",
+    "RTX": "erre te equis"
   }
 }
