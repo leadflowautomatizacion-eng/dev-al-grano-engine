@@ -4,18 +4,21 @@ QA automático para CUALQUIER vídeo (también los hechos fuera de este repo).
 Requisitos: ffmpeg, ffprobe, pillow. Opcional: tesseract-ocr (+ tesseract-ocr-spa) para leer el texto en pantalla.
 
 Uso:
-  python3 scripts/qa_video.py <video.mp4> [--subs subs.srt|guion.json|texto.txt] [--formato short|largo]
+  python3 scripts/qa_video.py <video.mp4> [--subs a.srt b.json c.tsx ...] [--formato short|largo]
 Salida:
+  qa_frames/*.png                   fotogramas cada 2 s + frame_000_first.png con guías: rectángulo rojo
+                                    del 5 % y, en Shorts, línea amarilla al 78 % (empieza la UI de YouTube)
   qa_frames/<video>/hoja.png        hoja de fotogramas con zonas seguras dibujadas
   qa_frames/<video>/informe.json    fallos y avisos
   Última línea: "QA: OK" (exit 0) o "QA: FAIL" (exit 1)
 
 Comprueba:
-  1. Formato    : resolución (1080x1920 Short / 1920x1080 largo), 60 fps, audio 44,1/48 kHz,
+  1. Formato    : resolución (1080x1920 Short / 1920x1080 largo), 30 o 60 fps constantes, audio 44,1/48 kHz,
                   duración (Short 30–50 s).
   2. Salud      : pantallas negras (>0,3 s), fotogramas congelados (>1,5 s), silencios (>2 s),
                   picos de audio saturados.
-  3. Texto      : monedas mezcladas ($ y €), caracteres rotos (Ã, â€, �), guion vs pantalla.
+  3. Texto      : monedas mezcladas ($ y €), caracteres rotos (Ã, â€, �, □), URLs de curl sin "/",
+                  guion vs pantalla. Acepta .srt/.vtt/.json/.txt y código .tsx/.ts/.jsx (lee sus textos).
   4. Pantalla   : (con OCR) textos cortados en los bordes, cajas de texto solapadas, texto
                   fuera de la zona segura de Shorts y monedas en pantalla vs narración.
 """
@@ -37,7 +40,8 @@ AVISOS: list[str] = []
 
 USD = re.compile(r"(\$|\bUSD\b|d[óo]lar(es)?\b)", re.I)
 EUR = re.compile(r"(€|\bEUR\b|\beuros?\b)", re.I)
-ROTOS = re.compile(r"(Ã[\x80-\xBF¡-ÿ]|â€|Â[ -¿]|�|\?\?\?)")
+ROTOS = re.compile(r"(Ã[\x80-\xBF¡-ÿ]|â€|Â[ -¿]|�|□|\?\?\?)")
+CURL_SIN_BARRA = re.compile(r"curl\s+[^\s]+\.(?:ai|com|io|sh)[a-zA-Z0-9_-]+\.sh")
 
 
 def run_cmd(cmd: list[str]) -> subprocess.CompletedProcess:
@@ -74,7 +78,12 @@ def check_formato(video: Path, formato: str | None) -> dict:
     (ok if (w, h) == esperado else fallo)(f"resolución {w}x{h}" + ("" if (w, h) == esperado else f" (debe ser {esperado[0]}x{esperado[1]})"))
     n, d = map(int, v["r_frame_rate"].split("/"))
     fps = n / d if d else 0
-    (ok if abs(fps - 60) < 0.01 else fallo)(f"{fps:g} fps" + ("" if abs(fps - 60) < 0.01 else " (debe ser 60 fps)"))
+    fps_ok = any(abs(fps - f) < 0.01 for f in (30, 60))
+    (ok if fps_ok else fallo)(f"{fps:g} fps" + ("" if fps_ok else " (debe ser 30 o 60 fps constantes)"))
+    if v.get("avg_frame_rate") and v["avg_frame_rate"] != v["r_frame_rate"]:
+        an, ad = map(int, v["avg_frame_rate"].split("/"))
+        if ad and abs(an / ad - fps) > 0.5:
+            fallo(f"fps variables (media {an / ad:.2f} frente a {fps:g})")
     if v.get("pix_fmt") != "yuv420p":
         aviso(f"pix_fmt {v.get('pix_fmt')} (YouTube recomienda yuv420p)")
     if not a:
@@ -110,7 +119,9 @@ def check_ffmpeg_health(video: Path) -> None:
         aviso(f"silencios >2 s en {', '.join(f'{float(t):.1f}s' for t in silen)}")
     else:
         ok("sin silencios largos")
-    picos = [float(x) for x in re.findall(r"Peak level dB: ([-\d.]+)", err)]
+    picos = [float(x) for x in re.findall(r"Peak level dB: (-?\d+(?:\.\d+)?)", err)]
+    if "Peak level dB: -inf" in err and not picos:
+        fallo("audio completamente mudo (pista sin sonido: falta la voz)")
     if picos and max(picos) > -0.1:
         aviso(f"audio al límite de saturación (pico {max(picos):.1f} dBFS)")
 
@@ -125,9 +136,28 @@ def leer_texto(ruta: Path) -> str:
             return "\n".join(partes)
         except json.JSONDecodeError:
             pass
+    if ruta.suffix in (".tsx", ".ts", ".jsx", ".js"):
+        return texto_de_codigo(raw)
     if ruta.suffix in (".srt", ".vtt"):
         raw = re.sub(r"^\d+\s*$|^[\d:,.]+ --> [\d:,.]+.*$|^WEBVTT.*$", "", raw, flags=re.M)
     return raw
+
+
+def texto_de_codigo(raw: str) -> str:
+    """Textos visibles de un componente: literales de cadena y texto JSX (sin código ni ${...})."""
+    raw = re.sub(r"//[^\n]*|/\*.*?\*/", " ", raw, flags=re.S)
+    partes = []
+    for m in re.finditer(r'"((?:[^"\\\n]|\\.)*)"|\'((?:[^\'\\\n]|\\.)*)\'|`((?:[^`\\]|\\.)*)`', raw):
+        t = next(g for g in m.groups() if g is not None)
+        t = re.sub(r"\$\{[^}]*\}", " ", t)
+        if re.search(r"[A-Za-zÀ-ÿ0-9€$]", t) and not re.fullmatch(r"[\w./@#:-]*", t.strip() or "x"):
+            partes.append(t)
+        elif re.search(r"[€$]", t):
+            partes.append(t)
+    for m in re.finditer(r">([^<>{}]+)<", raw):
+        if re.search(r"[A-Za-zÀ-ÿ]", m.group(1)):
+            partes.append(m.group(1).strip())
+    return "\n".join(partes)
 
 
 def check_text_and_currency(texto: str, origen: str) -> None:
@@ -142,6 +172,8 @@ def check_text_and_currency(texto: str, origen: str) -> None:
         ok(f"moneda coherente en {origen}")
     rotos = sorted(set(ROTOS.findall(texto)))
     (fallo if rotos else ok)(f"caracteres rotos en {origen}" + (f": {rotos[:5]}" if rotos else ": ninguno"))
+    for m in CURL_SIN_BARRA.finditer(texto):
+        fallo(f"POSIBLE TYPO EN URL/COMANDO en {origen}: «{m.group(0)}» (¿falta una «/»?)")
 
 # ----------------------------------------------------------------------------- 4. pantalla
 
@@ -160,7 +192,7 @@ def extraer_fotogramas(video: Path, dur: float, n: int, carpeta: Path) -> list[P
 def zonas_seguras(w: int, h: int, formato: str) -> tuple[int, int, int, int]:
     """Zona segura (x0, y0, x1, y1): fuera de ella la interfaz de YouTube tapa el contenido."""
     if formato == "short":
-        return int(w * 0.04), int(h * 0.10), int(w * 0.88), int(h * 0.80)
+        return int(w * 0.05), int(h * 0.10), int(w * 0.88), int(h * 0.78)
     return int(w * 0.05), int(h * 0.05), int(w * 0.95), int(h * 0.95)
 
 
@@ -274,12 +306,35 @@ def hoja(fotos: list[Path], meta: dict, destino: Path) -> None:
         lienzo.paste(im, ((i % cols) * tw, (i // cols) * th))
     lienzo.save(destino)
 
+def fotogramas_con_guias(video: Path, cada: float = 2.0) -> int:
+    """qa_frames/*.png: un fotograma cada `cada` s + el frame 0 exacto, con la guía roja del 5 % y,
+    en vertical, la línea amarilla al 78 % (donde empieza la interfaz de YouTube Shorts)."""
+    QA_DIR.mkdir(exist_ok=True)
+    for viejo in QA_DIR.glob("*.png"):
+        viejo.unlink()
+    run_cmd(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-vf", f"fps=1/{cada}",
+             str(QA_DIR / "frame_%03d.png")])
+    run_cmd(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-frames:v", "1",
+             str(QA_DIR / "frame_000_first.png")])
+    fotos = sorted(QA_DIR.glob("*.png"))
+    for p in fotos:
+        with Image.open(p) as im:
+            im = im.convert("RGB")
+            d = ImageDraw.Draw(im)
+            w, h = im.size
+            mx, my = int(w * 0.05), int(h * 0.05)
+            d.rectangle([mx, my, w - mx, h - my], outline="red", width=3)
+            if h > w:
+                d.line([0, int(h * 0.78), w, int(h * 0.78)], fill="yellow", width=2)
+            im.save(p)
+    return len(fotos)
+
 # ----------------------------------------------------------------------------- main
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("video")
-    ap.add_argument("--subs", help="subtítulos .srt/.vtt, guion .json o texto .txt")
+    ap.add_argument("--subs", nargs="*", default=[], help="subtítulos .srt/.vtt, guion .json, texto .txt o código .tsx")
     ap.add_argument("--formato", choices=["short", "largo"])
     ap.add_argument("--fotogramas", type=int, default=18)
     args = ap.parse_args()
@@ -297,10 +352,17 @@ def main() -> int:
     check_ffmpeg_health(video)
 
     print("[3] Texto")
-    narracion = leer_texto(Path(args.subs)) if args.subs else ""
-    if narracion:
-        check_text_and_currency(narracion, Path(args.subs).name)
-    else:
+    textos = []
+    for sub in args.subs:
+        ps = Path(sub)
+        if not ps.exists():
+            aviso(f"no existe {sub}")
+            continue
+        t = leer_texto(ps)
+        check_text_and_currency(t, ps.name)
+        textos.append(t)
+    narracion = "\n".join(textos)
+    if not args.subs:
         aviso("sin --subs: no se revisa el texto de la narración")
 
     fotos = extraer_fotogramas(video, meta["dur"], args.fotogramas, carpeta)
@@ -309,6 +371,8 @@ def main() -> int:
     if pantalla:
         check_text_and_currency(pantalla + "\n" + narracion, "pantalla + narración")
     hoja(fotos, meta, carpeta / "hoja.png")
+    n = fotogramas_con_guias(video)
+    print(f"  · {n} fotogramas con guías (rojo 5 %, amarillo 78 %) en {QA_DIR}/*.png: revísalos uno a uno")
     (carpeta / "informe.json").write_text(json.dumps({"video": str(video), "meta": meta, "fallos": FALLOS,
                                                       "avisos": AVISOS}, ensure_ascii=False, indent=1),
                                           encoding="utf-8")

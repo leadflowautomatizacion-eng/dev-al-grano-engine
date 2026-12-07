@@ -85,3 +85,24 @@ En la nube: workflow **Render Dev Al Grano** (`.github/workflows/render.yml`) �
   "escenas": [ { "texto": "…", "clave": "Docker" } ]
 }
 ```
+
+## 10. Reglas de calidad de vídeo y control de errores (QA) — Remotion / FFmpeg
+
+### 10.1 Estándares de renderizado
+- Resolución: 1920x1080 (horizontal) o 1080x1920 (Shorts/Reels) a 30/60 fps constantes.
+- Códec de vídeo: `h264` (`libx264`) con `--crf=18` y `--pixel-format=yuv420p`.
+- Códec de audio: `aac` a `192k` o superior, normalizado a `-14 LUFS`.
+- Prohibido usar `requestAnimationFrame` o animaciones CSS no deterministas en Remotion; todo debe depender de `useCurrentFrame()`.
+
+### 10.2 Protocolo obligatorio de verificación (NO entregar sin pasar esto)
+Después de generar cualquier vídeo, ejecuta:
+`python3 scripts/qa_video.py <ruta_video.mp4> --subs <archivos_subtitulos_o_tsx>`
+
+Abre e inspecciona visualmente las imágenes generadas en `qa_frames/*.png` con tu herramienta de lectura de archivos y verifica:
+1. **Márgenes seguros (guía roja del 5 %):** ningún texto, etiqueta, cifra de gráfica ni barra puede tocar o cruzar el rectángulo rojo ni cortarse por el borde.
+2. **Sin caracteres rotos (`[]` / `□`):** prohibido usar emojis del sistema que fallen al renderizar; usa siempre iconos SVG inline.
+3. **Moneda unificada:** nunca mezclar `$` / USD y `€` / EUR en el mismo vídeo (titular, gráficos y subtítulos deben usar la misma divisa).
+4. **Comandos y nombres técnicos limpios:** verifica barras `/` en URLs/comandos `curl` y nombres técnicos bien escritos (`Node.js 22`, etc.).
+5. **Shorts (9:16):** el `frame 0` debe estar ya cargado visualmente (sin pantallas vacías ni intros lentas de logo), sin logos duplicados y dejando libre de texto crítico de `1500px` a `1920px` (UI de YouTube Shorts).
+
+Si falla cualquier punto técnico o visual, corrige el código, vuelve a renderizar y repite el QA hasta que salga limpio.
