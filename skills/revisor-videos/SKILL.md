@@ -1,6 +1,6 @@
 ---
 name: revisor-videos
-description: Revisa y corrige vídeos de YouTube (Shorts y largos) antes de entregarlos. Úsala SIEMPRE que crees, renderices o exportes un vídeo (Remotion, HTML + Playwright, ffmpeg, MoviePy o cualquier otro método) y siempre que el usuario suba un .mp4 para revisar, corregir o "arreglar errores". Detecta textos cortados o solapados, cajas encima de otras, caracteres que no se ven (cuadraditos), monedas mezcladas ($ y €), mala pronunciación de términos técnicos en inglés, fps, audio y duración, y aplica las correcciones sin cambiar el diseño.
+description: Revisa y corrige vídeos de YouTube al crearlos o al subir un .mp4: textos cortados o solapados, moneda mezclada, pronunciación de términos en inglés, fps, audio y duración.
 ---
 
 # Revisor de vídeos
