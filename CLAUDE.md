@@ -51,6 +51,14 @@ python radar_viral.py --dias 7                             # ideas: vídeos reci
 Salida en `build/<id>/` (`audio.wav`, `audio_levels.json`, `timeline.json`, `<id>.mp4`).
 En la nube: workflow **Render Dev Al Grano** (`.github/workflows/render.yml`) → Artifact `.mp4`.
 
+### Radar viral (`radar_viral.py`)
+- Automático cada **lunes 06:17 UTC** (`.github/workflows/radar.yml`) o manual desde Actions.
+- Busca vídeos **en inglés** de la semana dentro de los 4 pilares, ordenados por visitas.
+- Filtra por nicho y detecta **temas calientes** (mismo producto en ≥3 canales).
+- Guarda `radar/<fecha>/radar.json` y `RADAR.md` en `main`. Las transcripciones van solo en el Artifact.
+- Fallbacks sin trucos anti-bot: búsqueda pública → `YOUTUBE_API_KEY` (oficial) → `YT_COOKIES` (tu cuenta) → solo datos de búsqueda.
+- **Nunca copiar cifras del vídeo original**: reproducir la prueba y usar números propios.
+
 ## 8. Formato de guion (`episodios/*.json`)
 ```json
 {

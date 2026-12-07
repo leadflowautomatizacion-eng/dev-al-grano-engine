@@ -1,6 +1,7 @@
 build/
-radar/
+radar/*/transcripciones/
 __pycache__/
 *.pyc
 node_modules/
 out/
+cookies*.txt
