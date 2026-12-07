@@ -90,8 +90,8 @@ def qa_video(video: Path, timeline: dict, formato: str) -> float:
     check((v["width"], v["height"]) == (w, h), f"resolución {w}x{h}", f"resolución {v['width']}x{v['height']} ≠ {w}x{h}")
     num, den = map(int, v["r_frame_rate"].split("/"))
     anum, aden = map(int, v.get("avg_frame_rate", "0/1").split("/"))
-    check(abs(num / den - 60) < 0.01 and aden and abs(anum / aden - 60) < 0.1, "60 fps",
-          f"fps {v['r_frame_rate']} (avg {v.get('avg_frame_rate')}) ≠ 60")
+    check(abs(num / den - timeline["fps"]) < 0.01 and aden and abs(anum / aden - timeline["fps"]) < 0.1, f"{timeline["fps"]} fps",
+          f"fps {v['r_frame_rate']} (avg {v.get('avg_frame_rate')}) ≠ {timeline["fps"]}")
     check(v.get("pix_fmt") == "yuv420p", "yuv420p (compatible YouTube)", f"pix_fmt {v.get('pix_fmt')}")
     check(a is not None and int(a.get("sample_rate", 0)) >= 44100 and int(a.get("channels", 0)) >= 1,
           "pista de audio", "falta pista de audio válida")
@@ -139,11 +139,11 @@ def qa_niveles(build: Path, video: Path, timeline: dict) -> None:
     print("[4] audio_levels.json")
     lv = json.loads((build / "audio_levels.json").read_text())
     L, rms = np.array(lv["levels"], float), np.array(lv["rms"], float)
-    check(lv["fps"] == 60 and lv["bands"] == 20 and L.ndim == 2 and L.shape[1] == 20, "60 fps · 20 bandas",
+    check(lv["fps"] == timeline["fps"] and lv["bands"] == 20 and L.ndim == 2 and L.shape[1] == 20, f"{timeline['fps']} fps · 20 bandas",
           f"estructura inválida fps={lv.get('fps')} bandas={lv.get('bands')}")
-    esperados = int(np.ceil(timeline["duration"] * 60))
+    esperados = int(np.ceil(timeline["duration"] * timeline["fps"]))
     check(abs(len(L) - esperados) <= 2 and len(rms) == len(L) == lv["frames"] == timeline["frames"],
-          f"{len(L)} fotogramas ≈ duración×60 ({esperados})", f"fotogramas {len(L)} ≠ {esperados}")
+          f"{len(L)} fotogramas ≈ duración×fps ({esperados})", f"fotogramas {len(L)} ≠ {esperados}")
     check(L.min() >= 0 and L.max() <= 1 and rms.min() >= 0 and rms.max() <= 1, "valores normalizados 0..1",
           "valores fuera de 0..1")
     var_t = L.std(axis=0)
@@ -155,7 +155,7 @@ def qa_niveles(build: Path, video: Path, timeline: dict) -> None:
     if not video.exists():
         return
     x = decodificar(video)
-    hop = SR // 60
+    hop = SR // timeline["fps"]
     n = min(len(rms), len(x) // hop)
     medido = np.sqrt(np.mean(x[: n * hop].reshape(n, hop) ** 2, axis=1))
     a, b = rms[:n] - rms[:n].mean(), medido - medido.mean()

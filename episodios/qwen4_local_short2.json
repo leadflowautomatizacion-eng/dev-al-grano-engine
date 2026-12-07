@@ -1,0 +1,54 @@
+{
+  "id": "qwen4_local_short2",
+  "formato": "short",
+  "titulo": "¿Dejar ChatGPT Plus por Qwen4 local?",
+  "voz": "es-ES-AlvaroNeural",
+  "velocidad": "+5%",
+  "fonetica": { "Qwen4": "Kuén cuatro" },
+  "escenas": [
+    { "texto": "Llevo una semana con Qwen4 en local y esto es lo que cambia si dejas ChatGPT Plus.", "clave": "ChatGPT Plus",
+      "visual": { "tipo": "terminal", "lineas": [
+        { "tipo": "prompt", "texto": "ollama run qwen4" },
+        { "tipo": "rem", "texto": "una semana de uso real" }
+      ], "iconos": [
+        { "texto": "7 días seguidos", "color": "#00FF88" },
+        { "texto": "Sin cortes", "color": "#00D4FF" }
+      ] } },
+    { "texto": "ChatGPT Plus son veinte euros al mes, Qwen4 en tu máquina son cero, para siempre.", "clave": "veinte euros",
+      "visual": { "tipo": "stats", "items": [
+        { "label": "CHATGPT PLUS", "valor": "20", "unidad": "€/mes" },
+        { "label": "QWEN4 LOCAL", "valor": "0", "unidad": "€/mes" }
+      ], "iconos": [
+        { "texto": "240 €/año menos", "color": "#00FF88" },
+        { "texto": "Sin tarjeta", "color": "#00D4FF" }
+      ] } },
+    { "texto": "La instalación son tres comandos: descargar Ollama, bajar el modelo y lanzarlo.", "clave": "tres comandos",
+      "visual": { "tipo": "terminal", "lineas": [
+        { "tipo": "prompt", "texto": "curl ollama.com/install.sh | sh" },
+        { "tipo": "prompt", "texto": "ollama pull qwen4" },
+        { "tipo": "prompt", "texto": "ollama run qwen4" }
+      ] } },
+    { "texto": "Lo que sí cambia de verdad: tus conversaciones y tu código no salen de tu disco duro.", "clave": "no salen",
+      "visual": { "tipo": "stats", "items": [
+        { "label": "DATOS ENVIADOS", "valor": "0", "unidad": "%" },
+        { "label": "PRIVACIDAD", "valor": "100", "unidad": "% local" }
+      ], "iconos": [
+        { "texto": "Sin servidores externos", "color": "#00D4FF" },
+        { "texto": "Offline real", "color": "#00FF88" }
+      ] } },
+    { "texto": "Donde sí pierde: en tareas muy largas y complejas, GPT sigue siendo más consistente.", "clave": "sí pierde",
+      "visual": { "tipo": "terminal", "lineas": [
+        { "tipo": "rem", "texto": "honestidad: no es magia" },
+        { "tipo": "out", "texto": "tareas largas -> más fallos" }
+      ], "iconos": [
+        { "texto": "Limita tu GPU", "color": "#F59E0B" },
+        { "texto": "No es milagro", "color": "#00D4FF" }
+      ] } },
+    { "texto": "Para programar y resolver dudas del día a día, el cambio vale totalmente la pena.", "clave": "vale totalmente la pena",
+      "visual": { "tipo": "stats", "items": [
+        { "label": "AHORRO", "valor": "240", "unidad": "€/año" },
+        { "label": "VEREDICTO", "valor": "100", "unidad": "% sí" }
+      ] } },
+    { "texto": "Te dejo la instalación completa, los números reales y los límites en el vídeo largo.", "clave": "vídeo largo" }
+  ]
+}

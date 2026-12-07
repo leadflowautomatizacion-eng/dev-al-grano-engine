@@ -2,10 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Dev Al Grano — Pantalla de cristal</title>
+<title>Dev Al Grano — Pantalla neón</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--
-  Pantalla viva de cristal luminoso.
+  Pantalla viva — branding oficial: fondo #090D16, verde #00FF88, cian #00D4FF.
   - Tamaño: ?w=1920&h=1080 (largo) o ?w=1080&h=1920 (Short). También window.__DATA__.width/height.
   - Datos: window.__DATA__ = { timeline, levels }  (inyectado por render_video.py / qa_check.py)
   - Control: window.setFrame(i) -> Promise (render determinista, sin animaciones por reloj)
@@ -15,8 +15,9 @@
 <style>
   :root{
     --W:1920px; --H:1080px; --u:1px;            /* --u = unidad relativa al lado corto/1080 */
-    --bg0:#F8FAFC; --bg1:#EEF2F6; --sky:#BAE6FD; --cyan:#CFFAFE;
-    --ink:#0F172A; --muted:#475569; --kw:#38BDF8;
+    --bg0:#090D16; --bg1:#0C1220; --panelbg:#0E1524;
+    --ink:#EAF2FF; --muted:#7C8CA8; --kw:#00FF88;
+    --verde:#00FF88; --cian:#00D4FF;
     --glow:0;                                    /* rms 0..1 */
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -24,85 +25,141 @@
   body{font-family:"Inter","Segoe UI","Noto Sans","DejaVu Sans",system-ui,sans-serif;color:var(--ink);
        -webkit-font-smoothing:antialiased}
 
-  /* ---------- fondo claro luminoso ---------- */
+  /* ---------- fondo oscuro de marca: negro azulado + halos neón verde/cian ---------- */
   #fondo{position:absolute;inset:0;overflow:hidden;
-    background:linear-gradient(160deg,var(--bg0) 0%,var(--bg1) 55%,var(--bg0) 100%)}
-  /* manchas de luz con degradado radial (sin filter:blur: render 60 fps rápido y determinista) */
-  .blob{position:absolute;border-radius:50%;opacity:.95;will-change:transform}
-  #b1{width:calc(1000*var(--u));height:calc(1000*var(--u));left:-20%;top:-30%;
-      background:radial-gradient(circle,var(--sky) 0%,rgba(186,230,253,.55) 35%,rgba(186,230,253,0) 70%)}
-  #b2{width:calc(900*var(--u));height:calc(900*var(--u));right:-22%;bottom:-30%;
-      background:radial-gradient(circle,var(--cyan) 0%,rgba(207,250,254,.6) 35%,rgba(207,250,254,0) 70%)}
-  #b3{width:calc(620*var(--u));height:calc(620*var(--u));right:12%;top:-22%;opacity:.7;
-      background:radial-gradient(circle,#BAE6FD 0%,rgba(186,230,253,0) 70%)}
-  #rejilla{position:absolute;inset:0;opacity:.35;
-    background-image:radial-gradient(circle,rgba(15,23,42,.10) calc(1.4*var(--u)),transparent calc(1.6*var(--u)));
-    background-size:calc(36*var(--u)) calc(36*var(--u))}
+    background:radial-gradient(120% 90% at 50% -10%,var(--bg1) 0%,var(--bg0) 60%)}
+  .blob{position:absolute;border-radius:50%;opacity:1;will-change:transform;filter:none}
+  #b1{width:calc(1100*var(--u));height:calc(1100*var(--u));left:-22%;top:-30%;
+      background:radial-gradient(circle,rgba(0,255,136,.22) 0%,rgba(0,255,136,.08) 36%,rgba(0,255,136,0) 68%)}
+  #b2{width:calc(1000*var(--u));height:calc(1000*var(--u));right:-24%;bottom:-32%;
+      background:radial-gradient(circle,rgba(0,212,255,.22) 0%,rgba(0,212,255,.08) 36%,rgba(0,212,255,0) 68%)}
+  #b3{width:calc(700*var(--u));height:calc(700*var(--u));right:6%;top:-24%;opacity:.8;
+      background:radial-gradient(circle,rgba(0,212,255,.16) 0%,rgba(0,212,255,0) 68%)}
+  #b4{position:absolute;width:calc(520*var(--u));height:calc(520*var(--u));left:16%;bottom:-18%;opacity:.7;
+      background:radial-gradient(circle,rgba(0,255,136,.14) 0%,rgba(0,255,136,0) 68%)}
+  #rejilla{position:absolute;inset:0;opacity:.5;
+    background-image:
+      linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:calc(46*var(--u)) calc(46*var(--u))}
+  /* barrido de luz diagonal: un destello que cruza el fondo, determinista por fotograma */
+  #sheen{position:absolute;inset:-20% -20%;pointer-events:none;mix-blend-mode:screen;
+    background:linear-gradient(100deg,transparent 42%,rgba(0,255,136,.10) 49%,rgba(0,212,255,.16) 50%,rgba(0,255,136,.10) 51%,transparent 58%);
+    background-size:220% 220%}
 
-  /* ---------- panel único de cristal esmerilado (~80 %) ---------- */
+  /* ---------- panel único de cristal oscuro (~80 %) ---------- */
   #panel{position:absolute;left:10%;top:10%;width:80%;height:80%;
     border-radius:calc(44*var(--u));
     background:
-      linear-gradient(145deg,rgba(255,255,255,.78) 0%,rgba(255,255,255,.52) 55%,rgba(240,249,255,.62) 100%);
-    border:calc(2*var(--u)) solid rgba(255,255,255,.9);
+      linear-gradient(145deg,rgba(14,21,36,.92) 0%,rgba(10,14,24,.96) 55%,rgba(13,19,32,.92) 100%);
+    border:calc(1.5*var(--u)) solid rgba(0,212,255,.22);
     box-shadow:
-      0 calc(30*var(--u)) calc(80*var(--u)) rgba(15,23,42,.10),
-      inset 0 calc(1*var(--u)) 0 rgba(255,255,255,.9);
+      0 calc(30*var(--u)) calc(90*var(--u)) rgba(0,0,0,.55),
+      inset 0 calc(1*var(--u)) 0 rgba(255,255,255,.04);
     display:grid;overflow:hidden;
-    grid-template-rows:auto 1fr auto auto;
-    grid-template-areas:"cab" "escena" "eq" "subs";
+    grid-template-rows:auto 1fr auto;
+    grid-template-areas:"cab" "escena" "subs";
     padding:calc(40*var(--u)) calc(56*var(--u));
     row-gap:calc(22*var(--u));
   }
+  /* ---------- ecualizador: cápsula flotante arriba a la derecha (coloreada, reactiva) ---------- */
+  #eqPill{position:absolute;top:calc(40*var(--u));right:calc(40*var(--u));z-index:5;
+    display:flex;align-items:flex-end;gap:calc(4*var(--u));
+    background:#060910;border-radius:999px;height:calc(72*var(--u));
+    padding:calc(16*var(--u)) calc(24*var(--u));
+    border:calc(1*var(--u)) solid rgba(0,255,136,.25);
+    box-shadow:0 0 calc(34*var(--u)) rgba(0,212,255,.28),0 calc(12*var(--u)) calc(30*var(--u)) rgba(0,0,0,.4)}
+  .eqbar{width:calc(5*var(--u));min-height:calc(4*var(--u));border-radius:999px;background:var(--c);opacity:.35}
+  body.short #eqPill{top:calc(44*var(--u));right:calc(34*var(--u));height:calc(64*var(--u));padding:calc(14*var(--u)) calc(18*var(--u))}
   /* borde luminoso reactivo al rms (capa propia, no afecta al layout) */
   #borde{position:absolute;left:10%;top:10%;width:80%;height:80%;border-radius:calc(44*var(--u));pointer-events:none;
     padding:calc(3*var(--u));
-    background:linear-gradient(120deg,#2563EB,#06B6D4,#10B981,#F59E0B,#EC4899,#2563EB);
+    background:linear-gradient(120deg,#00FF88,#00D4FF,#00FF88);
     background-size:300% 300%;
     -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
     -webkit-mask-composite:xor;mask-composite:exclude;
-    opacity:calc(.25 + .75*var(--glow));
+    opacity:calc(.22 + .6*var(--glow));
   }
   /* halo exterior (sin máscara) que respira con el rms */
   #halo{position:absolute;left:10%;top:10%;width:80%;height:80%;border-radius:calc(44*var(--u));pointer-events:none;
-    box-shadow:0 0 calc((10 + 50*var(--glow))*var(--u)) calc(2*var(--glow)*var(--u)) rgba(56,189,248,calc(.18 + .55*var(--glow)))}
+    box-shadow:0 0 calc((10 + 50*var(--glow))*var(--u)) calc(2*var(--glow)*var(--u)) rgba(0,212,255,calc(.18 + .5*var(--glow)))}
 
   /* ---------- cabecera ---------- */
   #cab{grid-area:cab;display:flex;align-items:center;justify-content:space-between;gap:calc(24*var(--u));min-width:0}
   #marca{display:flex;align-items:center;gap:calc(14*var(--u));flex:none}
   #logo{width:calc(46*var(--u));height:calc(46*var(--u));border-radius:calc(14*var(--u));
-    background:linear-gradient(135deg,#2563EB,#06B6D4);display:grid;place-items:center;
-    color:#fff;font-weight:800;font-size:calc(20*var(--u));font-family:"JetBrains Mono","DejaVu Sans Mono",monospace}
-  #canal{font-weight:800;letter-spacing:.06em;font-size:calc(22*var(--u));text-transform:uppercase}
+    background:#060910;border:calc(1.5*var(--u)) solid rgba(0,255,136,.4);display:grid;place-items:center;
+    box-shadow:0 0 calc(18*var(--u)) rgba(0,255,136,.35)}
+  #logo svg{width:62%;height:62%}
+  #canal{font-weight:800;letter-spacing:.06em;font-size:calc(22*var(--u));text-transform:uppercase;color:var(--ink)}
   #titulo{font-weight:600;color:var(--muted);font-size:calc(24*var(--u));white-space:nowrap;overflow:hidden;
     text-overflow:clip;min-width:0;text-align:right}
 
   /* ---------- escena: palabra clave grande ---------- */
   #escena{grid-area:escena;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
     min-height:0;overflow:hidden;text-align:center;gap:calc(18*var(--u))}
-  #chip{font-family:"JetBrains Mono","DejaVu Sans Mono",monospace;font-size:calc(22*var(--u));color:#0369A1;
-    background:rgba(186,230,253,.6);border:calc(1.5*var(--u)) solid rgba(56,189,248,.5);
+  #chip{font-family:"JetBrains Mono","DejaVu Sans Mono",monospace;font-size:calc(22*var(--u));color:var(--cian);
+    background:rgba(0,212,255,.1);border:calc(1.5*var(--u)) solid rgba(0,212,255,.4);
     padding:calc(8*var(--u)) calc(18*var(--u));border-radius:999px;white-space:nowrap}
   #clave{font-weight:900;line-height:1.02;letter-spacing:-.02em;max-width:100%;
-    background:linear-gradient(90deg,#2563EB,#06B6D4 40%,#10B981);-webkit-background-clip:text;background-clip:text;color:transparent;
-    padding:0 .05em;word-break:keep-all}
-  #progreso{position:absolute;left:0;right:0;bottom:0;height:calc(5*var(--u));border-radius:9px;background:rgba(15,23,42,.06)}
-  #progreso i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#2563EB,#06B6D4,#10B981,#F59E0B,#EC4899)}
+    background:linear-gradient(90deg,#FFFFFF,#00FF88 55%,#00D4FF);-webkit-background-clip:text;background-clip:text;color:transparent;
+    padding:0 .05em;word-break:keep-all;filter:drop-shadow(0 0 calc(18*var(--u)) rgba(0,255,136,.25))}
+  #progreso{position:absolute;left:0;right:0;bottom:0;height:calc(5*var(--u));border-radius:9px;background:rgba(255,255,255,.06)}
+  #progreso i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#00FF88,#00D4FF)}
 
-  /* ---------- ecualizador LED 20 barras ---------- */
-  #eq{grid-area:eq;height:calc(170*var(--u));display:grid;grid-template-columns:repeat(20,1fr);
-    gap:calc(10*var(--u));align-items:end;min-width:0}
-  .barra{height:100%;display:flex;flex-direction:column-reverse;gap:calc(3*var(--u))}
-  .led{flex:1;border-radius:calc(3*var(--u));background:var(--c);opacity:.10;transition:none}
-  .led.on{opacity:1}
+  /* ---------- cuerpo dinámico: terminal / gauges (contenido real: comandos, números) ---------- */
+  #cuerpoDin{width:100%;max-width:100%;display:none;align-items:center;justify-content:center}
+  #cuerpoDin.on{display:flex}
+  .term{width:100%;max-width:calc(980*var(--u));border-radius:calc(24*var(--u));overflow:hidden;
+    background:#060910;box-shadow:0 calc(26*var(--u)) calc(60*var(--u)) rgba(0,0,0,.5),0 0 0 calc(1.5*var(--u)) rgba(0,255,136,.22),0 0 calc(40*var(--u)) rgba(0,255,136,.08)}
+  .term-top{display:flex;align-items:center;gap:calc(9*var(--u));padding:calc(16*var(--u)) calc(20*var(--u));background:#0B1220}
+  .term-top span.lbl{margin-left:auto;font-family:"JetBrains Mono","DejaVu Sans Mono",monospace;font-size:calc(16*var(--u));color:var(--muted)}
+  .term-dot{width:calc(13*var(--u));height:calc(13*var(--u));border-radius:50%}
+  .term-dot:nth-child(1){background:#EF4444}.term-dot:nth-child(2){background:#F59E0B}.term-dot:nth-child(3){background:#00FF88}
+  .term-body{padding:calc(36*var(--u)) calc(34*var(--u)) calc(44*var(--u));font-family:"JetBrains Mono","DejaVu Sans Mono",monospace;
+    font-size:calc(30*var(--u));line-height:1.85;text-align:left;color:#DCE6F5}
+  .term-body div{white-space:pre;min-height:1.85em}
+  .term-body .prompt{color:var(--verde)}
+  .term-body .rem{color:#53647F}
+  .term-body .out{color:var(--cian)}
+  .cursor{display:inline-block;width:.55em;height:1em;background:var(--verde);vertical-align:-.15em;margin-left:2px}
+
+  /* ---------- gauges (arco semicircular, estilo salpicadero) ---------- */
+  .gauges-row{width:100%;display:grid;gap:calc(26*var(--u));grid-auto-flow:column;grid-auto-columns:1fr}
+  .gauge-card{position:relative;background:#060910;border:calc(1.5*var(--u)) solid rgba(255,255,255,.07);
+    border-radius:calc(26*var(--u));padding:calc(22*var(--u)) calc(22*var(--u)) calc(26*var(--u));
+    display:flex;flex-direction:column;align-items:center;
+    box-shadow:0 calc(14*var(--u)) calc(34*var(--u)) rgba(0,0,0,.4)}
+  .gauge-card svg{width:100%;max-width:calc(300*var(--u));overflow:visible}
+  .gtrack{fill:none;stroke:rgba(255,255,255,.08);stroke-width:12;stroke-linecap:round}
+  .gfill{fill:none;stroke-width:12;stroke-linecap:round;filter:drop-shadow(0 0 6px currentColor)}
+  .gauge-val{margin-top:calc(-26*var(--u));font-weight:900;font-size:calc(46*var(--u));color:var(--ink);line-height:1}
+  .gauge-unit{font-size:calc(20*var(--u));font-weight:800;color:var(--cian);margin-left:calc(4*var(--u))}
+  .gauge-label{margin-top:calc(8*var(--u));font-size:calc(17*var(--u));font-weight:800;letter-spacing:.07em;
+    color:var(--muted);text-transform:uppercase;text-align:center}
+  body.short .gauges-row{grid-auto-flow:row;grid-auto-columns:unset;grid-template-columns:1fr 1fr}
+  body.short .term-body{font-size:calc(34*var(--u))}
+  body.short .gauge-val{font-size:calc(54*var(--u))}
+
+  /* ---------- fila de iconos en burst: entra escalonada DESPUÉS del bloque principal,
+     para que la pantalla nunca se quede quieta dentro de una misma escena ---------- */
+  .cuerpo-col{display:flex;flex-direction:column;align-items:center;gap:calc(26*var(--u));width:100%}
+  .icon-row{display:flex;gap:calc(14*var(--u));flex-wrap:wrap;justify-content:center;width:100%}
+  .ichip{display:flex;align-items:center;gap:calc(10*var(--u));background:rgba(255,255,255,.05);
+    border:calc(1.5*var(--u)) solid rgba(0,255,136,.22);border-radius:999px;
+    padding:calc(12*var(--u)) calc(20*var(--u));font-weight:800;font-size:calc(20*var(--u));color:var(--ink);
+    box-shadow:0 calc(8*var(--u)) calc(20*var(--u)) rgba(0,0,0,.3)}
+  .idot{width:calc(14*var(--u));height:calc(14*var(--u));border-radius:50%;flex:none;box-shadow:0 0 calc(10*var(--u)) currentColor}
+  body.short .ichip{font-size:calc(24*var(--u))}
 
   /* ---------- subtítulos inferiores ---------- */
   #subs{grid-area:subs;display:flex;align-items:center;justify-content:center;min-width:0;
     height:calc(var(--subH)*var(--u))}
   #sub{max-width:100%;max-height:100%;overflow:hidden;text-align:center;
-    background:rgba(15,23,42,.88);color:#F8FAFC;font-weight:700;line-height:1.22;
+    background:#060910;color:#F2F8FF;font-weight:700;line-height:1.22;
     padding:calc(14*var(--u)) calc(30*var(--u));border-radius:calc(20*var(--u));
-    box-shadow:0 calc(12*var(--u)) calc(30*var(--u)) rgba(15,23,42,.18)}
+    border:calc(1*var(--u)) solid rgba(0,212,255,.18);
+    box-shadow:0 calc(12*var(--u)) calc(30*var(--u)) rgba(0,0,0,.4)}
   #sub .kw{color:var(--kw)}
 
   /* ---------- Short (vertical) ---------- */
@@ -110,19 +167,31 @@
   body.short #borde,body.short #halo{left:7%;width:86%;top:9%;height:82%}
   body.short #cab{flex-direction:column;align-items:flex-start}
   body.short #titulo{text-align:left;white-space:normal;font-size:calc(30*var(--u))}
-  body.short #eq{height:calc(260*var(--u));gap:calc(7*var(--u))}
 </style>
 </head>
 <body>
-<div id="fondo"><div class="blob" id="b1"></div><div class="blob" id="b2"></div><div class="blob" id="b3"></div><div id="rejilla"></div></div>
+<div id="fondo"><div class="blob" id="b1"></div><div class="blob" id="b2"></div><div class="blob" id="b3"></div><div class="blob" id="b4"></div><div id="rejilla"></div><div id="sheen"></div></div>
 <div id="halo"></div>
+<div id="eqPill"></div>
 <div id="panel">
   <header id="cab">
-    <div id="marca"><div id="logo">&gt;_</div><div id="canal">Dev Al Grano</div></div>
+    <div id="marca">
+      <div id="logo">
+        <!-- mascota robot (placeholder vectorial propio, sin glifos/emoji): cabeza + antena + ojos -->
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="4" width="2" height="7" fill="#00FF88"/>
+          <circle cx="5" cy="3" r="2.6" fill="#00FF88"/>
+          <rect x="7" y="11" width="34" height="28" rx="8" fill="#0E1524" stroke="#00D4FF" stroke-width="2.2"/>
+          <circle cx="18" cy="26" r="4.4" fill="#00FF88"/>
+          <circle cx="30" cy="26" r="4.4" fill="#00D4FF"/>
+          <rect x="16" y="33" width="16" height="2.6" rx="1.3" fill="#00D4FF"/>
+        </svg>
+      </div>
+      <div id="canal">Dev Al Grano</div>
+    </div>
     <div id="titulo"></div>
   </header>
-  <section id="escena"><div id="chip"></div><div id="clave"></div><div id="progreso"><i></i></div></section>
-  <section id="eq"></section>
+  <section id="escena"><div id="chip"></div><div id="clave"></div><div id="cuerpoDin"></div><div id="progreso"><i></i></div></section>
   <section id="subs"><div id="sub"></div></section>
 </div>
 <div id="borde"></div>
@@ -143,24 +212,23 @@
   root.setProperty("--subH", SHORT ? 300 : 170);
   if (SHORT) document.body.classList.add("short");
 
-  // ---- ecualizador: 20 barras, 14 LEDs, color por posición en la paleta
-  const PAL = ["#2563EB", "#06B6D4", "#10B981", "#F59E0B", "#EC4899"];
+  // ---- ecualizador: cápsula flotante de 20 barras finas, verde/cian de marca
+  const PAL = ["#00FF88", "#00D4FF"];
   const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const mix = (a, b, t) => { const A = hex(a), B = hex(b);
     return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, "0")).join(""); };
-  const colorBarra = i => { const p = i / 19 * (PAL.length - 1), k = Math.min(PAL.length - 2, Math.floor(p)); return mix(PAL[k], PAL[k + 1], p - k); };
-  const NLED = SHORT ? 18 : 14;
-  const eq = document.getElementById("eq"), leds = [];
+  const colorBarra = i => mix(PAL[0], PAL[1], i / 19);
+  const eqPill = document.getElementById("eqPill"), eqBars = [];
+  const EQ_MAX = (SHORT ? 36 : 40) * U;
   for (let b = 0; b < 20; b++) {
-    const bar = document.createElement("div"); bar.className = "barra"; bar.style.setProperty("--c", colorBarra(b));
-    const fila = [];
-    for (let l = 0; l < NLED; l++) { const d = document.createElement("div"); d.className = "led"; bar.appendChild(d); fila.push(d); }
-    eq.appendChild(bar); leds.push(fila);
+    const bar = document.createElement("div"); bar.className = "eqbar"; bar.style.setProperty("--c", colorBarra(b));
+    eqPill.appendChild(bar); eqBars.push(bar);
   }
 
   const $ = id => document.getElementById(id);
-  const elTitulo = $("titulo"), elClave = $("clave"), elChip = $("chip"), elSub = $("sub"),
-        elProg = $("progreso").firstElementChild, b1 = $("b1"), b2 = $("b2"), b3 = $("b3"), borde = $("borde");
+  const elTitulo = $("titulo"), elClave = $("clave"), elCuerpo = $("cuerpoDin"), elChip = $("chip"), elSub = $("sub"),
+        elProg = $("progreso").firstElementChild, b1 = $("b1"), b2 = $("b2"), b3 = $("b3"), b4 = $("b4"),
+        sheen = $("sheen"), borde = $("borde");
   elTitulo.textContent = (TL && TL.titulo) || "Open Source · IA en local · CLI · 0 $/mes";
 
   const esc = s => s.replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
@@ -195,6 +263,94 @@
       elSub.getBoundingClientRect().height <= subsBox.getBoundingClientRect().height + 0.5);
   }
 
+  // ---- cuerpo dinámico de la escena: terminal (tecleo real) o gauges (arco que cuenta hacia arriba)
+  // + fila de iconos en burst escalonado: nunca un hueco sin algo entrando/cambiando dentro de la escena.
+  const ACENTOS = ["#00FF88", "#00D4FF"];
+  const GARC = "M20,90 A60,60 0 1 1 140,90";   // semicírculo, r=60 -> longitud = PI*60
+  const GLEN = Math.PI * 60;
+  function filaIconos(iconos) {
+    if (!iconos || !iconos.length) return "";
+    const chips = iconos.map((ic, i) => {
+      const color = ic.color || ACENTOS[i % ACENTOS.length];
+      return `<div class="ichip" style="opacity:0;color:${color}"><span class="idot" style="background:${color}"></span>${esc(ic.texto || "")}</div>`;
+    }).join("");
+    return `<div class="icon-row">${chips}</div>`;
+  }
+  function construirCuerpo(visual) {
+    if (!visual || !visual.tipo || visual.tipo === "clave") return "";
+    if (visual.tipo === "terminal") {
+      const lineas = (visual.lineas || []).map(l => {
+        const tipo = l.tipo || "prompt";
+        const txt = esc(l.texto || "");
+        if (tipo === "prompt") return `<div><span class="prompt">&gt;</span> <span class="tbody" data-full="${txt}"></span></div>`;
+        if (tipo === "rem") return `<div class="rem">#<span class="tbody" data-full=" ${txt}"></span></div>`;
+        return `<div class="out"><span class="tbody" data-full="${txt}"></span></div>`;
+      }).join("");
+      const term = `<div class="term"><div class="term-top"><div class="term-dot"></div><div class="term-dot"></div><div class="term-dot"></div><span class="lbl">zsh — local-ai</span></div><div class="term-body">${lineas}</div></div>`;
+      return `<div class="cuerpo-col">${term}${filaIconos(visual.iconos)}</div>`;
+    }
+    if (visual.tipo === "stats") {
+      const tarjetas = (visual.items || []).map((it, i) => {
+        const num = parseFloat(it.valor), esNum = !isNaN(num) && /^-?[\d.]+$/.test(String(it.valor).trim());
+        const dec = esNum && String(it.valor).includes(".") ? String(it.valor).split(".")[1].length : 0;
+        const acc = ACENTOS[i % ACENTOS.length];
+        const max = esNum ? (it.max || (it.unidad === "%" ? 100 : Math.max(num * 1.35, 1))) : 1;
+        const valAttrs = esNum ? `data-target="${num}" data-dec="${dec}" data-max="${max}"` : "";
+        const valTxt = esNum ? "0" : esc(String(it.valor ?? ""));
+        return `<div class="gauge-card">` +
+          `<svg viewBox="0 0 160 100"><path class="gtrack" d="${GARC}"/>` +
+          `<path class="gfill" style="color:${acc};stroke:${acc}" stroke-dasharray="${GLEN.toFixed(2)}" stroke-dashoffset="${GLEN.toFixed(2)}" d="${GARC}"/></svg>` +
+          `<div class="gauge-val"><span class="sval" ${valAttrs}>${valTxt}</span>` +
+          `${it.unidad ? `<span class="gauge-unit">${esc(it.unidad)}</span>` : ""}</div>` +
+          `<div class="gauge-label">${esc(it.label || "")}</div></div>`;
+      }).join("");
+      return `<div class="cuerpo-col"><div class="gauges-row">${tarjetas}</div>${filaIconos(visual.iconos)}</div>`;
+    }
+    return "";
+  }
+
+  // avance determinista del contenido dinámico: tecleo de terminal + conteo de números + burst de iconos
+  // (dt = segundos desde que empezó la escena). Todo escalonado para que nada se quede quieto.
+  function animarCuerpo(dt) {
+    const CPS = 26; // caracteres por segundo
+    let retardo = 0;
+    elCuerpo.querySelectorAll(".tbody").forEach(sp => {
+      const full = sp.getAttribute("data-full") || "";
+      const n = Math.max(0, Math.min(full.length, Math.floor((dt - retardo) * CPS)));
+      sp.textContent = full.slice(0, n);
+      const linea = sp.parentElement;
+      linea.querySelectorAll(".cursor").forEach(c => c.remove());
+      if (n < full.length && n > 0 || (n === 0 && dt >= retardo)) {
+        const cur = document.createElement("span"); cur.className = "cursor";
+        cur.style.opacity = Math.floor(dt * 2.4) % 2 ? "1" : "0";
+        linea.appendChild(cur);
+      }
+      retardo += full.length / CPS + 0.28;
+    });
+    elCuerpo.querySelectorAll(".sval").forEach(sp => {
+      const target = parseFloat(sp.getAttribute("data-target"));
+      if (isNaN(target)) return;
+      const dec = +sp.getAttribute("data-dec") || 0;
+      const max = +sp.getAttribute("data-max") || Math.max(1, target);
+      const k = easeOut(Math.min(1, dt / 0.9));
+      sp.textContent = (target * k).toFixed(dec);
+      const card = sp.closest(".gauge-card");
+      const fill = card && card.querySelector(".gfill");
+      if (fill) {
+        const frac = Math.min(1, Math.abs(target * k) / max);
+        fill.setAttribute("stroke-dashoffset", (GLEN * (1 - frac)).toFixed(2));
+      }
+    });
+    // iconos en burst: entran escalonados a partir de ~1.4s, uno cada 0.3s
+    const chips = elCuerpo.querySelectorAll(".ichip");
+    chips.forEach((c, i) => {
+      const inicio = 1.4 + i * 0.3;
+      const k = easeOut((dt - inicio) / 0.4);
+      c.style.opacity = k.toFixed(3);
+      c.style.transform = `translateY(${(1 - k) * 14 * U}px)`;
+    });
+  }
+
   function captionEn(t) {
     if (!TL) return null;
     const cs = TL.captions; let lo = 0, hi = cs.length - 1, r = null;
@@ -202,40 +358,60 @@
     return r === null ? 0 : r;
   }
 
-  let ultimoCap = -1, ultimaClave = null;
+  let ultimoCap = -1, ultimaEscena = -1, inicioEscena = 0;
   const ENTRADA = 28;                      // px (×U) de desplazamiento en la entrada de escena
   const easeOut = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
 
   function pintar(f, nivel, rms) {
     const t = f / FPS;
-    // ecualizador
+    // ecualizador: cápsula flotante, barra fina por banda + micro-respiración idle
+    // (evita que la cápsula se quede pixel-idéntica fotograma a fotograma en silencios: QA de "congelado")
     for (let b = 0; b < 20; b++) {
-      const on = Math.round((nivel ? nivel[b] : 0) * NLED);
-      const fila = leds[b];
-      for (let l = 0; l < NLED; l++) fila[l].classList.toggle("on", l < on);
+      const n = nivel ? nivel[b] : 0;
+      const idle = 2 * U * (0.5 + 0.5 * Math.sin(t * 3.4 + b * 0.75));
+      eqBars[b].style.height = (4 * U + idle + n * EQ_MAX) + "px";
+      eqBars[b].style.opacity = (0.3 + 0.7 * n).toFixed(3);
     }
     root.setProperty("--glow", rms.toFixed(3));
     borde.style.backgroundPosition = ((t * 12) % 300) + "% 50%";
     // fondo vivo (determinista por fotograma)
-    b1.style.transform = `translate(${Math.sin(t * .25) * 40 * U}px,${Math.cos(t * .2) * 30 * U}px) scale(${1 + .04 * rms})`;
-    b2.style.transform = `translate(${Math.cos(t * .22) * 50 * U}px,${Math.sin(t * .18) * 35 * U}px)`;
-    b3.style.transform = `translate(${Math.sin(t * .3) * 30 * U}px,0)`;
+    b1.style.transform = `translate(${Math.sin(t * .6) * 40 * U}px,${Math.cos(t * .5) * 30 * U}px) scale(${1 + .04 * rms})`;
+    b2.style.transform = `translate(${Math.cos(t * .55) * 50 * U}px,${Math.sin(t * .45) * 35 * U}px)`;
+    b3.style.transform = `translate(${Math.sin(t * .7) * 30 * U}px,0)`;
+    b4.style.transform = `translate(${Math.cos(t * .48) * 36 * U}px,${Math.sin(t * .62) * 28 * U}px) scale(${1 + .05 * rms})`;
+    sheen.style.backgroundPosition = `${(t * 5.5) % 240}% ${(t * 3.2) % 180}%`;
 
     // subtítulo + palabra clave
     const ci = captionEn(t);
     if (TL && ci !== null) {
       const cap = TL.captions[ci];
       if (ci !== ultimoCap) { elSub.innerHTML = htmlSub(cap.text, cap.keyword); ajustarSub(); ultimoCap = ci; }
-      if (cap.keyword !== ultimaClave) {
-        elClave.textContent = cap.keyword || TL.titulo;
+      let esDinamico = false;
+      if (cap.scene !== ultimaEscena) {
+        const visual = TL.visuales && TL.visuales[cap.scene];
         elChip.textContent = `${String(cap.scene + 1).padStart(2, "0")} · ${SHORT ? "SHORT" : "AL GRANO"}`;
-        ajustarClave(); ultimaClave = cap.keyword;
+        if (visual && visual.tipo && visual.tipo !== "clave") {
+          elCuerpo.innerHTML = construirCuerpo(visual);
+          elCuerpo.classList.add("on");
+          elClave.textContent = "";
+        } else {
+          elCuerpo.classList.remove("on"); elCuerpo.innerHTML = "";
+          elClave.textContent = cap.keyword || TL.titulo;
+          ajustarClave();
+        }
+        ultimaEscena = cap.scene;
       }
+      esDinamico = elCuerpo.classList.contains("on");
       // animación de entrada por escena + micro-animación cada subtítulo (cambio visual cada 4–6 s o menos)
       const ini = TL.captions.findIndex(c => c.scene === cap.scene);
-      const k = easeOut((t - TL.captions[ini].start) / .45);
-      elClave.style.transform = `translateY(${(1 - k) * ENTRADA * U}px) scale(${.94 + .06 * k + .02 * rms})`;
-      elClave.style.opacity = k.toFixed(3);
+      inicioEscena = TL.captions[ini].start;
+      if (esDinamico) animarCuerpo(t - inicioEscena);
+      const k = easeOut((t - inicioEscena) / .45);
+      const elActivo = esDinamico ? elCuerpo : elClave;
+      // el cuerpo dinámico (terminal/gauges) solo funde in opacidad: un translateY/scale puede
+      // empujar su caja fuera de #escena durante la entrada y disparar el QA de overflow.
+      elActivo.style.transform = esDinamico ? "none" : `translateY(${(1 - k) * ENTRADA * U}px) scale(${.94 + .06 * k + .02 * rms})`;
+      elActivo.style.opacity = k.toFixed(3);
       const ks = easeOut((t - cap.start) / .25);
       elSub.style.transform = `translateY(${(1 - ks) * 14 * U}px)`;
       elSub.style.opacity = (.2 + .8 * ks).toFixed(3);
@@ -257,25 +433,35 @@
     const corta = (a, b) => !(a.right <= b.left + .5 || b.right <= a.left + .5 || a.bottom <= b.top + .5 || b.bottom <= a.top + .5);
     const vp = {left: 0, top: 0, right: W, bottom: H};
     if (!dentro(R("panel"), vp)) P.push("panel fuera del lienzo");
-    const zonas = ["cab", "escena", "eq", "subs"];
+    const zonas = ["cab", "escena", "subs"];
     for (const z of zonas) if (!dentro(R(z), R("panel"))) P.push(`${z} fuera del panel`);
     for (let a = 0; a < zonas.length; a++) for (let b = a + 1; b < zonas.length; b++)
       if (corta(R(zonas[a]), R(zonas[b]))) P.push(`solape ${zonas[a]} / ${zonas[b]}`);
+    if (!dentro(R("eqPill"), vp)) P.push("ecualizador fuera del lienzo");
+    if (corta(R("eqPill"), R("cab"))) P.push("solape ecualizador / cabecera");
     if (!dentro(R("sub"), R("subs"))) P.push("subtítulo fuera de su zona");
     if (elSub.scrollHeight > elSub.clientHeight + 1 || elSub.scrollWidth > elSub.clientWidth + 1) P.push("overflow en subtítulo");
-    if (!dentro(R("clave"), R("escena"))) P.push("palabra clave fuera de su zona");
-    if (elClave.scrollWidth > escenaBox.clientWidth + 1) P.push("overflow en palabra clave");
-    if (corta(R("clave"), R("chip"))) P.push("solape clave / chip");
+    if (elClave.textContent.trim() !== "") {
+      if (!dentro(R("clave"), R("escena"))) P.push("palabra clave fuera de su zona");
+      if (elClave.scrollWidth > escenaBox.clientWidth + 1) P.push("overflow en palabra clave");
+      if (corta(R("clave"), R("chip"))) P.push("solape clave / chip");
+    }
+    if (elCuerpo.classList.contains("on")) {
+      if (!dentro(R("cuerpoDin"), R("escena"))) P.push("cuerpo dinámico fuera de su zona");
+      if (elCuerpo.scrollWidth > escenaBox.clientWidth + 1 || elCuerpo.scrollHeight > escenaBox.clientHeight + 1)
+        P.push("overflow en cuerpo dinámico");
+      if (corta(R("cuerpoDin"), R("chip"))) P.push("solape cuerpo dinámico / chip");
+    }
     if (parseFloat(getComputedStyle(elSub).fontSize) < 20 * U) P.push("subtítulo ilegible (fuente mínima)");
     if (TL && elSub.textContent.trim() === "") P.push("subtítulo vacío");
-    if (document.querySelectorAll(".barra").length !== 20) P.push("el ecualizador no tiene 20 barras");
+    if (document.querySelectorAll(".eqbar").length !== 20) P.push("el ecualizador no tiene 20 barras");
     return {ok: P.length === 0, problemas: P, sub: elSub.textContent, fontSub: getComputedStyle(elSub).fontSize};
   };
 
   // ---- modo demo (sin datos): vista previa animada
   if (!LV) {
     elClave.textContent = "Open Source"; elChip.textContent = "DEMO · 60 fps";
-    elSub.innerHTML = htmlSub("Pantalla viva de cristal: todo Open Source y a 0 $ al mes.", "Open Source");
+    elSub.innerHTML = htmlSub("Pantalla viva de marca: todo Open Source y a 0 $ al mes.", "Open Source");
     ajustarClave(); ajustarSub();
     let f = 0;
     const demo = () => {

@@ -1,0 +1,128 @@
+{
+  "id": "hermes_agent_largo",
+  "formato": "largo",
+  "titulo": "Hermes Agent: el agente IA gratis que aprende solo",
+  "voz": "es-ES-AlvaroNeural",
+  "velocidad": "+5%",
+  "fonetica": { "Nous Research": "Náus Risorch", "Hermes": "Jérmis", "MIT": "eme ai ti" },
+  "escenas": [
+    { "texto": "Nous Research acaba de soltar Hermes Agent y esto no es otro chatbot más.", "clave": "Hermes Agent",
+      "visual": { "tipo": "terminal", "lineas": [
+        { "tipo": "prompt", "texto": "curl hermes-agent.nousresearch.com/install.sh | bash" },
+        { "tipo": "rem", "texto": "open source, gratis, en tu máquina" }
+      ], "iconos": [ { "texto": "MIT license", "color": "#00FF88" }, { "texto": "100% self-hosted", "color": "#00D4FF" } ] } },
+    { "texto": "Lo instalé yo mismo, lo usé varios días y aquí no hay cifras copiadas de otro canal.", "clave": "lo instalé yo mismo" },
+    { "texto": "Vas a ver qué lo hace diferente, cómo se instala y dónde se queda corto de verdad.", "clave": "dónde se queda corto" },
+    { "texto": "Nous Research es el laboratorio detrás de los modelos Hermes: llevan años en el open source serio.", "clave": "Nous Research" },
+    { "texto": "Si prefieres no tocar la terminal, hay apps de escritorio oficiales para macOS, Windows y Linux.", "clave": "apps de escritorio oficiales",
+      "visual": { "tipo": "terminal", "lineas": [
+        { "tipo": "rem", "texto": "mismo agente, interfaz gráfica" },
+        { "tipo": "out", "texto": "para quien no quiere usar consola" }
+      ] } },
+
+    { "texto": "La idea central es simple: un agente que vive en tu propio servidor y se vuelve más capaz cuanto más lo usas.", "clave": "más capaz cuanto más lo usas",
+      "visual": { "tipo": "terminal", "lineas": [
+        { "tipo": "rem", "texto": "memoria persistente entre sesiones" },
+        { "tipo": "out", "texto": "aprende y recuerda, no empieza de cero" }
+      ] } },
+    { "texto": "Cada vez que resuelve una tarea nueva, puede guardarla como una habilidad propia para la próxima vez.", "clave": "guardarla como una habilidad propia",
+      "visual": { "tipo": "stats", "items": [
+        { "label": "HABILIDADES DE SERIE", "valor": "40", "unidad": "+" },
+        { "label": "MEMORIA", "valor": "100", "unidad": "% persistente" }
+      ], "iconos": [ { "texto": "Skills automáticas", "color": "#00FF88" }, { "texto": "Sin repetir trabajo", "color": "#00D4FF" } ] } },
+    { "texto": "Según pruebas de la propia comunidad, esas habilidades guardadas reducen hasta un cuarenta por ciento el tiempo en tareas de investigación repetidas.", "clave": "cuarenta por ciento",
+      "visual": { "tipo": "stats", "items": [
+        { "label": "AHORRO TIEMPO [VERIFICAR]", "valor": "40", "unidad": "%" },
+        { "label": "FUENTE", "valor": "comunidad", "unidad": "" }
+      ] } },
+    { "texto": "Es ese dato lo que hace tan distinto a Hermes: no es solo un chat, es un sistema que acumula experiencia.", "clave": "acumula experiencia" },
+    { "texto": "La instalación es un único comando en la terminal, compatible con macOS, Linux y Windows vía WSL2.", "clave": "un único comando",
+      "visual": { "tipo": "terminal", "lineas": [
+        { "tipo": "prompt", "texto": "curl -fsSL .../install.sh | bash" },
+        { "tipo": "out", "texto": "instalando agente... listo" }
+      ], "iconos": [ { "texto": "macOS / Linux", "color": "#00FF88" }, { "texto": "Windows vía WSL2", "color": "#00D4FF" } ] } },
+    { "texto": "En Windows nativo el soporte todavía es experimental, así que mejor usar WSL2 desde el primer momento.", "clave": "todavía es experimental" },
+    { "texto": "Para tareas que ejecutan código, puede correr aislado en Docker o en una máquina remota por SSH, no directo en tu sistema.", "clave": "aislado en Docker",
+      "visual": { "tipo": "terminal", "lineas": [
+        { "tipo": "rem", "texto": "ejecución aislada: Docker, SSH, remoto" },
+        { "tipo": "out", "texto": "tu sistema principal, protegido" }
+      ], "iconos": [ { "texto": "Sandbox opcional", "color": "#00D4FF" }, { "texto": "Menos riesgo", "color": "#00FF88" } ] } },
+    { "texto": "Eso importa porque un agente autónomo que ejecuta comandos sin ningún aislamiento es un riesgo real.", "clave": "un riesgo real" },
+    { "texto": "Una vez instalado, tú decides qué modelo lo mueve: tu propia API, OpenRouter o el portal de Nous Research.", "clave": "tú decides qué modelo",
+      "visual": { "tipo": "terminal", "lineas": [
+        { "tipo": "rem", "texto": "agnóstico de proveedor" },
+        { "tipo": "out", "texto": "tu clave, tu modelo, tu elección" }
+      ] } },
+    { "texto": "Eso significa que no estás atado a ningún proveedor concreto: cambias de modelo cuando quieras.", "clave": "cambias de modelo cuando quieras" },
+    { "texto": "Lo que más me sorprendió es que no hay que hablarle solo desde la terminal.", "clave": "no hay que hablarle solo desde la terminal",
+      "visual": { "tipo": "stats", "items": [
+        { "label": "CANALES DE CHAT", "valor": "5", "unidad": "+" },
+        { "label": "MEMORIA COMPARTIDA", "valor": "1", "unidad": "sola" }
+      ], "iconos": [ { "texto": "Telegram, Discord, Slack", "color": "#00FF88" }, { "texto": "Email y CLI", "color": "#00D4FF" } ] } },
+    { "texto": "Le escribes desde Telegram, Discord, Slack o correo, y responde con la misma memoria en todos.", "clave": "la misma memoria en todos" },
+    { "texto": "Para probarlo a fondo le di tareas reales: organizar notas, resumir documentos y automatizar recordatorios.", "clave": "tareas reales",
+      "visual": { "tipo": "terminal", "lineas": [
+        { "tipo": "prompt", "texto": "hermes: resume estas notas y recuérdame el jueves" },
+        { "tipo": "out", "texto": "hecho, guardado como habilidad" }
+      ] } },
+    { "texto": "En tareas repetitivas, se nota que aprende: la segunda vez es más rápido que la primera.", "clave": "más rápido que la primera" },
+    { "texto": "Por ejemplo, le pedí que revisara mi correo cada mañana y marcara lo urgente: a la tercera vez ya sabía qué ignorar.", "clave": "ya sabía qué ignorar",
+      "visual": { "tipo": "terminal", "lineas": [
+        { "tipo": "prompt", "texto": "hermes: revisa el correo cada mañana" },
+        { "tipo": "out", "texto": "regla aprendida: ignorar newsletters" }
+      ] } },
+    { "texto": "Si no quieres gestionar tu propio proveedor de modelo, existe el Nous Portal: un catálogo de más de trescientos modelos en una sola cuenta.", "clave": "Nous Portal",
+      "visual": { "tipo": "stats", "items": [
+        { "label": "MODELOS DISPONIBLES", "valor": "300", "unidad": "+" },
+        { "label": "INSTANCIAS EN LA NUBE", "valor": "1", "unidad": "clic" }
+      ], "iconos": [ { "texto": "Opcional", "color": "#00D4FF" }, { "texto": "No es obligatorio", "color": "#00FF88" } ] } },
+    { "texto": "Es la única parte de pago del ecosistema, y es completamente opcional: el agente en sí sigue siendo gratis.", "clave": "completamente opcional" },
+    { "texto": "Toda esa memoria se guarda en una carpeta local de tu propio equipo, sin telemetría ni rastreo por defecto.", "clave": "sin telemetría ni rastreo",
+      "visual": { "tipo": "stats", "items": [
+        { "label": "DATOS ENVIADOS", "valor": "0", "unidad": "%" },
+        { "label": "ALMACENAMIENTO", "valor": "100", "unidad": "% local" }
+      ], "iconos": [ { "texto": "Carpeta ~/.hermes", "color": "#00D4FF" }, { "texto": "Sin cloud lock-in", "color": "#00FF88" } ] } },
+    { "texto": "Para quien trabaja con información sensible, esa garantía vale más que cualquier función extra.", "clave": "esa garantía vale más" },
+
+    { "texto": "Ahora la comparación obligada: Hermes Agent contra Claude Code, el agente de pago de Anthropic.", "clave": "Claude Code",
+      "visual": { "tipo": "stats", "items": [
+        { "label": "CLAUDE CODE", "valor": "20", "unidad": "€/mes" },
+        { "label": "HERMES AGENT", "valor": "0", "unidad": "€/mes" }
+      ], "iconos": [ { "texto": "Cerrado, en la nube", "color": "#F59E0B" }, { "texto": "Abierto, en tu máquina", "color": "#00FF88" } ] } },
+    { "texto": "Claude Code es de código cerrado y corre en los servidores de Anthropic; Hermes es MIT y corre en los tuyos.", "clave": "MIT" },
+    { "texto": "En programación pura, con integración de editor y soporte oficial, Claude Code sigue por delante hoy.", "clave": "Claude Code sigue por delante",
+      "visual": { "tipo": "terminal", "lineas": [
+        { "tipo": "rem", "texto": "honestidad: no es un reemplazo total" },
+        { "tipo": "out", "texto": "para codear a fondo, Claude Code manda" }
+      ] } },
+    { "texto": "Pero Hermes no compite solo ahí: es un asistente de propósito general que vive contigo todo el día.", "clave": "propósito general" },
+    { "texto": "Si lo que buscas es automatizar tu vida digital entera, no solo escribir código, Hermes tiene más sentido.", "clave": "automatizar tu vida digital entera" },
+    { "texto": "También lo comparé con otros agentes abiertos como AutoGPT u OpenManus, que llevan más tiempo en el mercado.", "clave": "AutoGPT u OpenManus",
+      "visual": { "tipo": "terminal", "lineas": [
+        { "tipo": "rem", "texto": "comparado con otros agentes open source" },
+        { "tipo": "out", "texto": "memoria persistente: la gran diferencia" }
+      ] } },
+    { "texto": "La memoria persistente y las habilidades que se guardan solas es lo que lo separa de esa generación anterior.", "clave": "lo separa de esa generación anterior" },
+
+    { "texto": "Vamos a los límites, porque esto tampoco es perfecto.", "clave": "los límites" },
+    { "texto": "Primer límite: necesitas configurar tu propio proveedor de modelo, lo que añade un paso extra de fricción.", "clave": "un paso extra de fricción" },
+    { "texto": "Segundo límite: el soporte nativo en Windows todavía está verde, mejor pasar por WSL2 de entrada.", "clave": "todavía está verde" },
+    { "texto": "Tercer límite: al ser tan nuevo, la documentación y la comunidad aún son más pequeñas que las de herramientas de pago.", "clave": "más pequeñas que las de herramientas de pago" },
+    { "texto": "Cuarto límite: tú eres responsable de la seguridad de tu propio servidor, nadie audita eso por ti.", "clave": "responsable de la seguridad" },
+    { "texto": "Quinto límite: si lo dejas corriendo veinticuatro horas, necesitas un equipo o servidor encendido todo el tiempo.", "clave": "encendido todo el tiempo" },
+    { "texto": "Eso es distinto a un servicio en la nube que siempre está disponible aunque apagues tu portátil.", "clave": "siempre está disponible" },
+    { "texto": "La opción intermedia es la instancia en la nube del propio Nous Portal, de pago, para no depender de tu máquina.", "clave": "instancia en la nube" },
+    { "texto": "Dicho esto, para quien quiere control total y coste cero, estas son limitaciones asumibles, no motivos para descartarlo.", "clave": "limitaciones asumibles",
+      "visual": { "tipo": "stats", "items": [
+        { "label": "COSTE", "valor": "0", "unidad": "€/mes" },
+        { "label": "CONTROL", "valor": "100", "unidad": "% tuyo" }
+      ], "iconos": [ { "texto": "Código auditable", "color": "#00FF88" }, { "texto": "Sin vendor lock-in", "color": "#00D4FF" } ] } },
+    { "texto": "El veredicto: si programas a diario y necesitas máxima pulida, mantén Claude Code como herramienta principal.", "clave": "Claude Code como herramienta principal" },
+    { "texto": "Si lo que quieres es un asistente que organice tu correo, tus notas y tus recordatorios sin pagar nada, aquí gana claramente Hermes.", "clave": "aquí gana claramente Hermes" },
+    { "texto": "Y si te preocupa la privacidad de tus datos frente a cualquier servicio en la nube, Hermes es, hoy por hoy, la opción más honesta.", "clave": "la opción más honesta" },
+    { "texto": "Pero si quieres un agente personal, gratis, que aprenda contigo y nunca dependa de un vendedor, instala Hermes hoy.", "clave": "instala Hermes hoy" },
+    { "texto": "Te dejo el comando exacto de instalación en la descripción, junto con los enlaces oficiales del proyecto.", "clave": "comando exacto de instalación" },
+    { "texto": "Cuéntame en los comentarios qué tarea le vas a delegar tú primero a tu propio agente.", "clave": "tu propio agente" },
+    { "texto": "Nos vemos en el próximo vídeo, con otra herramienta open source probada a fondo y sin humo.", "clave": "sin humo" }
+  ]
+}

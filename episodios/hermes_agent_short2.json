@@ -1,0 +1,36 @@
+{
+  "id": "hermes_agent_short2",
+  "formato": "short",
+  "titulo": "Hermes Agent vs Claude Code: ¿cuál gana?",
+  "voz": "es-ES-AlvaroNeural",
+  "velocidad": "+5%",
+  "fonetica": { "Hermes": "Jérmis", "MIT": "eme ai ti" },
+  "escenas": [
+    { "texto": "Claude Code es de pago y vive en la nube de Anthropic. Hermes Agent es gratis y vive en tu máquina.", "clave": "gratis y vive en tu máquina",
+      "visual": { "tipo": "stats", "items": [
+        { "label": "CLAUDE CODE", "valor": "20", "unidad": "€/mes" },
+        { "label": "HERMES AGENT", "valor": "0", "unidad": "€/mes" }
+      ], "iconos": [ { "texto": "Cerrado y en la nube", "color": "#F59E0B" }, { "texto": "Abierto y local", "color": "#00FF88" } ] } },
+    { "texto": "La diferencia de fondo: Claude Code es código cerrado, Hermes Agent es software libre que puedes auditar entero.", "clave": "software libre",
+      "visual": { "tipo": "terminal", "lineas": [
+        { "tipo": "prompt", "texto": "git clone nousresearch/hermes-agent" },
+        { "tipo": "rem", "texto": "licencia MIT, código completo" }
+      ] } },
+    { "texto": "Hermes Agent no está pensado solo para programar: también gestiona correo, recordatorios y tareas por chat.", "clave": "no está pensado solo para programar",
+      "visual": { "tipo": "stats", "items": [
+        { "label": "HABILIDADES", "valor": "40", "unidad": "+" },
+        { "label": "USO SOLO CÓDIGO", "valor": "0", "unidad": "límite" }
+      ], "iconos": [ { "texto": "Asistente general", "color": "#00D4FF" }, { "texto": "No solo dev", "color": "#00FF88" } ] } },
+    { "texto": "Donde Claude Code sigue ganando claro es en programación pura: integración de editor y soporte oficial.", "clave": "integración de editor",
+      "visual": { "tipo": "terminal", "lineas": [
+        { "tipo": "rem", "texto": "honestidad: no es un reemplazo total" },
+        { "tipo": "out", "texto": "para codear a fondo, Claude Code manda" }
+      ], "iconos": [ { "texto": "Soporte oficial", "color": "#F59E0B" }, { "texto": "Sin instalación", "color": "#00D4FF" } ] } },
+    { "texto": "Pero si quieres un agente que viva contigo todo el día, en Telegram y en terminal, sin pagar nada, es Hermes.", "clave": "sin pagar nada",
+      "visual": { "tipo": "stats", "items": [
+        { "label": "DISPONIBLE 24/7", "valor": "100", "unidad": "%" },
+        { "label": "COSTE MENSUAL", "valor": "0", "unidad": "€" }
+      ] } },
+    { "texto": "Instalación completa, prueba real y los límites que encontré, en el vídeo largo del canal.", "clave": "vídeo largo" }
+  ]
+}

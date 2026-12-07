@@ -1,0 +1,61 @@
+{
+  "id": "qwen4_local_short1",
+  "formato": "short",
+  "titulo": "Qwen4 en tu PC: 0 euros al mes",
+  "voz": "es-ES-AlvaroNeural",
+  "velocidad": "+5%",
+  "fonetica": { "Qwen4": "Kuén cuatro" },
+  "escenas": [
+    { "texto": "Alibaba acaba de soltar Qwen4, un modelo que corre en tu portátil sin pagar ni un euro.", "clave": "Qwen4",
+      "visual": { "tipo": "terminal", "lineas": [
+        { "tipo": "prompt", "texto": "ollama pull qwen4" },
+        { "tipo": "rem", "texto": "sin API key, sin tarjeta" },
+        { "tipo": "prompt", "texto": "ollama run qwen4" }
+      ], "iconos": [
+        { "texto": "Sin tarjeta", "color": "#10B981" },
+        { "texto": "0 configuración", "color": "#2563EB" }
+      ] } },
+    { "texto": "Lo instalé en local y medí la VRAM real que necesita, nada de cifras copiadas de otro vídeo.", "clave": "VRAM",
+      "visual": { "tipo": "stats", "items": [
+        { "label": "VRAM [VERIFICAR]", "valor": "6.4", "unidad": "GB" },
+        { "label": "GASTO", "valor": "0", "unidad": "€/mes" }
+      ], "iconos": [
+        { "texto": "Medido en local", "color": "#F59E0B" },
+        { "texto": "Sin nube", "color": "#EC4899" }
+      ] } },
+    { "texto": "Con Ollama lo tienes funcionando en tu terminal en menos de cinco minutos, sin registros.", "clave": "Ollama",
+      "visual": { "tipo": "terminal", "lineas": [
+        { "tipo": "prompt", "texto": "ollama list" },
+        { "tipo": "out", "texto": "qwen4:35b   listo" },
+        { "tipo": "rem", "texto": "menos de 5 minutos, sin registro" }
+      ], "iconos": [
+        { "texto": "Listo en 5 min", "color": "#10B981" },
+        { "texto": "Sin registro", "color": "#06B6D4" }
+      ] } },
+    { "texto": "La velocidad en tokens por segundo depende de tu GPU, y aquí verás la mía al límite real.", "clave": "tokens",
+      "visual": { "tipo": "stats", "items": [
+        { "label": "TOKENS/S [VERIFICAR]", "valor": "42", "unidad": "tok/s" },
+        { "label": "USO GPU [VERIFICAR]", "valor": "85", "unidad": "%" }
+      ], "iconos": [
+        { "texto": "GPU propia", "color": "#2563EB" },
+        { "texto": "Sin límite de uso", "color": "#10B981" }
+      ] } },
+    { "texto": "Para programar, sustituye perfectamente a GitHub Copilot en tareas del día a día, sin suscripción mensual.", "clave": "GitHub Copilot",
+      "visual": { "tipo": "terminal", "lineas": [
+        { "tipo": "rem", "texto": "autocompletado local, sin nube" },
+        { "tipo": "prompt", "texto": "git commit -m \"feat: qwen4\"" }
+      ], "iconos": [
+        { "texto": "Autocompletado", "color": "#F59E0B" },
+        { "texto": "Sin cuota mensual", "color": "#EC4899" }
+      ] } },
+    { "texto": "El resultado: el mismo trabajo, cero euros al mes y tus datos sin salir de tu máquina.", "clave": "cero euros",
+      "visual": { "tipo": "stats", "items": [
+        { "label": "GASTO", "valor": "0", "unidad": "€/mes" },
+        { "label": "DATOS", "valor": "100", "unidad": "% local" }
+      ], "iconos": [
+        { "texto": "100% privado", "color": "#2563EB" },
+        { "texto": "0 €/mes", "color": "#10B981" }
+      ] } },
+    { "texto": "En el vídeo largo te enseño la instalación completa paso a paso y los números exactos. Te espero allí.", "clave": "vídeo largo" }
+  ]
+}

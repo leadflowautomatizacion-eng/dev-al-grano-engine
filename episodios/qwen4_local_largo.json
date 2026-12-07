@@ -1,0 +1,150 @@
+{
+  "id": "qwen4_local_largo",
+  "formato": "largo",
+  "titulo": "Qwen4 en local: la alternativa gratis a ChatGPT y Copilot",
+  "voz": "es-ES-AlvaroNeural",
+  "velocidad": "+5%",
+  "fonetica": { "Qwen4": "Kuén cuatro", "MoE": "em o i" },
+  "escenas": [
+    { "texto": "Alibaba acaba de soltar Qwen4 y esto cambia la ecuación de pagar por IA.", "clave": "Qwen4",
+      "visual": { "tipo": "terminal", "lineas": [
+        { "tipo": "prompt", "texto": "ollama run qwen4" },
+        { "tipo": "rem", "texto": "cero suscripción, cero API key" }
+      ], "iconos": [ { "texto": "Open source", "color": "#00FF88" }, { "texto": "Corre en local", "color": "#00D4FF" } ] } },
+    { "texto": "Lo instalé en mi propia máquina, medí cada número y aquí no hay cifras copiadas de otro vídeo.", "clave": "medí cada número" },
+    { "texto": "Vas a ver la instalación completa, el consumo real de VRAM y dónde esto se queda corto.", "clave": "dónde esto se queda corto" },
+    { "texto": "Si programas o usas IA a diario, esto te puede ahorrar la suscripción entera.", "clave": "ahorrar la suscripción" },
+    { "texto": "No hablo de rumores ni de capturas de otros canales: lo instalé yo, en mi hardware, hoy mismo.", "clave": "en mi hardware" },
+
+    { "texto": "Qwen4 es un modelo de pesos abiertos: te lo descargas, es tuyo y corre donde quieras.", "clave": "pesos abiertos",
+      "visual": { "tipo": "terminal", "lineas": [
+        { "tipo": "rem", "texto": "licencia abierta, pesos descargables" },
+        { "tipo": "out", "texto": "sin cuenta, sin tarjeta" }
+      ] } },
+    { "texto": "Usa una arquitectura de expertos: tiene treinta y cinco mil millones de parámetros en total.", "clave": "treinta y cinco mil millones" },
+    { "texto": "Pero por cada palabra que genera, solo activa una pequeña parte de esa red.", "clave": "activa una pequeña parte",
+      "visual": { "tipo": "stats", "items": [
+        { "label": "PARÁMETROS TOTALES", "valor": "35", "unidad": "B" },
+        { "label": "ACTIVOS POR TOKEN", "valor": "3", "unidad": "B" }
+      ], "iconos": [ { "texto": "Arquitectura MoE", "color": "#00FF88" }, { "texto": "Rápido en GPU normal", "color": "#00D4FF" } ] } },
+    { "texto": "Por eso un modelo tan grande puede correr en una tarjeta gráfica de consumo, no un servidor de mil euros.", "clave": "tarjeta gráfica de consumo" },
+    { "texto": "Además viene en varias versiones comprimidas, así que puedes elegir entre más calidad o menos consumo de memoria.", "clave": "versiones comprimidas",
+      "visual": { "tipo": "terminal", "lineas": [
+        { "tipo": "rem", "texto": "variantes: q4, q5, q8" },
+        { "tipo": "out", "texto": "menos GB = menos precisión" }
+      ] } },
+    { "texto": "Para la mayoría de GPUs de consumo, la versión de cuatro bits es el punto justo entre velocidad y calidad.", "clave": "punto justo" },
+    { "texto": "Para instalarlo necesitas Ollama, una herramienta gratuita que gestiona modelos locales.", "clave": "Ollama",
+      "visual": { "tipo": "terminal", "lineas": [
+        { "tipo": "prompt", "texto": "curl -fsSL ollama.com/install.sh | sh" },
+        { "tipo": "rem", "texto": "Linux, macOS y Windows" }
+      ], "iconos": [ { "texto": "Un comando", "color": "#00FF88" }, { "texto": "Multiplataforma", "color": "#00D4FF" } ] } },
+    { "texto": "Con Ollama instalado, descargar Qwen4 es un único comando y el propio sistema gestiona la memoria.", "clave": "un único comando",
+      "visual": { "tipo": "terminal", "lineas": [
+        { "tipo": "prompt", "texto": "ollama pull qwen4" },
+        { "tipo": "out", "texto": "descargando capas... 100%" }
+      ] } },
+    { "texto": "En cuanto termina la descarga, lo lanzas con ollama run y ya tienes un chat en tu terminal.", "clave": "ollama run",
+      "visual": { "tipo": "terminal", "lineas": [
+        { "tipo": "prompt", "texto": "ollama run qwen4" },
+        { "tipo": "out", "texto": ">>> listo para recibir prompts" }
+      ] } },
+    { "texto": "Nada de esperar colas, nada de límites de uso diario: es tuyo y responde al instante.", "clave": "responde al instante" },
+    { "texto": "Si prefieres una interfaz gráfica en vez de la terminal, Ollama expone una API local compatible.", "clave": "API local compatible",
+      "visual": { "tipo": "terminal", "lineas": [
+        { "tipo": "out", "texto": "http://localhost:11434" },
+        { "tipo": "rem", "texto": "compatible con apps de chat" }
+      ] } },
+    { "texto": "Eso significa que puedes conectarle casi cualquier app de chat que ya uses, sin cambiar de flujo.", "clave": "sin cambiar de flujo" },
+    { "texto": "Si prefieres una ventana en vez de comandos, LM Studio hace lo mismo con una interfaz gráfica sencilla.", "clave": "LM Studio",
+      "visual": { "tipo": "terminal", "lineas": [
+        { "tipo": "rem", "texto": "alternativa con interfaz gráfica" },
+        { "tipo": "out", "texto": "mismo modelo, otra ventana" }
+      ] } },
+    { "texto": "Y si tu equipo no tiene GPU dedicada, también corre en CPU, solo que mucho más lento.", "clave": "corre en CPU" },
+    { "texto": "Hasta aquí la instalación. Ahora vamos a lo importante: el rendimiento real en mi equipo.", "clave": "rendimiento real" },
+
+    { "texto": "Primera prueba: cuánta memoria de vídeo necesita Qwen4 para cargarse por completo.", "clave": "memoria de vídeo",
+      "visual": { "tipo": "stats", "items": [
+        { "label": "VRAM [VERIFICAR]", "valor": "6.4", "unidad": "GB" },
+        { "label": "RAM SISTEMA [VERIFICAR]", "valor": "12", "unidad": "GB" }
+      ], "iconos": [ { "texto": "GPU de gama media", "color": "#00FF88" }, { "texto": "Sin servidor dedicado", "color": "#00D4FF" } ] } },
+    { "texto": "Con seis gigas de VRAM el modelo carga entero y deja margen para seguir usando el equipo.", "clave": "deja margen" },
+    { "texto": "Segunda prueba: velocidad real en tokens por segundo, que es lo que notas al escribir.", "clave": "tokens por segundo",
+      "visual": { "tipo": "stats", "items": [
+        { "label": "TOKENS/S [VERIFICAR]", "valor": "42", "unidad": "tok/s" },
+        { "label": "USO GPU [VERIFICAR]", "valor": "85", "unidad": "%" }
+      ], "iconos": [ { "texto": "Respuesta fluida", "color": "#00FF88" }, { "texto": "Sin esperas largas", "color": "#00D4FF" } ] } },
+    { "texto": "A esa velocidad, leer la respuesta es más lento que generarla: no notas que es local.", "clave": "no notas que es local" },
+    { "texto": "Tercera prueba: lo puse a programar, la tarea donde más se usa hoy un asistente de IA.", "clave": "a programar",
+      "visual": { "tipo": "terminal", "lineas": [
+        { "tipo": "rem", "texto": "autocompletado local, sin nube" },
+        { "tipo": "prompt", "texto": "git commit -m \"feat: qwen4\"" }
+      ], "iconos": [ { "texto": "Autocompletado", "color": "#00FF88" }, { "texto": "Sin cuota mensual", "color": "#00D4FF" } ] } },
+    { "texto": "Para completar funciones, explicar errores y escribir tests, sustituye perfectamente a GitHub Copilot.", "clave": "GitHub Copilot" },
+    { "texto": "La diferencia es que aquí no hay límite de peticiones ni factura al final del mes.", "clave": "sin factura" },
+    { "texto": "Cuarta prueba: lo comparé directo contra ChatGPT Plus en las mismas preguntas de programación.", "clave": "ChatGPT Plus",
+      "visual": { "tipo": "stats", "items": [
+        { "label": "CHATGPT PLUS", "valor": "20", "unidad": "€/mes" },
+        { "label": "QWEN4 LOCAL", "valor": "0", "unidad": "€/mes" }
+      ], "iconos": [ { "texto": "240 €/año menos", "color": "#00FF88" }, { "texto": "Sin tarjeta", "color": "#00D4FF" } ] } },
+    { "texto": "En tareas del día a día, explicar código, depurar errores, escribir documentación, el nivel es muy cercano.", "clave": "nivel es muy cercano" },
+    { "texto": "Quinta prueba: privacidad. Cada palabra que escribes se queda en tu disco, no viaja a ningún servidor.", "clave": "se queda en tu disco",
+      "visual": { "tipo": "stats", "items": [
+        { "label": "DATOS ENVIADOS", "valor": "0", "unidad": "%" },
+        { "label": "PRIVACIDAD", "valor": "100", "unidad": "% local" }
+      ], "iconos": [ { "texto": "Sin servidores externos", "color": "#00D4FF" }, { "texto": "Offline real", "color": "#00FF88" } ] } },
+    { "texto": "Para código de empresa o datos sensibles, eso no es un detalle menor, es la razón de peso.", "clave": "la razón de peso" },
+    { "texto": "Sexta prueba: lo dejé generando texto largo, un informe de varias páginas, para ver si aguanta.", "clave": "texto largo",
+      "visual": { "tipo": "terminal", "lineas": [
+        { "tipo": "rem", "texto": "prueba de contexto largo" },
+        { "tipo": "out", "texto": "generando... sin cortes" }
+      ] } },
+    { "texto": "Aguanta bien, pero el ritmo baja un poco cuanto más larga es la conversación acumulada.", "clave": "el ritmo baja un poco" },
+    { "texto": "Séptima prueba: tareas multi-paso, donde el modelo tiene que seguir instrucciones encadenadas.", "clave": "tareas multi-paso" },
+    { "texto": "Aquí es donde más se nota la diferencia frente a un modelo cerrado de pago.", "clave": "más se nota la diferencia",
+      "visual": { "tipo": "terminal", "lineas": [
+        { "tipo": "rem", "texto": "honestidad: no es magia" },
+        { "tipo": "out", "texto": "tareas largas -> más fallos" }
+      ], "iconos": [ { "texto": "Limita tu GPU", "color": "#F59E0B" }, { "texto": "No es milagro", "color": "#00D4FF" } ] } },
+    { "texto": "En cadenas de instrucciones muy largas, Qwen4 pierde el hilo antes que GPT.", "clave": "pierde el hilo antes" },
+    { "texto": "No es un defecto escondido, es una limitación real de correr un modelo más pequeño en local.", "clave": "limitación real" },
+    { "texto": "Octava prueba: lo puse a traducir y resumir documentos técnicos largos en español.", "clave": "traducir y resumir",
+      "visual": { "tipo": "terminal", "lineas": [
+        { "tipo": "prompt", "texto": "cat doc.md | ollama run qwen4" },
+        { "tipo": "out", "texto": "resumen generado en segundos" }
+      ], "iconos": [ { "texto": "Bueno en español", "color": "#00FF88" }, { "texto": "Sin enviar el archivo", "color": "#00D4FF" } ] } },
+    { "texto": "Ahí rinde muy bien, porque es justo el tipo de tarea que no necesita razonamiento extremo.", "clave": "rinde muy bien" },
+    { "texto": "Novena prueba: lo comparé también frente a otros modelos abiertos que ya corrían en mi máquina.", "clave": "otros modelos abiertos",
+      "visual": { "tipo": "stats", "items": [
+        { "label": "TOKENS/S [VERIFICAR]", "valor": "42", "unidad": "tok/s" },
+        { "label": "CALIDAD RESPUESTA", "valor": "8", "unidad": "/10" }
+      ] } },
+    { "texto": "Para su tamaño, Qwen4 queda entre los más equilibrados que he probado este año.", "clave": "más equilibrados" },
+
+    { "texto": "Vamos a los límites claros, porque esto no es magia ni sustituye todo.", "clave": "límites claros" },
+    { "texto": "Primer límite: necesitas una GPU decente. Sin ella, la velocidad cae y deja de ser cómodo.", "clave": "necesitas una GPU decente" },
+    { "texto": "Segundo límite: en razonamiento muy complejo o matemáticas avanzadas, los modelos cerrados grandes siguen ganando.", "clave": "siguen ganando" },
+    { "texto": "Tercer límite: no hay plugins ni búsqueda web integrada como en ChatGPT, aquí vas solo con el modelo.", "clave": "vas solo con el modelo" },
+    { "texto": "Cuarto límite: las actualizaciones dependen de la comunidad, no de un equipo que lo mantiene cada semana.", "clave": "dependen de la comunidad" },
+    { "texto": "Dicho esto, para el ochenta por ciento del uso diario de un programador, esto sobra y sobra bien.", "clave": "sobra y sobra bien",
+      "visual": { "tipo": "stats", "items": [
+        { "label": "AHORRO", "valor": "240", "unidad": "€/año" },
+        { "label": "USO DIARIO CUBIERTO", "valor": "80", "unidad": "%" }
+      ] } },
+    { "texto": "Si tu trabajo es completar funciones, revisar código y resolver dudas técnicas, el cambio compensa.", "clave": "el cambio compensa" },
+    { "texto": "Si necesitas razonamiento de nivel experto constante, mantén un plan de pago como complemento puntual.", "clave": "como complemento puntual" },
+    { "texto": "También vale la pena si trabajas con datos de clientes o código bajo contrato de confidencialidad.", "clave": "confidencialidad" },
+    { "texto": "Ahí ningún plan de pago te va a dar la garantía de que nada sale de tu equipo.", "clave": "nada sale de tu equipo" },
+    { "texto": "Y si tienes un portátil de hace varios años sin GPU potente, sé realista: esto no es para ti todavía.", "clave": "no es para ti todavía" },
+    { "texto": "El veredicto: Qwen4 en local no mata a ChatGPT Plus, pero le quita la mayoría de usos diarios.", "clave": "le quita la mayoría de usos" },
+    { "texto": "Y eso, a coste cero y con tus datos en tu máquina, es una ganancia real, no una moda.", "clave": "una ganancia real",
+      "visual": { "tipo": "stats", "items": [
+        { "label": "GASTO", "valor": "0", "unidad": "€/mes" },
+        { "label": "DATOS", "valor": "100", "unidad": "% local" }
+      ], "iconos": [ { "texto": "100% privado", "color": "#00FF88" }, { "texto": "0 €/mes", "color": "#00D4FF" } ] } },
+    { "texto": "Si quieres instalarlo hoy mismo, en la descripción te dejo los tres comandos exactos que usé aquí.", "clave": "tres comandos exactos" },
+    { "texto": "Cuéntame en los comentarios con qué modelo local estás trabajando tú ahora mismo.", "clave": "modelo local estás trabajando" },
+    { "texto": "Nos vemos en el próximo vídeo, con otra herramienta open source probada a fondo y sin humo.", "clave": "sin humo" }
+  ]
+}

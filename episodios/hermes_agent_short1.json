@@ -1,0 +1,41 @@
+{
+  "id": "hermes_agent_short1",
+  "formato": "short",
+  "titulo": "El agente IA que aprende solo, gratis",
+  "voz": "es-ES-AlvaroNeural",
+  "velocidad": "+5%",
+  "fonetica": { "Nous Research": "Náus Risorch", "Hermes": "Jérmis", "MIT": "eme ai ti" },
+  "escenas": [
+    { "texto": "Nous Research soltó Hermes Agent: un agente de IA que corre en tu máquina y se vuelve más listo cada día.", "clave": "Hermes Agent",
+      "visual": { "tipo": "terminal", "lineas": [
+        { "tipo": "prompt", "texto": "curl hermes-agent.nousresearch.com/install.sh | bash" },
+        { "tipo": "rem", "texto": "una línea, tu propia máquina" }
+      ], "iconos": [ { "texto": "Open source", "color": "#00FF88" }, { "texto": "Licencia MIT", "color": "#00D4FF" } ] } },
+    { "texto": "Nada de telemetría ni nube obligatoria: toda la memoria se queda guardada en tu propio disco.", "clave": "en tu propio disco",
+      "visual": { "tipo": "stats", "items": [
+        { "label": "DATOS ENVIADOS", "valor": "0", "unidad": "%" },
+        { "label": "MEMORIA LOCAL", "valor": "100", "unidad": "%" }
+      ], "iconos": [ { "texto": "Sin telemetría", "color": "#00FF88" }, { "texto": "Todo en ~/.hermes", "color": "#00D4FF" } ] } },
+    { "texto": "La gracia es que aprende habilidades nuevas solo y las recuerda la próxima vez que lo uses.", "clave": "aprende habilidades nuevas",
+      "visual": { "tipo": "terminal", "lineas": [
+        { "tipo": "rem", "texto": "crea y guarda sus propias skills" },
+        { "tipo": "out", "texto": "40+ habilidades de serie" }
+      ] } },
+    { "texto": "Le puedes escribir desde la terminal, Telegram, Discord, Slack o email: la memoria es la misma en todos.", "clave": "la memoria es la misma",
+      "visual": { "tipo": "stats", "items": [
+        { "label": "CANALES DE CHAT", "valor": "5", "unidad": "+" },
+        { "label": "MEMORIA COMPARTIDA", "valor": "1", "unidad": "sola" }
+      ], "iconos": [ { "texto": "Terminal y chat", "color": "#00FF88" }, { "texto": "Un solo cerebro", "color": "#00D4FF" } ] } },
+    { "texto": "Tú eliges qué modelo lo mueve: el tuyo propio, OpenRouter o cualquier proveedor que configures.", "clave": "tú eliges qué modelo",
+      "visual": { "tipo": "terminal", "lineas": [
+        { "tipo": "rem", "texto": "agnóstico de modelo" },
+        { "tipo": "out", "texto": "tu API key, tu elección" }
+      ] } },
+    { "texto": "Es software libre bajo licencia MIT: lo puedes auditar, modificar y usar gratis para siempre.", "clave": "gratis para siempre",
+      "visual": { "tipo": "stats", "items": [
+        { "label": "LICENCIA", "valor": "MIT", "unidad": "" },
+        { "label": "COSTE", "valor": "0", "unidad": "€" }
+      ], "iconos": [ { "texto": "Código auditable", "color": "#00FF88" }, { "texto": "Sin suscripción", "color": "#00D4FF" } ] } },
+    { "texto": "En el vídeo largo te enseño la instalación completa, sus límites reales y cómo le puse a prueba.", "clave": "vídeo largo" }
+  ]
+}

@@ -26,7 +26,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent
-FPS = 60
+FPS = 30
 SR = 48000
 N_BANDS = 20
 GAP_S = 0.22          # silencio entre escenas
@@ -259,7 +259,8 @@ def main() -> None:
     w, h = FORMATOS[formato]
     timeline = {"id": ep["id"], "titulo": ep.get("titulo", ""), "formato": formato,
                 "width": w, "height": h, "fps": FPS, "duration": round(duracion, 3),
-                "frames": n_frames, "tts_mock": args.tts_mock, "captions": captions}
+                "frames": n_frames, "tts_mock": args.tts_mock, "captions": captions,
+                "visuales": [esc.get("visual") for esc in ep["escenas"]]}
     (out / "timeline.json").write_text(json.dumps(timeline, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "tts_text.json").write_text(json.dumps(tts_log, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"[ok] {duracion:.2f}s · {n_frames} fotogramas · {len(captions)} subtítulos -> {out}")
