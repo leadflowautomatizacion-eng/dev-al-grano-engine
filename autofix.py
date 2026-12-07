@@ -159,6 +159,10 @@ def preparar_episodio(ep: dict, dic_base: dict[str, str]) -> tuple[dict, dict]:
     ep = json.loads(json.dumps(ep))
     informe: dict = {"textos_normalizados": [], "claves_corregidas": [], "fonetica_auto": {}}
     dic = {**dic_base, **(ep.get("fonetica") or {})}
+    titulo = normalizar_texto(ep.get("titulo", "")).rstrip(".")
+    if titulo != ep.get("titulo", ""):
+        informe["textos_normalizados"].append({"escena": "titulo", "antes": ep.get("titulo"), "despues": titulo})
+        ep["titulo"] = titulo
     for i, esc in enumerate(ep["escenas"]):
         original = esc.get("texto", "")
         limpio = normalizar_texto(original)
