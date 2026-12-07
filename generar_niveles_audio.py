@@ -37,7 +37,8 @@ FORMATOS = {"largo": (1920, 1080), "short": (1080, 1920)}
 
 def cargar_diccionario(extra: dict | None = None) -> dict[str, str]:
     data = json.loads((ROOT / "diccionario_fonetico.json").read_text(encoding="utf-8"))
-    terms = dict(data["terminos"])
+    terms = dict(data.get("terminos_auto", {}))     # aprendidos automáticamente (revisables)
+    terms.update(data["terminos"])                    # los manuales mandan
     terms.update(extra or {})
     return terms
 
@@ -100,12 +101,14 @@ async def tts_edge(texto: str, voz: str, velocidad: str, out_mp3: Path) -> list[
     return palabras
 
 
-def tts_mock(texto: str, seed: int) -> tuple[np.ndarray, list[tuple[float, float]]]:
+def tts_mock(texto: str, seed: int, velocidad: str = "+0%") -> tuple[np.ndarray, list[tuple[float, float]]]:
     """Voz sintética (sin red) con envolvente silábica: solo para probar el pipeline."""
     rng = np.random.default_rng(seed)
+    m = re.match(r"([+-]?\d+)%", velocidad or "")
+    ritmo = 1 + (int(m.group(1)) if m else 0) / 100
     palabras, chunks, t = [], [], 0.0
     for w in texto.split():
-        dur = 0.09 + 0.055 * len(re.sub(r"\W", "", w))
+        dur = (0.09 + 0.055 * len(re.sub(r"\W", "", w))) / ritmo
         n = int(dur * SR)
         tt = np.arange(n) / SR
         f0 = 110 + 25 * rng.standard_normal()
@@ -115,7 +118,7 @@ def tts_mock(texto: str, seed: int) -> tuple[np.ndarray, list[tuple[float, float
         chunks.append(0.18 * voz * env)
         palabras.append((t, t + dur))
         t += dur
-        pausa = 0.28 if w[-1] in ".,;:!?" else 0.05
+        pausa = (0.28 if w[-1] in ".,;:!?" else 0.05) / ritmo
         chunks.append(np.zeros(int(pausa * SR))); t += pausa
     return np.concatenate(chunks).astype(np.float32), palabras
 
@@ -198,17 +201,31 @@ def main() -> None:
     ap.add_argument("episodio")
     ap.add_argument("--build", default="build")
     ap.add_argument("--tts-mock", action="store_true", help="voz sintética sin red (solo pruebas)")
+    ap.add_argument("--velocidad", help="sobrescribe la velocidad del guion (p. ej. +12%%)")
+    ap.add_argument("--max-palabras", type=int, help="palabras máx. por subtítulo")
     args = ap.parse_args()
 
-    ep = json.loads(Path(args.episodio).read_text(encoding="utf-8"))
+    from autofix import preparar_episodio
+    ep_original = json.loads(Path(args.episodio).read_text(encoding="utf-8"))
+    ep, informe = preparar_episodio(ep_original, cargar_diccionario())
+    if args.velocidad:
+        ep["velocidad"] = args.velocidad
     formato = ep.get("formato", "largo")
     if formato not in FORMATOS:
         sys.exit(f"formato inválido: {formato}")
     out = Path(args.build) / ep["id"]
     out.mkdir(parents=True, exist_ok=True)
+    (out / "episodio_corregido.json").write_text(json.dumps(ep, ensure_ascii=False, indent=1), encoding="utf-8")
+    (out / "autofix.json").write_text(json.dumps(informe, ensure_ascii=False, indent=1), encoding="utf-8")
+    for k, v in informe["fonetica_auto"].items():
+        print(f"[autofix] fonética: {k} → «{v}»")
+    for c in informe["claves_corregidas"]:
+        print(f"[autofix] clave escena {c['escena']}: {c['antes']!r} → {c['despues']!r} ({c['motivo']})")
+    for t in informe["textos_normalizados"]:
+        print(f"[autofix] texto escena {t['escena']} limpiado")
     dic = cargar_diccionario(ep.get("fonetica"))
     voz, vel = ep.get("voz", "es-ES-AlvaroNeural"), ep.get("velocidad", "+0%")
-    max_pal = 5 if formato == "short" else 8
+    max_pal = args.max_palabras or (5 if formato == "short" else 8)
 
     pistas, captions, tts_log, t0 = [], [], [], 0.0
     for i, esc in enumerate(ep["escenas"]):
@@ -216,7 +233,7 @@ def main() -> None:
         tts_txt = aplicar_fonetica(texto, dic)
         tts_log.append({"escena": i, "texto": texto, "tts": tts_txt})
         if args.tts_mock:
-            audio, limites = tts_mock(tts_txt, seed=i)
+            audio, limites = tts_mock(tts_txt, seed=i, velocidad=vel)
         else:
             mp3 = out / f"escena_{i:03d}.mp3"
             limites = asyncio.run(tts_edge(tts_txt, voz, vel, mp3))

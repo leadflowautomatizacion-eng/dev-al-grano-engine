@@ -18,7 +18,7 @@ on:
       - "episodios/*.json"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: render-${{ github.ref }}-${{ inputs.episodio || github.sha }}
@@ -83,17 +83,50 @@ jobs:
         id: ep
         run: echo "id=$(jq -r .id '${{ matrix.episodio }}')" >> "$GITHUB_OUTPUT"
 
-      - name: 1 · Voz edge-tts + audio_levels.json (60 fps, 20 bandas + rms)
-        run: python generar_niveles_audio.py "${{ matrix.episodio }}"
-
-      - name: 2 · Render Playwright + FFmpeg (60 fps)
-        env:
-          MAX_SEG: ${{ inputs.max_seg || '0' }}
-        run: python render_video.py "${{ matrix.episodio }}" --workers 4 --max-seg "$MAX_SEG"
-
-      - name: 3 · QA automático
+      - name: Voz + render 60 fps + QA con autocorrección y reintentos
         if: ${{ (inputs.max_seg || '0') == '0' }}
-        run: set -o pipefail; python qa_check.py "${{ matrix.episodio }}" | tee "build/${{ steps.ep.outputs.id }}/qa.txt"
+        run: |
+          set -o pipefail
+          python pipeline.py "${{ matrix.episodio }}" --guardar --intentos 3 --workers 4 \
+            | tee "build/${{ steps.ep.outputs.id }}.log"
+          cp "build/${{ steps.ep.outputs.id }}.log" "build/${{ steps.ep.outputs.id }}/qa.txt"
+
+      - name: Prueba rápida (solo los primeros segundos, sin QA)
+        if: ${{ (inputs.max_seg || '0') != '0' }}
+        run: |
+          python generar_niveles_audio.py "${{ matrix.episodio }}"
+          python render_video.py "${{ matrix.episodio }}" --workers 4 --max-seg "${{ inputs.max_seg }}"
+
+      - name: Resumen de autocorrecciones
+        if: always()
+        run: |
+          f="build/${{ steps.ep.outputs.id }}/autofix.json"
+          [ -f "$f" ] || exit 0
+          {
+            echo "### Autocorrección · ${{ steps.ep.outputs.id }}"
+            echo '```'
+            grep -E "\[autofix\]|\[pipeline\]|QA:" "build/${{ steps.ep.outputs.id }}.log" 2>/dev/null || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Guardar términos aprendidos y guion corregido
+        if: ${{ success() && (inputs.max_seg || '0') == '0' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          rama="${GITHUB_REF_NAME}"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin "$rama"
+            git reset -q --hard "origin/$rama"
+            # reaplica lo aprendido sobre la versión más reciente (sin conflictos entre episodios en paralelo)
+            python pipeline.py "${{ matrix.episodio }}" --solo-guardar
+            git add diccionario_fonetico.json "${{ matrix.episodio }}"
+            if git diff --cached --quiet; then echo "Nada que guardar"; exit 0; fi
+            git commit -q -m "autofix: ${{ steps.ep.outputs.id }} (fonética aprendida / guion corregido)"
+            git push -q origin "HEAD:$rama" && exit 0
+            sleep $((i * 4))
+          done
+          echo "::warning::No se pudieron guardar los términos aprendidos (el MP4 sí está listo)"
 
       - name: Subir MP4 (Artifact descargable)
         uses: actions/upload-artifact@v4
@@ -114,4 +147,7 @@ jobs:
             build/${{ steps.ep.outputs.id }}/tts_text.json
             build/${{ steps.ep.outputs.id }}/qa_report.json
             build/${{ steps.ep.outputs.id }}/qa.txt
+            build/${{ steps.ep.outputs.id }}/autofix.json
+            build/${{ steps.ep.outputs.id }}/pipeline.json
+            build/${{ steps.ep.outputs.id }}/episodio_corregido.json
           if-no-files-found: ignore

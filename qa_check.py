@@ -180,6 +180,9 @@ def main() -> None:
 
     ep = json.loads(Path(args.episodio).read_text(encoding="utf-8"))
     build = Path(args.build) / ep["id"]
+    corregido = build / "episodio_corregido.json"          # guion tras autofix (lo que se renderizó)
+    if corregido.exists():
+        ep = json.loads(corregido.read_text(encoding="utf-8"))
     timeline = json.loads((build / "timeline.json").read_text(encoding="utf-8"))
     video = Path(args.video) if args.video else build / f"{ep['id']}.mp4"
     print(f"== QA Dev Al Grano · {ep['id']} ({timeline['formato']}) ==")
