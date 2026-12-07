@@ -1,0 +1,38 @@
+{
+  "id": "openclaw_short_1",
+  "formato": "short",
+  "titulo": "La trampa del coste: 380 $ en una noche",
+  "voz": "es-ES-AlvaroNeural",
+  "velocidad": "+0%",
+  "fonetica": {},
+  "escenas": [
+    {
+      "texto": "Primera trampa: el coste. OpenClaw es gratis.",
+      "clave": "OpenClaw"
+    },
+    {
+      "texto": "Pero cada vez que piensa, consume tokens de pago de tu clave de inteligencia artificial.",
+      "clave": "tokens"
+    },
+    {
+      "texto": "Hay un caso documentado de una tarea mal configurada, sin límite, que generó cientos de dólares en un solo día.",
+      "clave": "sin límite"
+    },
+    {
+      "texto": "Otro caso más concreto: una comprobación rutinaria programada para repetirse sola.",
+      "clave": "rutinaria"
+    },
+    {
+      "texto": "Cada vez enviando 120.000 tokens de contexto, solo para decir que todo iba bien.",
+      "clave": "120.000 tokens"
+    },
+    {
+      "texto": "380 dólares en una noche, por un simple saludo automático.",
+      "clave": "380 dólares"
+    },
+    {
+      "texto": "Las demás trampas y cómo evitarlas, en el vídeo completo del canal.",
+      "clave": "vídeo completo"
+    }
+  ]
+}

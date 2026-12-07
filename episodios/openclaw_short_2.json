@@ -1,0 +1,34 @@
+{
+  "id": "openclaw_short_2",
+  "formato": "short",
+  "titulo": "React: 8 años. Esto: 2 días",
+  "voz": "es-ES-AlvaroNeural",
+  "velocidad": "+0%",
+  "fonetica": {},
+  "escenas": [
+    {
+      "texto": "Un desarrollador austriaco hizo un proyecto de fin de semana en noviembre.",
+      "clave": "fin de semana"
+    },
+    {
+      "texto": "Para marzo, había superado a React en estrellas de GitHub.",
+      "clave": "GitHub"
+    },
+    {
+      "texto": "Para hacerse una idea: a React le costó 8 años llegar a las 100.000.",
+      "clave": "React"
+    },
+    {
+      "texto": "A Linux le costó 30 llegar a hitos parecidos de adopción.",
+      "clave": "Linux"
+    },
+    {
+      "texto": "A este proyecto, OpenClaw, le costó 2 días.",
+      "clave": "OpenClaw"
+    },
+    {
+      "texto": "¿Revolución o puro humo? Lo pruebo a fondo, sin humo, en el vídeo completo. Te espero en el canal.",
+      "clave": "sin humo"
+    }
+  ]
+}
