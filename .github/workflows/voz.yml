@@ -1,0 +1,41 @@
+name: Voz para Remotion
+
+# Genera la voz (edge-tts + diccionario fonético) y los tiempos de subtítulos de un guion
+# para composiciones de Remotion. Uso: Actions → "Voz para Remotion" → guion: remotion/voz/<id>.json
+# Artifact: voz-<id> con audio.wav (48 kHz), timeline.json (subtítulos con tiempos) y tts_text.json.
+
+on:
+  workflow_dispatch:
+    inputs:
+      guion:
+        description: "Guion de voz (ruta en remotion/voz/)"
+        required: true
+        default: "remotion/voz/qwen4_short.json"
+        type: string
+
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dependencias
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q "edge-tts>=7.0" "numpy>=1.26"
+      - name: Generar voz y tiempos
+        id: gen
+        run: |
+          ID=$(python -c "import json;print(json.load(open('${{ inputs.guion }}'))['id'])")
+          echo "id=$ID" >> "$GITHUB_OUTPUT"
+          python generar_niveles_audio.py "${{ inputs.guion }}" --build build --max-palabras 4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voz-${{ steps.gen.outputs.id }}
+          path: |
+            build/${{ steps.gen.outputs.id }}/audio.wav
+            build/${{ steps.gen.outputs.id }}/timeline.json
+            build/${{ steps.gen.outputs.id }}/tts_text.json
+            build/${{ steps.gen.outputs.id }}/episodio_corregido.json

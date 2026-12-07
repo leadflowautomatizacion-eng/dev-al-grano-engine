@@ -1,0 +1,15 @@
+{
+  "id": "qwen4_short",
+  "formato": "short",
+  "titulo": "Qwen 4 en tu PC: 0€ al mes",
+  "voz": "es-ES-AlvaroNeural",
+  "velocidad": "+0%",
+  "fonetica": { "run": "ran" },
+  "escenas": [
+    { "visual": 0, "texto": "Alibaba acaba de soltar Qwen4, y lo puedes usar gratis en tu PC.", "clave": "Qwen4" },
+    { "visual": 0, "texto": "La IA en la nube te cobra una suscripción de 20 euros al mes. Qwen4 es de pesos abiertos: corre en local, sin cuota, privado y sin conexión.", "clave": "20 euros" },
+    { "visual": 1, "texto": "Un solo comando en terminal: ollama run qwen4. Y genera código a toda velocidad, en tu propia GPU.", "clave": "comando" },
+    { "visual": 2, "texto": "En código y lógica compite con modelos de 20 euros al mes, pagando cero euros al mes.", "clave": "cero euros" },
+    { "visual": 2, "texto": "¿Cuánta memoria necesitas y cuánto corre de verdad? Lo mido con números reales en el vídeo completo del canal.", "clave": "números reales" }
+  ]
+}
