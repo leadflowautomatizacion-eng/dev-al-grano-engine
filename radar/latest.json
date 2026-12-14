@@ -1,6 +1,6 @@
 {
- "generado": "2026-12-07T06:40:03+00:00",
- "semana": "2026-W50",
+ "generado": "2026-12-14T08:36:54+00:00",
+ "semana": "2026-W51",
  "canal": "Dev Al Grano",
  "parametros": {
   "consulta": null,
@@ -47,21 +47,21 @@
   "transcripciones": "no disponibles (RequestBlocked); textos clave desde descripción/extracto"
  },
  "estadisticas": {
-  "unicos": 327,
-  "en_nicho": 77,
+  "unicos": 307,
+  "en_nicho": 84,
   "seleccionados": 12,
   "busquedas_fallidas": 0,
   "descartes": {
    "directo": 0,
    "fecha": 0,
-   "vistas": 188,
-   "duracion": 2,
-   "idioma": 15,
+   "vistas": 165,
+   "duracion": 1,
+   "idioma": 12,
    "nicho": 45
   },
   "por_pilar": {
-   "open_source": 2,
-   "ia_local": 6,
+   "open_source": 3,
+   "ia_local": 5,
    "cli": 2,
    "sin_humo": 2
   }
@@ -69,61 +69,67 @@
  "temas_calientes": [
   {
    "tema": "qwen4",
-   "videos": 23,
-   "vistas": 899067,
-   "canales": 20,
-   "mejor": "https://www.youtube.com/watch?v=9jSWQ9V5RUU",
-   "mejor_titulo": "Qwen4 35B Is INSANE – Is THIS the BEST Local AI Model?"
+   "videos": 42,
+   "vistas": 1762380,
+   "canales": 40,
+   "mejor": "https://www.youtube.com/watch?v=zk7fX6rsPfI",
+   "mejor_titulo": "$10,000 Fine for downloading QWEN 4 Is Coming. Save Local AI"
   },
   {
    "tema": "ollama",
-   "videos": 8,
-   "vistas": 278775,
-   "canales": 6,
-   "mejor": "https://www.youtube.com/watch?v=6B0rdCDR7E8",
-   "mejor_titulo": "Ollama Isn't the Fastest Way to Run Local AI Anymore"
+   "videos": 7,
+   "vistas": 132510,
+   "canales": 7,
+   "mejor": "https://www.youtube.com/watch?v=psrZDXh1Cfo",
+   "mejor_titulo": "Finally! The Best Alternative to Ollama and LM Studio.. Faster, Supports Arabic, and Controls You..."
+  },
+  {
+   "tema": "nvidia",
+   "videos": 3,
+   "vistas": 107953,
+   "canales": 3,
+   "mejor": "https://www.youtube.com/watch?v=VLzZ6DzQ5Og",
+   "mejor_titulo": "The Local AI Everyone Has Been Waiting For (Qwen4-35B-A3B on NVIDIA, Apple & AMD from 6GB VRAM)"
   },
   {
    "tema": "llama.cpp",
-   "videos": 7,
-   "vistas": 71404,
+   "videos": 6,
+   "vistas": 105102,
    "canales": 6,
-   "mejor": "https://www.youtube.com/watch?v=kMtTGVYqZvw",
-   "mejor_titulo": "Qwen4-35B-A3B on a 12GB GPU: 7x+ Speed Gap Across LM Studio, Ollama, llama.cpp & Strata [Local LLM]"
+   "mejor": "https://www.youtube.com/watch?v=l_64sR23yPM",
+   "mejor_titulo": "llama.cpp vs MLX vs Basalt: Which AI Engine Should You Use?"
   }
  ],
  "candidatos": [
   {
-   "id": "MN3gutdJ_-I",
-   "url": "https://www.youtube.com/watch?v=MN3gutdJ_-I",
-   "titulo": "LiberNT: A New Windows Alternative? This OS Is Surprisingly Interesting!",
-   "canal": "ZacsTech",
-   "pilar": "open_source",
-   "consulta": "open source alternative to",
-   "publicado": "2026-12-06",
-   "publicado_txt": "21h ago",
-   "dias": 0.875,
-   "vistas": 93212,
-   "vistas_dia": 106528,
+   "id": "ItYh94vpQBE",
+   "url": "https://www.youtube.com/watch?v=ItYh94vpQBE",
+   "titulo": "[Everything You Need to Know in One Video] The Complete Guide to Local AI: A Thorough Explanation...",
+   "canal": "パソコン博士TAIKI",
+   "pilar": "ia_local",
+   "consulta": "local ai",
+   "publicado": "2026-12-12",
+   "publicado_txt": "2d ago",
+   "dias": 2.0,
+   "vistas": 605636,
+   "vistas_dia": 302818,
    "likes": null,
    "comentarios": null,
    "engagement": null,
    "suscriptores": null,
    "ratio_vistas_suscriptores": null,
-   "duracion_s": 614,
+   "duracion_s": 2232,
    "cc": false,
    "relevancia": 0.67,
    "claves_nicho": [
-    "alternative",
-    "open-source"
+    "agent",
+    "local"
    ],
-   "temas": [
-    "libernt"
-   ],
-   "score_viral": 113985.0,
+   "temas": [],
+   "score_viral": 324015.3,
    "fuente_metadatos": "busqueda_youtube",
    "tags": [],
-   "extracto": "Discover LiberNT, an interesting open-source operating system taking a different approach to Windows compatibility.",
+   "extracto": "==================== Provided by: ASUS JAPAN\n\n💻 ASUS Agent Computer Special Site\nhttps://jp.asus.click/x1xyhi ...",
    "descripcion": null,
    "transcripcion": {
     "disponible": false,
@@ -132,14 +138,276 @@
    },
    "textos_clave": {
     "fuente": "extracto_busqueda",
-    "gancho_original": "Discover LiberNT, an interesting open-source operating system taking a different approach to Windows compatibility.",
+    "gancho_original": "==================== Provided by:.",
     "frases_clave": [
-     "Discover LiberNT, an interesting open-source operating system taking a different approach to Windows compatibility."
+     "==================== Provided by:.",
+     "ASUS JAPAN 💻 ASUS Agent Computer Special Site."
+    ],
+    "datos_y_cifras": [],
+    "cierre_original": null,
+    "herramientas": [],
+    "hashtags": [],
+    "capitulos": []
+   },
+   "adaptacion": {
+    "pilar": "IA y automatización en local sin pagar APIs",
+    "formato_sugerido": "largo",
+    "short_puente": true,
+    "angulo_dev_al_grano": "la herramienta del vídeo: probado en local, en español, sin humo y a 0 $/mes",
+    "checklist": [
+     "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
+     "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
+     "Bucle abierto cada 90–120 s y cambio visual cada 4–6 s",
+     "Veredicto final propio (¿merece la pena frente a la opción de pago?)",
+     "Añadir términos nuevos a diccionario_fonetico.json o al campo 'fonetica' del episodio"
+    ]
+   }
+  },
+  {
+   "id": "zk7fX6rsPfI",
+   "url": "https://www.youtube.com/watch?v=zk7fX6rsPfI",
+   "titulo": "$10,000 Fine for downloading QWEN 4 Is Coming. Save Local AI",
+   "canal": "Zubair Lutfullah Kakakhel",
+   "pilar": "ia_local",
+   "consulta": "local ai",
+   "publicado": "2026-12-12",
+   "publicado_txt": "2d ago",
+   "dias": 2.0,
+   "vistas": 192120,
+   "vistas_dia": 96060,
+   "likes": null,
+   "comentarios": null,
+   "engagement": null,
+   "suscriptores": null,
+   "ratio_vistas_suscriptores": null,
+   "duracion_s": 387,
+   "cc": false,
+   "relevancia": 0.67,
+   "claves_nicho": [
+    "local",
+    "qwen"
+   ],
+   "temas": [
+    "qwen4"
+   ],
+   "score_viral": 102784.2,
+   "fuente_metadatos": "busqueda_youtube",
+   "tags": [],
+   "extracto": "Want AI set up properly for your team? Book a call with me: ...",
+   "descripcion": null,
+   "transcripcion": {
+    "disponible": false,
+    "palabras": 0,
+    "archivo": null
+   },
+   "textos_clave": {
+    "fuente": "extracto_busqueda",
+    "gancho_original": "Want AI set up properly for your team?.",
+    "frases_clave": [
+     "Want AI set up properly for your team?."
     ],
     "datos_y_cifras": [],
     "cierre_original": null,
     "herramientas": [
-     "LiberNT"
+     "QWEN 4"
+    ],
+    "hashtags": [],
+    "capitulos": []
+   },
+   "adaptacion": {
+    "pilar": "IA y automatización en local sin pagar APIs",
+    "formato_sugerido": "largo",
+    "short_puente": true,
+    "angulo_dev_al_grano": "QWEN 4: probado en local, en español, sin humo y a 0 $/mes",
+    "checklist": [
+     "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
+     "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
+     "Bucle abierto cada 90–120 s y cambio visual cada 4–6 s",
+     "Veredicto final propio (¿merece la pena frente a la opción de pago?)",
+     "Añadir términos nuevos a diccionario_fonetico.json o al campo 'fonetica' del episodio"
+    ]
+   }
+  },
+  {
+   "id": "UceVAUQfJmU",
+   "url": "https://www.youtube.com/watch?v=UceVAUQfJmU",
+   "titulo": "New local AI image editor is here (open Nanobanana)",
+   "canal": "AI Search",
+   "pilar": "ia_local",
+   "consulta": "local ai",
+   "publicado": "2026-12-11",
+   "publicado_txt": "3d ago",
+   "dias": 3.0,
+   "vistas": 212779,
+   "vistas_dia": 70926,
+   "likes": null,
+   "comentarios": null,
+   "engagement": null,
+   "suscriptores": null,
+   "ratio_vistas_suscriptores": null,
+   "duracion_s": 1133,
+   "cc": false,
+   "relevancia": 1.0,
+   "claves_nicho": [
+    "comfyui",
+    "local",
+    "offline"
+   ],
+   "temas": [],
+   "score_viral": 99296.9,
+   "fuente_metadatos": "busqueda_youtube",
+   "tags": [],
+   "extracto": "Ideogram 4.6 dev review & tutorial. How to use Ideogram 4.6 in ComfyUI. Free offline image generator & editor. Thanks to our ...",
+   "descripcion": null,
+   "transcripcion": {
+    "disponible": false,
+    "palabras": 0,
+    "archivo": null
+   },
+   "textos_clave": {
+    "fuente": "extracto_busqueda",
+    "gancho_original": "Ideogram 4.6 dev review & tutorial.",
+    "frases_clave": [
+     "Free offline image generator & editor."
+    ],
+    "datos_y_cifras": [],
+    "cierre_original": null,
+    "herramientas": [
+     "Ideogram"
+    ],
+    "hashtags": [],
+    "capitulos": []
+   },
+   "adaptacion": {
+    "pilar": "IA y automatización en local sin pagar APIs",
+    "formato_sugerido": "largo",
+    "short_puente": true,
+    "angulo_dev_al_grano": "Ideogram: probado en local, en español, sin humo y a 0 $/mes",
+    "checklist": [
+     "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
+     "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
+     "Bucle abierto cada 90–120 s y cambio visual cada 4–6 s",
+     "Veredicto final propio (¿merece la pena frente a la opción de pago?)",
+     "Añadir términos nuevos a diccionario_fonetico.json o al campo 'fonetica' del episodio"
+    ]
+   }
+  },
+  {
+   "id": "l_64sR23yPM",
+   "url": "https://www.youtube.com/watch?v=l_64sR23yPM",
+   "titulo": "llama.cpp vs MLX vs Basalt: Which AI Engine Should You Use?",
+   "canal": "Bart Explains Local AI and Bart Slodyczka",
+   "pilar": "ia_local",
+   "consulta": "llama.cpp",
+   "publicado": "2026-12-12",
+   "publicado_txt": "2d ago",
+   "dias": 2.0,
+   "vistas": 49988,
+   "vistas_dia": 24994,
+   "likes": null,
+   "comentarios": null,
+   "engagement": null,
+   "suscriptores": null,
+   "ratio_vistas_suscriptores": null,
+   "duracion_s": 855,
+   "cc": false,
+   "relevancia": 1.0,
+   "claves_nicho": [
+    "llama",
+    "local",
+    "model"
+   ],
+   "temas": [
+    "llama.cpp"
+   ],
+   "score_viral": 34991.6,
+   "fuente_metadatos": "busqueda_youtube",
+   "tags": [],
+   "extracto": "What changes when you swap the engine behind a local AI model? I tested how long my Mac Studio took to start answering a ... ... the table up front you've got Llama CPP Strata Basalt MLX Splash and OMLX plus two big server options on Nvidia called VLLM ...",
+   "descripcion": null,
+   "transcripcion": {
+    "disponible": false,
+    "palabras": 0,
+    "archivo": null
+   },
+   "textos_clave": {
+    "fuente": "extracto_busqueda",
+    "gancho_original": "What changes when you swap the engine behind a local AI model?.",
+    "frases_clave": [
+     "the table up front you've got Llama CPP Strata Basalt MLX Splash and OMLX plus two big server options on Nvidia called VLLM."
+    ],
+    "datos_y_cifras": [],
+    "cierre_original": null,
+    "herramientas": [
+     "llama.cpp",
+     "NVIDIA",
+     "Basalt"
+    ],
+    "hashtags": [],
+    "capitulos": []
+   },
+   "adaptacion": {
+    "pilar": "IA y automatización en local sin pagar APIs",
+    "formato_sugerido": "largo",
+    "short_puente": true,
+    "angulo_dev_al_grano": "llama.cpp, NVIDIA, Basalt: probado en local, en español, sin humo y a 0 $/mes",
+    "checklist": [
+     "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
+     "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
+     "Bucle abierto cada 90–120 s y cambio visual cada 4–6 s",
+     "Veredicto final propio (¿merece la pena frente a la opción de pago?)",
+     "Añadir términos nuevos a diccionario_fonetico.json o al campo 'fonetica' del episodio"
+    ]
+   }
+  },
+  {
+   "id": "fUxOSyJAx_g",
+   "url": "https://www.youtube.com/watch?v=fUxOSyJAx_g",
+   "titulo": "My Mac Mini Replaced My $200 AI Subscription (Qwen 4, 0$)",
+   "canal": "Jad M.H  | AI Automation",
+   "pilar": "open_source",
+   "consulta": "ollama",
+   "publicado": "2026-12-10",
+   "publicado_txt": "4d ago",
+   "dias": 4.0,
+   "vistas": 110764,
+   "vistas_dia": 27691,
+   "likes": null,
+   "comentarios": null,
+   "engagement": null,
+   "suscriptores": null,
+   "ratio_vistas_suscriptores": null,
+   "duracion_s": 738,
+   "cc": false,
+   "relevancia": 0.67,
+   "claves_nicho": [
+    "free",
+    "subscription"
+   ],
+   "temas": [
+    "qwen4"
+   ],
+   "score_viral": 29629.4,
+   "fuente_metadatos": "busqueda_youtube",
+   "tags": [],
+   "extracto": "Final Phase, my platform Skool.com/aiediting Cortex + Amethyst, my two new AI editors, free in NextPhase (my free Skool) ...",
+   "descripcion": null,
+   "transcripcion": {
+    "disponible": false,
+    "palabras": 0,
+    "archivo": null
+   },
+   "textos_clave": {
+    "fuente": "extracto_busqueda",
+    "gancho_original": "Final Phase, my platform Skool.com/aiediting Cortex + Amethyst, my two new AI editors, free in NextPhase (my free Skool).",
+    "frases_clave": [
+     "Final Phase, my platform Skool.com/aiediting Cortex + Amethyst, my two new AI editors, free in NextPhase (my free Skool)."
+    ],
+    "datos_y_cifras": [],
+    "cierre_original": null,
+    "herramientas": [
+     "Qwen 4",
+     "Skool"
     ],
     "hashtags": [],
     "capitulos": []
@@ -148,7 +416,7 @@
     "pilar": "Alternativas Open Source a software de pago",
     "formato_sugerido": "largo",
     "short_puente": true,
-    "angulo_dev_al_grano": "LiberNT: probado en local, en español, sin humo y a 0 $/mes",
+    "angulo_dev_al_grano": "Qwen 4, Skool: probado en local, en español, sin humo y a 0 $/mes",
     "checklist": [
      "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
      "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
@@ -159,291 +427,34 @@
    }
   },
   {
-   "id": "9jSWQ9V5RUU",
-   "url": "https://www.youtube.com/watch?v=9jSWQ9V5RUU",
-   "titulo": "Qwen4 35B Is INSANE – Is THIS the BEST Local AI Model?",
-   "canal": "Bijan Bowen",
-   "pilar": "ia_local",
-   "consulta": "local ai",
-   "publicado": "2026-12-05",
-   "publicado_txt": "2d ago",
-   "dias": 2.0,
-   "vistas": 154199,
-   "vistas_dia": 77100,
-   "likes": null,
-   "comentarios": null,
-   "engagement": null,
-   "suscriptores": null,
-   "ratio_vistas_suscriptores": null,
-   "duracion_s": 2646,
-   "cc": false,
-   "relevancia": 1.0,
-   "claves_nicho": [
-    "local",
-    "model",
-    "qwen"
-   ],
-   "temas": [
-    "qwen4"
-   ],
-   "score_viral": 107939.3,
-   "fuente_metadatos": "busqueda_youtube",
-   "tags": [],
-   "extracto": "Thanks to Switch AI for sponsoring this video: https://devtoolsacademy.link/Bijan Timestamps: 00:00 - Intro 01:45 - First Look 02:29 ...",
-   "descripcion": null,
-   "transcripcion": {
-    "disponible": false,
-    "palabras": 0,
-    "archivo": null
-   },
-   "textos_clave": {
-    "fuente": "extracto_busqueda",
-    "gancho_original": "Qwen4 35B Is INSANE – Is THIS the BEST Local AI Model?",
-    "frases_clave": [],
-    "datos_y_cifras": [],
-    "cierre_original": null,
-    "herramientas": [
-     "Qwen4 35B"
-    ],
-    "hashtags": [],
-    "capitulos": []
-   },
-   "adaptacion": {
-    "pilar": "IA y automatización en local sin pagar APIs",
-    "formato_sugerido": "largo",
-    "short_puente": true,
-    "angulo_dev_al_grano": "Qwen4 35B: probado en local, en español, sin humo y a 0 $/mes",
-    "checklist": [
-     "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
-     "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
-     "Bucle abierto cada 90–120 s y cambio visual cada 4–6 s",
-     "Veredicto final propio (¿merece la pena frente a la opción de pago?)",
-     "Añadir términos nuevos a diccionario_fonetico.json o al campo 'fonetica' del episodio"
-    ]
-   }
-  },
-  {
-   "id": "E4OfA1fs22A",
-   "url": "https://www.youtube.com/watch?v=E4OfA1fs22A",
-   "titulo": "Project Local AI: Running Qwen 4 locally as a total beginner",
-   "canal": "Klein Projects",
+   "id": "lTtug9ZOCbE",
+   "url": "https://www.youtube.com/watch?v=lTtug9ZOCbE",
+   "titulo": "Before You Spend Thousands on Local AI, Watch This",
+   "canal": "Kai",
    "pilar": "ia_local",
    "consulta": "run llm locally",
-   "publicado": "2026-12-06",
-   "publicado_txt": "1d ago",
-   "dias": 1.0,
-   "vistas": 73305,
-   "vistas_dia": 73305,
-   "likes": null,
-   "comentarios": null,
-   "engagement": null,
-   "suscriptores": null,
-   "ratio_vistas_suscriptores": null,
-   "duracion_s": 826,
-   "cc": false,
-   "relevancia": 1.0,
-   "claves_nicho": [
-    "local",
-    "locally",
-    "qwen"
-   ],
-   "temas": [
-    "qwen4"
-   ],
-   "score_viral": 102627.0,
-   "fuente_metadatos": "busqueda_youtube",
-   "tags": [],
-   "extracto": "I bought a Mac Studio to run AI locally. No cloud, my data stays on my desk. One day in, I wasn't sure if it was a smart decision or a ...",
-   "descripcion": null,
-   "transcripcion": {
-    "disponible": false,
-    "palabras": 0,
-    "archivo": null
-   },
-   "textos_clave": {
-    "fuente": "extracto_busqueda",
-    "gancho_original": "I bought a Mac Studio to run AI locally.",
-    "frases_clave": [
-     "No cloud, my data stays on my desk."
-    ],
-    "datos_y_cifras": [],
-    "cierre_original": null,
-    "herramientas": [
-     "Qwen 4"
-    ],
-    "hashtags": [],
-    "capitulos": []
-   },
-   "adaptacion": {
-    "pilar": "IA y automatización en local sin pagar APIs",
-    "formato_sugerido": "largo",
-    "short_puente": true,
-    "angulo_dev_al_grano": "Qwen 4: probado en local, en español, sin humo y a 0 $/mes",
-    "checklist": [
-     "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
-     "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
-     "Bucle abierto cada 90–120 s y cambio visual cada 4–6 s",
-     "Veredicto final propio (¿merece la pena frente a la opción de pago?)",
-     "Añadir términos nuevos a diccionario_fonetico.json o al campo 'fonetica' del episodio"
-    ]
-   }
-  },
-  {
-   "id": "OtcBaPBcCJA",
-   "url": "https://www.youtube.com/watch?v=OtcBaPBcCJA",
-   "titulo": "Hermes Agent just had it's biggest update yet",
-   "canal": "Alex Finn",
-   "pilar": "ia_local",
-   "consulta": "local ai agent",
-   "publicado": "2026-12-04",
-   "publicado_txt": "3d ago",
-   "dias": 3.0,
-   "vistas": 145013,
-   "vistas_dia": 48338,
-   "likes": null,
-   "comentarios": null,
-   "engagement": null,
-   "suscriptores": null,
-   "ratio_vistas_suscriptores": null,
-   "duracion_s": 974,
-   "cc": false,
-   "relevancia": 1.0,
-   "claves_nicho": [
-    "agent",
-    "deepseek",
-    "local"
-   ],
-   "temas": [],
-   "score_viral": 67672.7,
-   "fuente_metadatos": "busqueda_youtube",
-   "tags": [],
-   "extracto": "... Follow my Instagram! http://instagram.com/alexfinnai MASSIVE database of AI agent use cases: https://agentusecases.ai/ Sign ... ... different Hermes agents on there claud which is my anthropic agent DeepSeek which is my local AI agent that's actually running ...",
-   "descripcion": null,
-   "transcripcion": {
-    "disponible": false,
-    "palabras": 0,
-    "archivo": null
-   },
-   "textos_clave": {
-    "fuente": "extracto_busqueda",
-    "gancho_original": "MASSIVE database of AI agent use cases:.",
-    "frases_clave": [
-     "MASSIVE database of AI agent use cases:.",
-     "different Hermes agents on there claud which is my anthropic agent DeepSeek which is my local AI agent that's actually running."
-    ],
-    "datos_y_cifras": [],
-    "cierre_original": null,
-    "herramientas": [],
-    "hashtags": [],
-    "capitulos": []
-   },
-   "adaptacion": {
-    "pilar": "IA y automatización en local sin pagar APIs",
-    "formato_sugerido": "largo",
-    "short_puente": true,
-    "angulo_dev_al_grano": "la herramienta del vídeo: probado en local, en español, sin humo y a 0 $/mes",
-    "checklist": [
-     "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
-     "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
-     "Bucle abierto cada 90–120 s y cambio visual cada 4–6 s",
-     "Veredicto final propio (¿merece la pena frente a la opción de pago?)",
-     "Añadir términos nuevos a diccionario_fonetico.json o al campo 'fonetica' del episodio"
-    ]
-   }
-  },
-  {
-   "id": "Qzupb-fqTxU",
-   "url": "https://www.youtube.com/watch?v=Qzupb-fqTxU",
-   "titulo": "I spent hours vibe coding with local Ai to find out who is KING",
-   "canal": "Max Blade",
-   "pilar": "ia_local",
-   "consulta": "local ai",
-   "publicado": "2026-12-05",
+   "publicado": "2026-12-12",
    "publicado_txt": "2d ago",
    "dias": 2.0,
-   "vistas": 93328,
-   "vistas_dia": 46664,
+   "vistas": 43590,
+   "vistas_dia": 21795,
    "likes": null,
    "comentarios": null,
    "engagement": null,
    "suscriptores": null,
    "ratio_vistas_suscriptores": null,
-   "duracion_s": 908,
-   "cc": false,
-   "relevancia": 1.0,
-   "claves_nicho": [
-    "local",
-    "locally",
-    "qwen"
-   ],
-   "temas": [],
-   "score_viral": 65329.6,
-   "fuente_metadatos": "busqueda_youtube",
-   "tags": [],
-   "extracto": "Alibaba just dropped Qwen4 35B — it's free, open weights, and you can run it locally on a laptop. A few days ago I spent 100 ...",
-   "descripcion": null,
-   "transcripcion": {
-    "disponible": false,
-    "palabras": 0,
-    "archivo": null
-   },
-   "textos_clave": {
-    "fuente": "extracto_busqueda",
-    "gancho_original": "Alibaba just dropped Qwen4 35B — it's free, open weights, and you can run it locally on a laptop.",
-    "frases_clave": [
-     "Alibaba just dropped Qwen4 35B — it's free, open weights, and you can run it locally on a laptop."
-    ],
-    "datos_y_cifras": [
-     "Alibaba just dropped Qwen4 35B — it's free, open weights, and you can run it locally on a laptop."
-    ],
-    "cierre_original": null,
-    "herramientas": [],
-    "hashtags": [],
-    "capitulos": []
-   },
-   "adaptacion": {
-    "pilar": "IA y automatización en local sin pagar APIs",
-    "formato_sugerido": "largo",
-    "short_puente": true,
-    "angulo_dev_al_grano": "la herramienta del vídeo: probado en local, en español, sin humo y a 0 $/mes",
-    "checklist": [
-     "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
-     "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
-     "Bucle abierto cada 90–120 s y cambio visual cada 4–6 s",
-     "Veredicto final propio (¿merece la pena frente a la opción de pago?)",
-     "Añadir términos nuevos a diccionario_fonetico.json o al campo 'fonetica' del episodio"
-    ]
-   }
-  },
-  {
-   "id": "5Gu2EQz-ptg",
-   "url": "https://www.youtube.com/watch?v=5Gu2EQz-ptg",
-   "titulo": "Linus Is Hooked on His Local AI Agent",
-   "canal": "LMGClips",
-   "pilar": "ia_local",
-   "consulta": "run llm locally",
-   "publicado": "2026-12-02",
-   "publicado_txt": "5d ago",
-   "dias": 5.0,
-   "vistas": 219412,
-   "vistas_dia": 43882,
-   "likes": null,
-   "comentarios": null,
-   "engagement": null,
-   "suscriptores": null,
-   "ratio_vistas_suscriptores": null,
-   "duracion_s": 777,
+   "duracion_s": 1702,
    "cc": false,
    "relevancia": 0.67,
    "claves_nicho": [
-    "agent",
-    "local"
+    "local",
+    "model"
    ],
    "temas": [],
-   "score_viral": 46954.2,
+   "score_viral": 23320.7,
    "fuente_metadatos": "busqueda_youtube",
    "tags": [],
-   "extracto": "Thanks to our WAN clips sponsors Dell, dbrand and Razer. You can check them out at the links below: dbrand: ...",
+   "extracto": "I tested one question before you spend thousands on local AI hardware: what happens to your speed the day a new model ships?",
    "descripcion": null,
    "transcripcion": {
     "disponible": false,
@@ -452,8 +463,10 @@
    },
    "textos_clave": {
     "fuente": "extracto_busqueda",
-    "gancho_original": "Linus Is Hooked on His Local AI Agent",
-    "frases_clave": [],
+    "gancho_original": "I tested one question before you spend thousands on local AI hardware:.",
+    "frases_clave": [
+     "I tested one question before you spend thousands on local AI hardware:."
+    ],
     "datos_y_cifras": [],
     "cierre_original": null,
     "herramientas": [],
@@ -475,229 +488,295 @@
    }
   },
   {
-   "id": "n9KCTsRGwjc",
-   "url": "https://www.youtube.com/watch?v=n9KCTsRGwjc",
-   "titulo": "AI LOCAL vs CLAUDE: we tested it BLIND on a 4-graph server",
-   "canal": "Epical-Q",
-   "pilar": "sin_humo",
-   "consulta": "local ai",
-   "publicado": "2026-12-02",
-   "publicado_txt": "5d ago",
-   "dias": 5.0,
-   "vistas": 179067,
-   "vistas_dia": 35813,
+   "id": "8EMkOtifGhM",
+   "url": "https://www.youtube.com/watch?v=8EMkOtifGhM",
+   "titulo": "Setting Up the Perfect Developer Environment on Linux for 2027",
+   "canal": "CodeOps HQ",
+   "pilar": "cli",
+   "consulta": "terminal tools developers",
+   "publicado": "2026-12-12",
+   "publicado_txt": "2d ago",
+   "dias": 2.0,
+   "vistas": 32321,
+   "vistas_dia": 16160,
    "likes": null,
    "comentarios": null,
    "engagement": null,
    "suscriptores": null,
    "ratio_vistas_suscriptores": null,
-   "duracion_s": 1665,
+   "duracion_s": 609,
+   "cc": false,
+   "relevancia": 1.0,
+   "claves_nicho": [
+    "developer",
+    "git",
+    "shell"
+   ],
+   "temas": [],
+   "score_viral": 22624.7,
+   "fuente_metadatos": "busqueda_youtube",
+   "tags": [],
+   "extracto": "Build your own Shell, Redis, Git & more: codecrafters.io: https://app.codecrafters.io/join?via=kalidyasin (Partner link: I earn a ...",
+   "descripcion": null,
+   "transcripcion": {
+    "disponible": false,
+    "palabras": 0,
+    "archivo": null
+   },
+   "textos_clave": {
+    "fuente": "extracto_busqueda",
+    "gancho_original": "Build your own Shell, Redis, Git & more:.",
+    "frases_clave": [
+     "Build your own Shell, Redis, Git & more:."
+    ],
+    "datos_y_cifras": [],
+    "cierre_original": null,
+    "herramientas": [
+     "Git"
+    ],
+    "hashtags": [],
+    "capitulos": []
+   },
+   "adaptacion": {
+    "pilar": "Herramientas Dev y CLI al grano",
+    "formato_sugerido": "largo",
+    "short_puente": true,
+    "angulo_dev_al_grano": "Git: probado en local, en español, sin humo y a 0 $/mes",
+    "checklist": [
+     "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
+     "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
+     "Bucle abierto cada 90–120 s y cambio visual cada 4–6 s",
+     "Veredicto final propio (¿merece la pena frente a la opción de pago?)",
+     "Añadir términos nuevos a diccionario_fonetico.json o al campo 'fonetica' del episodio"
+    ]
+   }
+  },
+  {
+   "id": "dKVS-ZmGSDw",
+   "url": "https://www.youtube.com/watch?v=dKVS-ZmGSDw",
+   "titulo": "s&box Engine Going FREE - New Open Source C# Renderer!",
+   "canal": "Gamefromscratch",
+   "pilar": "open_source",
+   "consulta": "open source alternative to",
+   "publicado": "2026-12-12",
+   "publicado_txt": "2d ago",
+   "dias": 2.0,
+   "vistas": 39599,
+   "vistas_dia": 19800,
+   "likes": null,
+   "comentarios": null,
+   "engagement": null,
+   "suscriptores": null,
+   "ratio_vistas_suscriptores": null,
+   "duracion_s": 525,
+   "cc": false,
+   "relevancia": 0.67,
+   "claves_nicho": [
+    "free",
+    "open source"
+   ],
+   "temas": [],
+   "score_viral": 21185.5,
+   "fuente_metadatos": "busqueda_youtube",
+   "tags": [],
+   "extracto": "S&Box, the new game engine and Gary's Mod spiritual from Facepunch just made a couple of major announcements. First on Dec ...",
+   "descripcion": null,
+   "transcripcion": {
+    "disponible": false,
+    "palabras": 0,
+    "archivo": null
+   },
+   "textos_clave": {
+    "fuente": "extracto_busqueda",
+    "gancho_original": "S&Box, the new game engine and Gary's Mod spiritual from Facepunch just made a couple of major announcements.",
+    "frases_clave": [
+     "S&Box, the new game engine and Gary's Mod spiritual from Facepunch just made a couple of major announcements."
+    ],
+    "datos_y_cifras": [],
+    "cierre_original": null,
+    "herramientas": [],
+    "hashtags": [],
+    "capitulos": []
+   },
+   "adaptacion": {
+    "pilar": "Alternativas Open Source a software de pago",
+    "formato_sugerido": "largo",
+    "short_puente": true,
+    "angulo_dev_al_grano": "la herramienta del vídeo: probado en local, en español, sin humo y a 0 $/mes",
+    "checklist": [
+     "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
+     "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
+     "Bucle abierto cada 90–120 s y cambio visual cada 4–6 s",
+     "Veredicto final propio (¿merece la pena frente a la opción de pago?)",
+     "Añadir términos nuevos a diccionario_fonetico.json o al campo 'fonetica' del episodio"
+    ]
+   }
+  },
+  {
+   "id": "KIgVuvexq6Q",
+   "url": "https://www.youtube.com/watch?v=KIgVuvexq6Q",
+   "titulo": "Orca Bots: Always-On AI Bots on Your Own Machine",
+   "canal": "Better Stack",
+   "pilar": "open_source",
+   "consulta": "open source alternative to",
+   "publicado": "2026-12-11",
+   "publicado_txt": "3d ago",
+   "dias": 3.0,
+   "vistas": 33594,
+   "vistas_dia": 11198,
+   "likes": null,
+   "comentarios": null,
+   "engagement": null,
+   "suscriptores": null,
+   "ratio_vistas_suscriptores": null,
+   "duracion_s": 342,
+   "cc": false,
+   "relevancia": 1.0,
+   "claves_nicho": [
+    "alternative",
+    "free",
+    "open-source"
+   ],
+   "temas": [],
+   "score_viral": 15677.2,
+   "fuente_metadatos": "busqueda_youtube",
+   "tags": [],
+   "extracto": "Orca Bots is the free, open-source alternative that runs on your own machine, on the Claude Code or Codex plan you already pay ... ... Metamuse and Open AI dots but these are all vendor locked and run in the cloud now there's a free open-source alternative that ...",
+   "descripcion": null,
+   "transcripcion": {
+    "disponible": false,
+    "palabras": 0,
+    "archivo": null
+   },
+   "textos_clave": {
+    "fuente": "extracto_busqueda",
+    "gancho_original": "Orca Bots is the free, open-source alternative that runs on your own machine, on the Claude Code or Codex plan you already pay.",
+    "frases_clave": [
+     "Orca Bots is the free, open-source alternative that runs on your own machine, on the Claude Code or Codex plan you already pay.",
+     "Metamuse and Open AI dots but these are all vendor locked and run in the cloud now there's a free open-source alternative that."
+    ],
+    "datos_y_cifras": [],
+    "cierre_original": null,
+    "herramientas": [
+     "Bots"
+    ],
+    "hashtags": [],
+    "capitulos": []
+   },
+   "adaptacion": {
+    "pilar": "Alternativas Open Source a software de pago",
+    "formato_sugerido": "largo",
+    "short_puente": true,
+    "angulo_dev_al_grano": "Bots: probado en local, en español, sin humo y a 0 $/mes",
+    "checklist": [
+     "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
+     "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
+     "Bucle abierto cada 90–120 s y cambio visual cada 4–6 s",
+     "Veredicto final propio (¿merece la pena frente a la opción de pago?)",
+     "Añadir términos nuevos a diccionario_fonetico.json o al campo 'fonetica' del episodio"
+    ]
+   }
+  },
+  {
+   "id": "9HEJYQu8OzY",
+   "url": "https://www.youtube.com/watch?v=9HEJYQu8OzY",
+   "titulo": "I Tested 30 Kitchen Gadgets: Best & Worst (Honest Review)",
+   "canal": "BUYING GUIDE",
+   "pilar": "sin_humo",
+   "consulta": "tested honest review ai tool",
+   "publicado": "2026-12-13",
+   "publicado_txt": "1d ago",
+   "dias": 1.0,
+   "vistas": 7175,
+   "vistas_dia": 7175,
+   "likes": null,
+   "comentarios": null,
+   "engagement": null,
+   "suscriptores": null,
+   "ratio_vistas_suscriptores": null,
+   "duracion_s": 3132,
+   "cc": false,
+   "relevancia": 1.0,
+   "claves_nicho": [
+    "honest",
+    "review",
+    "tested"
+   ],
+   "temas": [],
+   "score_viral": 10045.0,
+   "fuente_metadatos": "busqueda_youtube",
+   "tags": [],
+   "extracto": "I Tested 30 Kitchen Gadgets: Best & Worst (Honest Review) ⏱️ Chapters 0:00 Intro 0:27 1. Woodenhouse Teak Utensil Set 2:08 ...",
+   "descripcion": null,
+   "transcripcion": {
+    "disponible": false,
+    "palabras": 0,
+    "archivo": null
+   },
+   "textos_clave": {
+    "fuente": "extracto_busqueda",
+    "gancho_original": "I Tested 30 Kitchen Gadgets:.",
+    "frases_clave": [
+     "I Tested 30 Kitchen Gadgets:.",
+     "Best & Worst (Honest Review) ⏱️ Chapters.",
+     "Woodenhouse Teak Utensil Set."
+    ],
+    "datos_y_cifras": [],
+    "cierre_original": null,
+    "herramientas": [
+     "Kitchen",
+     "Gadgets",
+     "Worst",
+     "Honest"
+    ],
+    "hashtags": [],
+    "capitulos": []
+   },
+   "adaptacion": {
+    "pilar": "Análisis sin humo con pruebas reales",
+    "formato_sugerido": "largo",
+    "short_puente": true,
+    "angulo_dev_al_grano": "Kitchen, Gadgets, Worst, Honest: probado en local, en español, sin humo y a 0 $/mes",
+    "checklist": [
+     "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
+     "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
+     "Bucle abierto cada 90–120 s y cambio visual cada 4–6 s",
+     "Veredicto final propio (¿merece la pena frente a la opción de pago?)",
+     "Añadir términos nuevos a diccionario_fonetico.json o al campo 'fonetica' del episodio"
+    ]
+   }
+  },
+  {
+   "id": "kGmq_ydSeTU",
+   "url": "https://www.youtube.com/watch?v=kGmq_ydSeTU",
+   "titulo": "Free Claude Code Alternatives Tested: Antigravity vs Ollama",
+   "canal": "CodeWithMuh | AI Automations",
+   "pilar": "sin_humo",
+   "consulta": "ollama",
+   "publicado": "2026-12-13",
+   "publicado_txt": "1d ago",
+   "dias": 1.0,
+   "vistas": 5830,
+   "vistas_dia": 5830,
+   "likes": null,
+   "comentarios": null,
+   "engagement": null,
+   "suscriptores": null,
+   "ratio_vistas_suscriptores": null,
+   "duracion_s": 706,
    "cc": false,
    "relevancia": 0.67,
    "claves_nicho": [
     "tested",
     "vs"
    ],
-   "temas": [],
-   "score_viral": 38320.3,
-   "fuente_metadatos": "busqueda_youtube",
-   "tags": [],
-   "extracto": "The Epical-Q Pro Series: https://epical-q.com/pro-series/\n\nYou've asked us a thousand times to talk about AMD graphics cards ...",
-   "descripcion": null,
-   "transcripcion": {
-    "disponible": false,
-    "palabras": 0,
-    "archivo": null
-   },
-   "textos_clave": {
-    "fuente": "extracto_busqueda",
-    "gancho_original": "You've asked us a thousand times to talk about AMD graphics cards.",
-    "frases_clave": [
-     "You've asked us a thousand times to talk about AMD graphics cards."
-    ],
-    "datos_y_cifras": [],
-    "cierre_original": null,
-    "herramientas": [],
-    "hashtags": [],
-    "capitulos": []
-   },
-   "adaptacion": {
-    "pilar": "Análisis sin humo con pruebas reales",
-    "formato_sugerido": "largo",
-    "short_puente": true,
-    "angulo_dev_al_grano": "la herramienta del vídeo: probado en local, en español, sin humo y a 0 $/mes",
-    "checklist": [
-     "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
-     "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
-     "Bucle abierto cada 90–120 s y cambio visual cada 4–6 s",
-     "Veredicto final propio (¿merece la pena frente a la opción de pago?)",
-     "Añadir términos nuevos a diccionario_fonetico.json o al campo 'fonetica' del episodio"
-    ]
-   }
-  },
-  {
-   "id": "rF50NzSIpik",
-   "url": "https://www.youtube.com/watch?v=rF50NzSIpik",
-   "titulo": "Why the Ghostty Creator Stopped Using Ghostty | Mitchell Hashimoto",
-   "canal": "Julia Rosenberg",
-   "pilar": "cli",
-   "consulta": "terminal tools developers",
-   "publicado": "2026-12-03",
-   "publicado_txt": "4d ago",
-   "dias": 4.0,
-   "vistas": 141157,
-   "vistas_dia": 35289,
-   "likes": null,
-   "comentarios": null,
-   "engagement": null,
-   "suscriptores": null,
-   "ratio_vistas_suscriptores": null,
-   "duracion_s": 1346,
-   "cc": false,
-   "relevancia": 0.67,
-   "claves_nicho": [
-    "command line",
-    "terminal"
-   ],
-   "temas": [],
-   "score_viral": 37759.5,
-   "fuente_metadatos": "busqueda_youtube",
-   "tags": [],
-   "extracto": "Mitchell Hashimoto built Ghostty, the most favored terminal by developers which continuously showed up in Season 1 of Show Me ... ... like all of Hash Corp was command line tools and Yeah i didn't love to be in the terminal like it it just was Yeah a place and yeah ...",
-   "descripcion": null,
-   "transcripcion": {
-    "disponible": false,
-    "palabras": 0,
-    "archivo": null
-   },
-   "textos_clave": {
-    "fuente": "extracto_busqueda",
-    "gancho_original": "Mitchell Hashimoto built Ghostty, the most favored terminal by developers which continuously showed up in Season 1 of Show Me.",
-    "frases_clave": [
-     "Mitchell Hashimoto built Ghostty, the most favored terminal by developers which continuously showed up in Season 1 of Show Me.",
-     "like all of Hash Corp was command line tools and Yeah i didn't love to be in the terminal like it it just was Yeah a place and yeah."
-    ],
-    "datos_y_cifras": [],
-    "cierre_original": null,
-    "herramientas": [
-     "Ghostty",
-     "Mitchell",
-     "Hashimoto"
-    ],
-    "hashtags": [],
-    "capitulos": []
-   },
-   "adaptacion": {
-    "pilar": "Herramientas Dev y CLI al grano",
-    "formato_sugerido": "largo",
-    "short_puente": true,
-    "angulo_dev_al_grano": "Ghostty, Mitchell, Hashimoto: probado en local, en español, sin humo y a 0 $/mes",
-    "checklist": [
-     "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
-     "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
-     "Bucle abierto cada 90–120 s y cambio visual cada 4–6 s",
-     "Veredicto final propio (¿merece la pena frente a la opción de pago?)",
-     "Añadir términos nuevos a diccionario_fonetico.json o al campo 'fonetica' del episodio"
-    ]
-   }
-  },
-  {
-   "id": "1ZySF0P9NT4",
-   "url": "https://www.youtube.com/watch?v=1ZySF0P9NT4",
-   "titulo": "Meet Stacki: Open Source Framer Alternative for Claude",
-   "canal": "Timothy Ricks",
-   "pilar": "open_source",
-   "consulta": "open source alternative to",
-   "publicado": "2026-12-06",
-   "publicado_txt": "1d ago",
-   "dias": 1.0,
-   "vistas": 26665,
-   "vistas_dia": 26665,
-   "likes": null,
-   "comentarios": null,
-   "engagement": null,
-   "suscriptores": null,
-   "ratio_vistas_suscriptores": null,
-   "duracion_s": 659,
-   "cc": false,
-   "relevancia": 1.0,
-   "claves_nicho": [
-    "alternative",
-    "free",
-    "open source"
-   ],
-   "temas": [],
-   "score_viral": 37331.0,
-   "fuente_metadatos": "busqueda_youtube",
-   "tags": [],
-   "extracto": "Get Stacki (Free & open source) https://stacki.build/ Join the community https://discord.gg/z2BRMXkbvz Project GitHub ...",
-   "descripcion": null,
-   "transcripcion": {
-    "disponible": false,
-    "palabras": 0,
-    "archivo": null
-   },
-   "textos_clave": {
-    "fuente": "extracto_busqueda",
-    "gancho_original": "Get Stacki (Free & open source) Join the community Project GitHub.",
-    "frases_clave": [
-     "Get Stacki (Free & open source) Join the community Project GitHub."
-    ],
-    "datos_y_cifras": [],
-    "cierre_original": null,
-    "herramientas": [
-     "GitHub",
-     "Stacki"
-    ],
-    "hashtags": [],
-    "capitulos": []
-   },
-   "adaptacion": {
-    "pilar": "Alternativas Open Source a software de pago",
-    "formato_sugerido": "largo",
-    "short_puente": true,
-    "angulo_dev_al_grano": "GitHub, Stacki: probado en local, en español, sin humo y a 0 $/mes",
-    "checklist": [
-     "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
-     "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
-     "Bucle abierto cada 90–120 s y cambio visual cada 4–6 s",
-     "Veredicto final propio (¿merece la pena frente a la opción de pago?)",
-     "Añadir términos nuevos a diccionario_fonetico.json o al campo 'fonetica' del episodio"
-    ]
-   }
-  },
-  {
-   "id": "4NgKHjjNVZ8",
-   "url": "https://www.youtube.com/watch?v=4NgKHjjNVZ8",
-   "titulo": "Never Pay For AI Again? ASUS ProArt P14 with NVIDIA RTX Spark",
-   "canal": "GadgetMatch",
-   "pilar": "ia_local",
-   "consulta": "local ai agent",
-   "publicado": "2026-12-04",
-   "publicado_txt": "3d ago",
-   "dias": 3.0,
-   "vistas": 97326,
-   "vistas_dia": 32442,
-   "likes": null,
-   "comentarios": null,
-   "engagement": null,
-   "suscriptores": null,
-   "ratio_vistas_suscriptores": null,
-   "duracion_s": 897,
-   "cc": false,
-   "relevancia": 0.67,
-   "claves_nicho": [
-    "agent",
-    "local"
-   ],
    "temas": [
-    "proart",
-    "nvidia"
+    "ollama"
    ],
-   "score_viral": 34712.9,
+   "score_viral": 6238.1,
    "fuente_metadatos": "busqueda_youtube",
    "tags": [],
-   "extracto": "In this video, I explore local AI on the ASUS ProArt P14 powered by NVIDIA RTX Spark. From using Hermes as an AI agent to plan ... ... AI agent from a group called nose research asus has actually been working with the team behind Hermes to make local AI ...",
+   "extracto": "Free Claude Code alternatives, tested: I gave Claude Code ($100 Max plan), Google's free Antigravity CLI and Ollama running ...",
    "descripcion": null,
    "transcripcion": {
     "disponible": false,
@@ -706,155 +785,90 @@
    },
    "textos_clave": {
     "fuente": "extracto_busqueda",
-    "gancho_original": "In this video, I explore local AI on the ASUS ProArt P14 powered by NVIDIA RTX Spark.",
+    "gancho_original": "Free Claude Code alternatives, tested:.",
     "frases_clave": [
-     "In this video, I explore local AI on the ASUS ProArt P14 powered by NVIDIA RTX Spark."
-    ],
-    "datos_y_cifras": [],
-    "cierre_original": null,
-    "herramientas": [
-     "ProArt",
-     "NVIDIA",
-     "Spark",
-     "Hermes"
-    ],
-    "hashtags": [],
-    "capitulos": []
-   },
-   "adaptacion": {
-    "pilar": "IA y automatización en local sin pagar APIs",
-    "formato_sugerido": "largo",
-    "short_puente": true,
-    "angulo_dev_al_grano": "ProArt, NVIDIA, Spark, Hermes: probado en local, en español, sin humo y a 0 $/mes",
-    "checklist": [
-     "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
-     "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
-     "Bucle abierto cada 90–120 s y cambio visual cada 4–6 s",
-     "Veredicto final propio (¿merece la pena frente a la opción de pago?)",
-     "Añadir términos nuevos a diccionario_fonetico.json o al campo 'fonetica' del episodio"
-    ]
-   }
-  },
-  {
-   "id": "nIXJqlpVrN0",
-   "url": "https://www.youtube.com/watch?v=nIXJqlpVrN0",
-   "titulo": "You Don't Need VRAM For Local AI Anymore",
-   "canal": "Locally",
-   "pilar": "sin_humo",
-   "consulta": "run llm locally",
-   "publicado": "2026-12-04",
-   "publicado_txt": "3d ago",
-   "dias": 3.0,
-   "vistas": 22402,
-   "vistas_dia": 7467,
-   "likes": null,
-   "comentarios": null,
-   "engagement": null,
-   "suscriptores": null,
-   "ratio_vistas_suscriptores": null,
-   "duracion_s": 822,
-   "cc": true,
-   "relevancia": 0.67,
-   "claves_nicho": [
-    "gpu",
-    "vram"
-   ],
-   "temas": [],
-   "score_viral": 7990.0,
-   "fuente_metadatos": "busqueda_youtube",
-   "tags": [],
-   "extracto": "OpenAI's gpt-oss-120b runs on an 8GB GPU, and a 1T Kimi runs on a 12GB RTX 3060. The record at every VRAM size.",
-   "descripcion": null,
-   "transcripcion": {
-    "disponible": false,
-    "palabras": 0,
-    "archivo": null
-   },
-   "textos_clave": {
-    "fuente": "extracto_busqueda",
-    "gancho_original": "OpenAI's gpt-oss-120b runs on an 8GB GPU, and a 1T Kimi runs on a 12GB RTX 3060.",
-    "frases_clave": [
-     "OpenAI's gpt-oss-120b runs on an 8GB GPU, and a 1T Kimi runs on a 12GB RTX 3060.",
-     "The record at every VRAM size."
+     "Free Claude Code alternatives, tested:.",
+     "I gave Claude Code ($100 Max plan), Google's free Antigravity CLI and Ollama running."
     ],
     "datos_y_cifras": [
-     "OpenAI's gpt-oss-120b runs on an 8GB GPU, and a 1T Kimi runs on a 12GB RTX 3060."
+     "I gave Claude Code ($100 Max plan), Google's free Antigravity CLI and Ollama running."
     ],
     "cierre_original": null,
     "herramientas": [
-     "OpenAI"
-    ],
-    "hashtags": [],
-    "capitulos": []
-   },
-   "adaptacion": {
-    "pilar": "Análisis sin humo con pruebas reales",
-    "formato_sugerido": "largo",
-    "short_puente": true,
-    "angulo_dev_al_grano": "OpenAI: probado en local, en español, sin humo y a 0 $/mes",
-    "checklist": [
-     "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
-     "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
-     "Bucle abierto cada 90–120 s y cambio visual cada 4–6 s",
-     "Veredicto final propio (¿merece la pena frente a la opción de pago?)",
-     "Añadir términos nuevos a diccionario_fonetico.json o al campo 'fonetica' del episodio"
-    ]
-   }
-  },
-  {
-   "id": "z0PfYBZ5z-o",
-   "url": "https://www.youtube.com/watch?v=z0PfYBZ5z-o",
-   "titulo": "How to Use Antigravity CLI Better Than 99% of People",
-   "canal": "AI with Surya",
-   "pilar": "cli",
-   "consulta": "cli tools",
-   "publicado": "2026-12-02",
-   "publicado_txt": "5d ago",
-   "dias": 5.0,
-   "vistas": 9734,
-   "vistas_dia": 1947,
-   "likes": null,
-   "comentarios": null,
-   "engagement": null,
-   "suscriptores": null,
-   "ratio_vistas_suscriptores": null,
-   "duracion_s": 532,
-   "cc": false,
-   "relevancia": 0.67,
-   "claves_nicho": [
-    "cli",
-    "terminal"
-   ],
-   "temas": [],
-   "score_viral": 2083.1,
-   "fuente_metadatos": "busqueda_youtube",
-   "tags": [],
-   "extracto": "This Antigravity CLI tutorial shows you how to use Google Antigravity right in your terminal, even if the terminal scares you.",
-   "descripcion": null,
-   "transcripcion": {
-    "disponible": false,
-    "palabras": 0,
-    "archivo": null
-   },
-   "textos_clave": {
-    "fuente": "extracto_busqueda",
-    "gancho_original": "This Antigravity CLI tutorial shows you how to use Google Antigravity right in your terminal, even if the terminal scares you.",
-    "frases_clave": [
-     "This Antigravity CLI tutorial shows you how to use Google Antigravity right in your terminal, even if the terminal scares you."
-    ],
-    "datos_y_cifras": [],
-    "cierre_original": null,
-    "herramientas": [
+     "Ollama",
+     "Claude",
+     "Code",
      "Antigravity"
     ],
     "hashtags": [],
     "capitulos": []
    },
    "adaptacion": {
+    "pilar": "Análisis sin humo con pruebas reales",
+    "formato_sugerido": "largo",
+    "short_puente": true,
+    "angulo_dev_al_grano": "Ollama, Claude, Code, Antigravity: probado en local, en español, sin humo y a 0 $/mes",
+    "checklist": [
+     "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
+     "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
+     "Bucle abierto cada 90–120 s y cambio visual cada 4–6 s",
+     "Veredicto final propio (¿merece la pena frente a la opción de pago?)",
+     "Añadir términos nuevos a diccionario_fonetico.json o al campo 'fonetica' del episodio"
+    ]
+   }
+  },
+  {
+   "id": "PxJKZ3m0Src",
+   "url": "https://www.youtube.com/watch?v=PxJKZ3m0Src",
+   "titulo": "Latest AI Demo: I Asked Dreamina MCP·CLI to Make an Ad in Plain Language!",
+   "canal": "ためになるAppleの話",
+   "pilar": "cli",
+   "consulta": "cli tools",
+   "publicado": "2026-12-13",
+   "publicado_txt": "1d ago",
+   "dias": 1.0,
+   "vistas": 3897,
+   "vistas_dia": 3897,
+   "likes": null,
+   "comentarios": null,
+   "engagement": null,
+   "suscriptores": null,
+   "ratio_vistas_suscriptores": null,
+   "duracion_s": 698,
+   "cc": false,
+   "relevancia": 0.67,
+   "claves_nicho": [
+    "cli",
+    "tool"
+   ],
+   "temas": [],
+   "score_viral": 4169.8,
+   "fuente_metadatos": "busqueda_youtube",
+   "tags": [],
+   "extracto": "Sponsored by Dreamina\nFind out more about the product!\nhttps://dreamina.capcut.com/ai-tool/marketing-studio?utm_medium=social ...",
+   "descripcion": null,
+   "transcripcion": {
+    "disponible": false,
+    "palabras": 0,
+    "archivo": null
+   },
+   "textos_clave": {
+    "fuente": "extracto_busqueda",
+    "gancho_original": "Latest AI Demo: I Asked Dreamina MCP·CLI to Make an Ad in Plain Language!",
+    "frases_clave": [],
+    "datos_y_cifras": [],
+    "cierre_original": null,
+    "herramientas": [
+     "Dreamina"
+    ],
+    "hashtags": [],
+    "capitulos": []
+   },
+   "adaptacion": {
     "pilar": "Herramientas Dev y CLI al grano",
     "formato_sugerido": "largo",
     "short_puente": true,
-    "angulo_dev_al_grano": "Antigravity: probado en local, en español, sin humo y a 0 $/mes",
+    "angulo_dev_al_grano": "Dreamina: probado en local, en español, sin humo y a 0 $/mes",
     "checklist": [
      "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
      "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
