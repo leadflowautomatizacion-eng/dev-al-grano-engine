@@ -1,0 +1,946 @@
+{
+ "generado": "2026-12-21T07:35:22+00:00",
+ "semana": "2026-W52",
+ "canal": "Dev Al Grano",
+ "parametros": {
+  "consulta": null,
+  "pilar": null,
+  "dias": 7,
+  "min_vistas": 3000,
+  "min_dur": 60,
+  "max_dur": 5400,
+  "max_por_tema": 2,
+  "min_por_pilar": 2,
+  "min_relevancia": 0.34,
+  "top": 12,
+  "max_por_canal": 2,
+  "pausa": 1.0,
+  "sin_transcripcion": false
+ },
+ "consultas": [
+  "open source alternative to",
+  "self-hosted alternative",
+  "free open source software replace",
+  "self hosted apps homelab",
+  "docker compose self hosted",
+  "run llm locally",
+  "ollama",
+  "local ai",
+  "llama.cpp",
+  "lm studio",
+  "local ai agent",
+  "whisper local",
+  "stable diffusion local",
+  "cli tools",
+  "terminal tools developers",
+  "github copilot alternative free",
+  "ai coding assistant open source",
+  "neovim setup",
+  "linux terminal productivity",
+  "local llm benchmark",
+  "gpu vram llm test",
+  "tested honest review ai tool"
+ ],
+ "fuentes": {
+  "descubrimiento": "búsqueda pública de YouTube",
+  "metadatos": "solo búsqueda (YouTube pidió verificación anti-bot; configura YOUTUBE_API_KEY o YT_COOKIES)",
+  "transcripciones": "no disponibles (RequestBlocked); textos clave desde descripción/extracto"
+ },
+ "estadisticas": {
+  "unicos": 323,
+  "en_nicho": 78,
+  "seleccionados": 12,
+  "busquedas_fallidas": 0,
+  "descartes": {
+   "directo": 0,
+   "fecha": 0,
+   "vistas": 171,
+   "duracion": 3,
+   "idioma": 16,
+   "nicho": 55
+  },
+  "por_pilar": {
+   "open_source": 3,
+   "ia_local": 6,
+   "cli": 1,
+   "sin_humo": 2
+  }
+ },
+ "temas_calientes": [
+  {
+   "tema": "qwen4",
+   "videos": 19,
+   "vistas": 888207,
+   "canales": 16,
+   "mejor": "https://www.youtube.com/watch?v=O0GKHdyq9Ho",
+   "mejor_titulo": "6GB GPU. Qwen 4 35B. 70 Tok/s. How?"
+  },
+  {
+   "tema": "deepseek",
+   "videos": 8,
+   "vistas": 298236,
+   "canales": 8,
+   "mejor": "https://www.youtube.com/watch?v=jhVdUdsE8nM",
+   "mejor_titulo": "Can a 412GB Local DeepSeek AI Beat Claude?"
+  },
+  {
+   "tema": "chatgpt",
+   "videos": 3,
+   "vistas": 293522,
+   "canales": 3,
+   "mejor": "https://www.youtube.com/watch?v=NjYIQEp_hS8",
+   "mejor_titulo": "Someone Reverse Engineered ChatGPT Skydive for $0!"
+  },
+  {
+   "tema": "openai",
+   "videos": 8,
+   "vistas": 286600,
+   "canales": 7,
+   "mejor": "https://www.youtube.com/watch?v=0NoopUimVs0",
+   "mejor_titulo": "Freefall Review: I Tested the Free OpenAI Skydive Alternative"
+  },
+  {
+   "tema": "github",
+   "videos": 3,
+   "vistas": 229944,
+   "canales": 3,
+   "mejor": "https://www.youtube.com/watch?v=pTFwEUe2d30",
+   "mejor_titulo": "10 GitHub Repos That Will Kill Every Subscription You Still Pay For"
+  },
+  {
+   "tema": "flash1214",
+   "videos": 4,
+   "vistas": 178638,
+   "canales": 4,
+   "mejor": "https://www.youtube.com/watch?v=vzjjV6HmQQc",
+   "mejor_titulo": "I Ran a 750B Model on My Desktop. Can It Actually Code? (DeepSeek V4.1 Flash 1214)"
+  },
+  {
+   "tema": "glimmer1",
+   "videos": 3,
+   "vistas": 146340,
+   "canales": 3,
+   "mejor": "https://www.youtube.com/watch?v=38rFcKcgNPA",
+   "mejor_titulo": "Muse Glimmer 1.5 30B is Actually Better Than Qwen 4 35B"
+  },
+  {
+   "tema": "ollama",
+   "videos": 7,
+   "vistas": 141829,
+   "canales": 5,
+   "mejor": "https://www.youtube.com/watch?v=C9Zmyb74XGA",
+   "mejor_titulo": "Qwen 4 on Mac: Ollama vs LM Studio vs oMLX. Same AI, 10x Apart"
+  },
+  {
+   "tema": "mistral5",
+   "videos": 3,
+   "vistas": 40826,
+   "canales": 3,
+   "mejor": "https://www.youtube.com/watch?v=GsXhXd0pkcw",
+   "mejor_titulo": "Goodbye Ollama: Mistral 5 + Magnitude FREE on your PC step-by-step (2027)"
+  },
+  {
+   "tema": "llms",
+   "videos": 3,
+   "vistas": 39262,
+   "canales": 3,
+   "mejor": "https://www.youtube.com/watch?v=kxrOTTvmJBw",
+   "mejor_titulo": "llmfit: Find The Best Local LLMs For Your GPU"
+  }
+ ],
+ "candidatos": [
+  {
+   "id": "aK1Mi2gYZYc",
+   "url": "https://www.youtube.com/watch?v=aK1Mi2gYZYc",
+   "titulo": "Local AI Just Got INSANELY Good? I Ran It on a 16GB Mac Mini!",
+   "canal": "Asian Dad Energy",
+   "pilar": "ia_local",
+   "consulta": "run llm locally",
+   "publicado": "2026-12-16",
+   "publicado_txt": "5d ago",
+   "dias": 5.0,
+   "vistas": 390935,
+   "vistas_dia": 78187,
+   "likes": null,
+   "comentarios": null,
+   "engagement": null,
+   "suscriptores": null,
+   "ratio_vistas_suscriptores": null,
+   "duracion_s": 1057,
+   "cc": false,
+   "relevancia": 1.0,
+   "claves_nicho": [
+    "local",
+    "model",
+    "qwen"
+   ],
+   "temas": [],
+   "score_viral": 109461.8,
+   "fuente_metadatos": "busqueda_youtube",
+   "tags": [],
+   "extracto": "How powerful can local AI really be? I put Alibaba's Qwen4 35B A3B open-weight model to the test on an entry-level Mac Mini ...",
+   "descripcion": null,
+   "transcripcion": {
+    "disponible": false,
+    "palabras": 0,
+    "archivo": null
+   },
+   "textos_clave": {
+    "fuente": "extracto_busqueda",
+    "gancho_original": "How powerful can local AI really be?.",
+    "frases_clave": [
+     "I put Alibaba's Qwen4 35B A3B open-weight model to the test on an entry-level Mac Mini."
+    ],
+    "datos_y_cifras": [
+     "I put Alibaba's Qwen4 35B A3B open-weight model to the test on an entry-level Mac Mini."
+    ],
+    "cierre_original": null,
+    "herramientas": [
+     "Mini"
+    ],
+    "hashtags": [],
+    "capitulos": []
+   },
+   "adaptacion": {
+    "pilar": "IA y automatización en local sin pagar APIs",
+    "formato_sugerido": "largo",
+    "short_puente": true,
+    "angulo_dev_al_grano": "Mini: probado en local, en español, sin humo y a 0 $/mes",
+    "checklist": [
+     "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
+     "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
+     "Bucle abierto cada 90–120 s y cambio visual cada 4–6 s",
+     "Veredicto final propio (¿merece la pena frente a la opción de pago?)",
+     "Añadir términos nuevos a diccionario_fonetico.json o al campo 'fonetica' del episodio"
+    ]
+   }
+  },
+  {
+   "id": "NjYIQEp_hS8",
+   "url": "https://www.youtube.com/watch?v=NjYIQEp_hS8",
+   "titulo": "Someone Reverse Engineered ChatGPT Skydive for $0!",
+   "canal": "Samin Yasar",
+   "pilar": "open_source",
+   "consulta": "open source alternative to",
+   "publicado": "2026-12-17",
+   "publicado_txt": "4d ago",
+   "dias": 4.0,
+   "vistas": 261578,
+   "vistas_dia": 65394,
+   "likes": null,
+   "comentarios": null,
+   "engagement": null,
+   "suscriptores": null,
+   "ratio_vistas_suscriptores": null,
+   "duracion_s": 1036,
+   "cc": true,
+   "relevancia": 1.0,
+   "claves_nicho": [
+    "alternative",
+    "open source",
+    "open-source"
+   ],
+   "temas": [
+    "chatgpt"
+   ],
+   "score_viral": 91552.3,
+   "fuente_metadatos": "busqueda_youtube",
+   "tags": [],
+   "extracto": "Work with me https://www.skool.com/claude Open source Repos (Windows) Opensky — http://github.com/saadkamal/opensky ... So this is the alternative. It's called Freefall. And you can see it's the open-source alternative to OpenAI Skydive. And it talks to your ...",
+   "descripcion": null,
+   "transcripcion": {
+    "disponible": false,
+    "palabras": 0,
+    "archivo": null
+   },
+   "textos_clave": {
+    "fuente": "extracto_busqueda",
+    "gancho_original": "Work with me Open source Repos (Windows) Opensky —.",
+    "frases_clave": [
+     "Work with me Open source Repos (Windows) Opensky —.",
+     "And you can see it's the open-source alternative to OpenAI Skydive."
+    ],
+    "datos_y_cifras": [],
+    "cierre_original": null,
+    "herramientas": [
+     "ChatGPT",
+     "GitHub",
+     "OpenAI",
+     "Skydive"
+    ],
+    "hashtags": [],
+    "capitulos": []
+   },
+   "adaptacion": {
+    "pilar": "Alternativas Open Source a software de pago",
+    "formato_sugerido": "largo",
+    "short_puente": true,
+    "angulo_dev_al_grano": "ChatGPT, GitHub, OpenAI, Skydive: probado en local, en español, sin humo y a 0 $/mes",
+    "checklist": [
+     "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
+     "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
+     "Bucle abierto cada 90–120 s y cambio visual cada 4–6 s",
+     "Veredicto final propio (¿merece la pena frente a la opción de pago?)",
+     "Añadir términos nuevos a diccionario_fonetico.json o al campo 'fonetica' del episodio"
+    ]
+   }
+  },
+  {
+   "id": "O0GKHdyq9Ho",
+   "url": "https://www.youtube.com/watch?v=O0GKHdyq9Ho",
+   "titulo": "6GB GPU. Qwen 4 35B. 70 Tok/s. How?",
+   "canal": "Red Stapler",
+   "pilar": "sin_humo",
+   "consulta": "gpu vram llm test",
+   "publicado": "2026-12-18",
+   "publicado_txt": "3d ago",
+   "dias": 3.0,
+   "vistas": 181132,
+   "vistas_dia": 60377,
+   "likes": null,
+   "comentarios": null,
+   "engagement": null,
+   "suscriptores": null,
+   "ratio_vistas_suscriptores": null,
+   "duracion_s": 262,
+   "cc": false,
+   "relevancia": 1.0,
+   "claves_nicho": [
+    "gpu",
+    "tok/s",
+    "vram"
+   ],
+   "temas": [
+    "qwen4"
+   ],
+   "score_viral": 84528.3,
+   "fuente_metadatos": "busqueda_youtube",
+   "tags": [],
+   "extracto": "Can a 7-year-old GTX 1660 Ti with only 6GB of VRAM, no Tensor Cores, no native BF16/FP8/FP4, and PCIe 3.0 actually run ...",
+   "descripcion": null,
+   "transcripcion": {
+    "disponible": false,
+    "palabras": 0,
+    "archivo": null
+   },
+   "textos_clave": {
+    "fuente": "extracto_busqueda",
+    "gancho_original": "Can a 7-year-old GTX 1660 Ti with only 6GB of VRAM, no Tensor Cores, no native BF16/FP8/FP4, and PCIe 3.0 actually run.",
+    "frases_clave": [
+     "Can a 7-year-old GTX 1660 Ti with only 6GB of VRAM, no Tensor Cores, no native BF16/FP8/FP4, and PCIe 3.0 actually run."
+    ],
+    "datos_y_cifras": [
+     "Can a 7-year-old GTX 1660 Ti with only 6GB of VRAM, no Tensor Cores, no native BF16/FP8/FP4, and PCIe 3.0 actually run."
+    ],
+    "cierre_original": null,
+    "herramientas": [
+     "Qwen 4 35B"
+    ],
+    "hashtags": [],
+    "capitulos": []
+   },
+   "adaptacion": {
+    "pilar": "Análisis sin humo con pruebas reales",
+    "formato_sugerido": "short",
+    "short_puente": false,
+    "angulo_dev_al_grano": "Qwen 4 35B: probado en local, en español, sin humo y a 0 $/mes",
+    "checklist": [
+     "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
+     "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
+     "Short nativo de 30–50 s con puente al vídeo largo",
+     "Veredicto final propio (¿merece la pena frente a la opción de pago?)",
+     "Añadir términos nuevos a diccionario_fonetico.json o al campo 'fonetica' del episodio"
+    ]
+   }
+  },
+  {
+   "id": "jgvzDYoqF7k",
+   "url": "https://www.youtube.com/watch?v=jgvzDYoqF7k",
+   "titulo": "Your SSD Can Now Run Giant AI Without a $5,000 GPU",
+   "canal": "Remy Runs",
+   "pilar": "ia_local",
+   "consulta": "local ai",
+   "publicado": "2026-12-17",
+   "publicado_txt": "4d ago",
+   "dias": 4.0,
+   "vistas": 226978,
+   "vistas_dia": 56744,
+   "likes": null,
+   "comentarios": null,
+   "engagement": null,
+   "suscriptores": null,
+   "ratio_vistas_suscriptores": null,
+   "duracion_s": 1520,
+   "cc": false,
+   "relevancia": 1.0,
+   "claves_nicho": [
+    "deepseek",
+    "local",
+    "model"
+   ],
+   "temas": [],
+   "score_viral": 79442.3,
+   "fuente_metadatos": "busqueda_youtube",
+   "tags": [],
+   "extracto": "Your SSD Can Now Run Giant AI Without a $5000 GPU I tried to run DeepSeek V4.1 Flash, a 552-billion-parameter model that ... ... the graphics which is why Max became the default recommendation for local AI This one runs the model which is impressive on ...",
+   "descripcion": null,
+   "transcripcion": {
+    "disponible": false,
+    "palabras": 0,
+    "archivo": null
+   },
+   "textos_clave": {
+    "fuente": "extracto_busqueda",
+    "gancho_original": "Your SSD Can Now Run Giant AI Without a $5000 GPU I tried to run DeepSeek V4.1 Flash, a 552-billion-parameter model that.",
+    "frases_clave": [
+     "Your SSD Can Now Run Giant AI Without a $5000 GPU I tried to run DeepSeek V4.1 Flash, a 552-billion-parameter model that."
+    ],
+    "datos_y_cifras": [
+     "Your SSD Can Now Run Giant AI Without a $5000 GPU I tried to run DeepSeek V4.1 Flash, a 552-billion-parameter model that."
+    ],
+    "cierre_original": null,
+    "herramientas": [
+     "Giant",
+     "Without"
+    ],
+    "hashtags": [],
+    "capitulos": []
+   },
+   "adaptacion": {
+    "pilar": "IA y automatización en local sin pagar APIs",
+    "formato_sugerido": "largo",
+    "short_puente": true,
+    "angulo_dev_al_grano": "Giant, Without: probado en local, en español, sin humo y a 0 $/mes",
+    "checklist": [
+     "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
+     "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
+     "Bucle abierto cada 90–120 s y cambio visual cada 4–6 s",
+     "Veredicto final propio (¿merece la pena frente a la opción de pago?)",
+     "Añadir términos nuevos a diccionario_fonetico.json o al campo 'fonetica' del episodio"
+    ]
+   }
+  },
+  {
+   "id": "RsK_2eLVZH8",
+   "url": "https://www.youtube.com/watch?v=RsK_2eLVZH8",
+   "titulo": "Open Source AI Just Got Scary Good",
+   "canal": "Matthew Berman",
+   "pilar": "ia_local",
+   "consulta": "lm studio",
+   "publicado": "2026-12-17",
+   "publicado_txt": "4d ago",
+   "dias": 4.0,
+   "vistas": 217521,
+   "vistas_dia": 54380,
+   "likes": null,
+   "comentarios": null,
+   "engagement": null,
+   "suscriptores": null,
+   "ratio_vistas_suscriptores": null,
+   "duracion_s": 783,
+   "cc": false,
+   "relevancia": 1.0,
+   "claves_nicho": [
+    "deepseek",
+    "lm studio",
+    "local",
+    "locally"
+   ],
+   "temas": [],
+   "score_viral": 76132.3,
+   "fuente_metadatos": "busqueda_youtube",
+   "tags": [],
+   "extracto": "09:29 Why Huawei's Ascend chips matter 11:20 Running DeepSeek locally 12:04 Smaller downloads and LM Studio A few details ... Go download LM Studio. It's a really easy way to get local open-source models working on your computer. It takes all the ...",
+   "descripcion": null,
+   "transcripcion": {
+    "disponible": false,
+    "palabras": 0,
+    "archivo": null
+   },
+   "textos_clave": {
+    "fuente": "extracto_busqueda",
+    "gancho_original": "Open Source AI Just Got Scary Good",
+    "frases_clave": [],
+    "datos_y_cifras": [],
+    "cierre_original": null,
+    "herramientas": [
+     "LM Studio",
+     "Studio"
+    ],
+    "hashtags": [],
+    "capitulos": []
+   },
+   "adaptacion": {
+    "pilar": "IA y automatización en local sin pagar APIs",
+    "formato_sugerido": "largo",
+    "short_puente": true,
+    "angulo_dev_al_grano": "LM Studio, Studio: probado en local, en español, sin humo y a 0 $/mes",
+    "checklist": [
+     "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
+     "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
+     "Bucle abierto cada 90–120 s y cambio visual cada 4–6 s",
+     "Veredicto final propio (¿merece la pena frente a la opción de pago?)",
+     "Añadir términos nuevos a diccionario_fonetico.json o al campo 'fonetica' del episodio"
+    ]
+   }
+  },
+  {
+   "id": "ayxQ_vkuUqM",
+   "url": "https://www.youtube.com/watch?v=ayxQ_vkuUqM",
+   "titulo": "Local AI on a 16GB Mac Mini… This Feels Different (Qwen 4)",
+   "canal": "Bart Explains Local AI and Bart Slodyczka",
+   "pilar": "ia_local",
+   "consulta": "local ai",
+   "publicado": "2026-12-20",
+   "publicado_txt": "1d ago",
+   "dias": 1.0,
+   "vistas": 65002,
+   "vistas_dia": 65002,
+   "likes": null,
+   "comentarios": null,
+   "engagement": null,
+   "suscriptores": null,
+   "ratio_vistas_suscriptores": null,
+   "duracion_s": 973,
+   "cc": false,
+   "relevancia": 0.67,
+   "claves_nicho": [
+    "local",
+    "qwen"
+   ],
+   "temas": [
+    "qwen4"
+   ],
+   "score_viral": 69552.1,
+   "fuente_metadatos": "busqueda_youtube",
+   "tags": [],
+   "extracto": "I tried 31 local AI engines on a base 16 GB Mac mini. My goal was to run Qwen 4 at 4-bit, reach 40 tokens per second and handle ...",
+   "descripcion": null,
+   "transcripcion": {
+    "disponible": false,
+    "palabras": 0,
+    "archivo": null
+   },
+   "textos_clave": {
+    "fuente": "extracto_busqueda",
+    "gancho_original": "I tried 31 local AI engines on a base 16 GB Mac mini.",
+    "frases_clave": [
+     "I tried 31 local AI engines on a base 16 GB Mac mini.",
+     "My goal was to run Qwen 4 at 4-bit, reach 40 tokens per second and handle."
+    ],
+    "datos_y_cifras": [
+     "I tried 31 local AI engines on a base 16 GB Mac mini.",
+     "My goal was to run Qwen 4 at 4-bit, reach 40 tokens per second and handle."
+    ],
+    "cierre_original": null,
+    "herramientas": [
+     "Qwen 4",
+     "Qwen"
+    ],
+    "hashtags": [],
+    "capitulos": []
+   },
+   "adaptacion": {
+    "pilar": "IA y automatización en local sin pagar APIs",
+    "formato_sugerido": "largo",
+    "short_puente": true,
+    "angulo_dev_al_grano": "Qwen 4, Qwen: probado en local, en español, sin humo y a 0 $/mes",
+    "checklist": [
+     "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
+     "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
+     "Bucle abierto cada 90–120 s y cambio visual cada 4–6 s",
+     "Veredicto final propio (¿merece la pena frente a la opción de pago?)",
+     "Añadir términos nuevos a diccionario_fonetico.json o al campo 'fonetica' del episodio"
+    ]
+   }
+  },
+  {
+   "id": "N5BlCkiw7HQ",
+   "url": "https://www.youtube.com/watch?v=N5BlCkiw7HQ",
+   "titulo": "Gemini Neon Made Gemma 7x Faster on Its Own",
+   "canal": "Prompt Engineering",
+   "pilar": "ia_local",
+   "consulta": "local llm benchmark",
+   "publicado": "2026-12-20",
+   "publicado_txt": "17h ago",
+   "dias": 0.7083333333333334,
+   "vistas": 30754,
+   "vistas_dia": 43417,
+   "likes": null,
+   "comentarios": null,
+   "engagement": null,
+   "suscriptores": null,
+   "ratio_vistas_suscriptores": null,
+   "duracion_s": 902,
+   "cc": false,
+   "relevancia": 1.0,
+   "claves_nicho": [
+    "agent",
+    "gemma",
+    "llm",
+    "local",
+    "model"
+   ],
+   "temas": [],
+   "score_viral": 60784.4,
+   "fuente_metadatos": "busqueda_youtube",
+   "tags": [],
+   "extracto": "Can an AI agent systematically optimize real engineering code without training a new model or relying on prompt tricks? I tested ... ... or optimizing slow SQL queries or improving structure extraction or speeding up local LLM inference on the flip side hill climbing ...",
+   "descripcion": null,
+   "transcripcion": {
+    "disponible": false,
+    "palabras": 0,
+    "archivo": null
+   },
+   "textos_clave": {
+    "fuente": "extracto_busqueda",
+    "gancho_original": "Can an AI agent systematically optimize real engineering code without training a new model or relying on prompt tricks?.",
+    "frases_clave": [
+     "Can an AI agent systematically optimize real engineering code without training a new model or relying on prompt tricks?.",
+     "or optimizing slow SQL queries or improving structure extraction or speeding up local LLM inference on the flip side hill climbing."
+    ],
+    "datos_y_cifras": [],
+    "cierre_original": null,
+    "herramientas": [],
+    "hashtags": [],
+    "capitulos": []
+   },
+   "adaptacion": {
+    "pilar": "IA y automatización en local sin pagar APIs",
+    "formato_sugerido": "largo",
+    "short_puente": true,
+    "angulo_dev_al_grano": "la herramienta del vídeo: probado en local, en español, sin humo y a 0 $/mes",
+    "checklist": [
+     "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
+     "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
+     "Bucle abierto cada 90–120 s y cambio visual cada 4–6 s",
+     "Veredicto final propio (¿merece la pena frente a la opción de pago?)",
+     "Añadir términos nuevos a diccionario_fonetico.json o al campo 'fonetica' del episodio"
+    ]
+   }
+  },
+  {
+   "id": "Dy-Jf_v8HFU",
+   "url": "https://www.youtube.com/watch?v=Dy-Jf_v8HFU",
+   "titulo": "China Just Made Your Cheap SSDs Beat RAM for AI Memory",
+   "canal": "Kai",
+   "pilar": "ia_local",
+   "consulta": "local ai",
+   "publicado": "2026-12-20",
+   "publicado_txt": "1d ago",
+   "dias": 1.0,
+   "vistas": 48468,
+   "vistas_dia": 48468,
+   "likes": null,
+   "comentarios": null,
+   "engagement": null,
+   "suscriptores": null,
+   "ratio_vistas_suscriptores": null,
+   "duracion_s": 1728,
+   "cc": false,
+   "relevancia": 0.67,
+   "claves_nicho": [
+    "local",
+    "model"
+   ],
+   "temas": [
+    "ssds"
+   ],
+   "score_viral": 51860.8,
+   "fuente_metadatos": "busqueda_youtube",
+   "tags": [],
+   "extracto": "MiniMax MFlashKV puts an AI model's KV cache on $1.25-a-gigabyte SSDs instead of $220-a-gigabyte HBM, and the headlines ... ... stay tight through 2027 and this channel's video on local AI hardware getting more expensive covered why can you actually run ...",
+   "descripcion": null,
+   "transcripcion": {
+    "disponible": false,
+    "palabras": 0,
+    "archivo": null
+   },
+   "textos_clave": {
+    "fuente": "extracto_busqueda",
+    "gancho_original": "MiniMax MFlashKV puts an AI model's KV cache on $1.25-a-gigabyte SSDs instead of $220-a-gigabyte HBM, and the headlines.",
+    "frases_clave": [
+     "MiniMax MFlashKV puts an AI model's KV cache on $1.25-a-gigabyte SSDs instead of $220-a-gigabyte HBM, and the headlines.",
+     "stay tight through 2027 and this channel's video on local AI hardware getting more expensive covered why can you actually run."
+    ],
+    "datos_y_cifras": [
+     "MiniMax MFlashKV puts an AI model's KV cache on $1.25-a-gigabyte SSDs instead of $220-a-gigabyte HBM, and the headlines."
+    ],
+    "cierre_original": null,
+    "herramientas": [
+     "SSDs"
+    ],
+    "hashtags": [],
+    "capitulos": []
+   },
+   "adaptacion": {
+    "pilar": "IA y automatización en local sin pagar APIs",
+    "formato_sugerido": "largo",
+    "short_puente": true,
+    "angulo_dev_al_grano": "SSDs: probado en local, en español, sin humo y a 0 $/mes",
+    "checklist": [
+     "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
+     "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
+     "Bucle abierto cada 90–120 s y cambio visual cada 4–6 s",
+     "Veredicto final propio (¿merece la pena frente a la opción de pago?)",
+     "Añadir términos nuevos a diccionario_fonetico.json o al campo 'fonetica' del episodio"
+    ]
+   }
+  },
+  {
+   "id": "9A4FRSf6X54",
+   "url": "https://www.youtube.com/watch?v=9A4FRSf6X54",
+   "titulo": "Humanoit: Open-Source MetaHuman Alternative With Cloth Physics, Hair Grooming and MCP",
+   "canal": "ABV | AI, Technology & Creativity",
+   "pilar": "open_source",
+   "consulta": "open source alternative to",
+   "publicado": "2026-12-19",
+   "publicado_txt": "2d ago",
+   "dias": 2.0,
+   "vistas": 93730,
+   "vistas_dia": 46865,
+   "likes": null,
+   "comentarios": null,
+   "engagement": null,
+   "suscriptores": null,
+   "ratio_vistas_suscriptores": null,
+   "duracion_s": 99,
+   "cc": false,
+   "relevancia": 0.67,
+   "claves_nicho": [
+    "alternative",
+    "open-source"
+   ],
+   "temas": [
+    "metahuman"
+   ],
+   "score_viral": 50145.6,
+   "fuente_metadatos": "busqueda_youtube",
+   "tags": [],
+   "extracto": "One independent developer has created an impressive alternative to several professional 3D character creation tools. Humanoit ...",
+   "descripcion": null,
+   "transcripcion": {
+    "disponible": false,
+    "palabras": 0,
+    "archivo": null
+   },
+   "textos_clave": {
+    "fuente": "extracto_busqueda",
+    "gancho_original": "One independent developer has created an impressive alternative to several professional 3D character creation tools.",
+    "frases_clave": [
+     "One independent developer has created an impressive alternative to several professional 3D character creation tools."
+    ],
+    "datos_y_cifras": [],
+    "cierre_original": null,
+    "herramientas": [
+     "MetaHuman"
+    ],
+    "hashtags": [],
+    "capitulos": []
+   },
+   "adaptacion": {
+    "pilar": "Alternativas Open Source a software de pago",
+    "formato_sugerido": "short",
+    "short_puente": false,
+    "angulo_dev_al_grano": "MetaHuman: probado en local, en español, sin humo y a 0 $/mes",
+    "checklist": [
+     "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
+     "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
+     "Short nativo de 30–50 s con puente al vídeo largo",
+     "Veredicto final propio (¿merece la pena frente a la opción de pago?)",
+     "Añadir términos nuevos a diccionario_fonetico.json o al campo 'fonetica' del episodio"
+    ]
+   }
+  },
+  {
+   "id": "umkw9Pyw6oo",
+   "url": "https://www.youtube.com/watch?v=umkw9Pyw6oo",
+   "titulo": "Antigravity + Voice Studio = Unlimited AI Voices (It’s Crazy Good!)",
+   "canal": "Brevin & KD ",
+   "pilar": "open_source",
+   "consulta": "open source alternative to",
+   "publicado": "2026-12-20",
+   "publicado_txt": "1d ago",
+   "dias": 1.0,
+   "vistas": 45688,
+   "vistas_dia": 45688,
+   "likes": null,
+   "comentarios": null,
+   "engagement": null,
+   "suscriptores": null,
+   "ratio_vistas_suscriptores": null,
+   "duracion_s": 1066,
+   "cc": false,
+   "relevancia": 0.67,
+   "claves_nicho": [
+    "free",
+    "open source"
+   ],
+   "temas": [],
+   "score_viral": 48886.2,
+   "fuente_metadatos": "busqueda_youtube",
+   "tags": [],
+   "extracto": "(Free and Open Source) 5:18 How to Set Up Google Antigravity 6:25 Download VoiceStudio With One Prompt 7:10 Check Your ...",
+   "descripcion": null,
+   "transcripcion": {
+    "disponible": false,
+    "palabras": 0,
+    "archivo": null
+   },
+   "textos_clave": {
+    "fuente": "extracto_busqueda",
+    "gancho_original": "How to Set Up Google Antigravity.",
+    "frases_clave": [
+     "Download VoiceStudio With One Prompt."
+    ],
+    "datos_y_cifras": [],
+    "cierre_original": null,
+    "herramientas": [],
+    "hashtags": [],
+    "capitulos": []
+   },
+   "adaptacion": {
+    "pilar": "Alternativas Open Source a software de pago",
+    "formato_sugerido": "largo",
+    "short_puente": true,
+    "angulo_dev_al_grano": "la herramienta del vídeo: probado en local, en español, sin humo y a 0 $/mes",
+    "checklist": [
+     "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
+     "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
+     "Bucle abierto cada 90–120 s y cambio visual cada 4–6 s",
+     "Veredicto final propio (¿merece la pena frente a la opción de pago?)",
+     "Añadir términos nuevos a diccionario_fonetico.json o al campo 'fonetica' del episodio"
+    ]
+   }
+  },
+  {
+   "id": "C2PYtBYzGMY",
+   "url": "https://www.youtube.com/watch?v=C2PYtBYzGMY",
+   "titulo": "Local AI Just Got Insanely Fast! 716 Tok/s and 512K Context on 16GB",
+   "canal": "Suhas Rao",
+   "pilar": "sin_humo",
+   "consulta": "local ai",
+   "publicado": "2026-12-17",
+   "publicado_txt": "4d ago",
+   "dias": 4.0,
+   "vistas": 57663,
+   "vistas_dia": 14416,
+   "likes": null,
+   "comentarios": null,
+   "engagement": null,
+   "suscriptores": null,
+   "ratio_vistas_suscriptores": null,
+   "duracion_s": 684,
+   "cc": false,
+   "relevancia": 1.0,
+   "claves_nicho": [
+    "gpu",
+    "tok/s",
+    "tokens per second"
+   ],
+   "temas": [],
+   "score_viral": 20182.0,
+   "fuente_metadatos": "busqueda_youtube",
+   "tags": [],
+   "extracto": "716 tokens per second. 512K context. Six autonomous AI agents. One consumer-grade 16GB GPU. No cloud inference. Local AI ...",
+   "descripcion": null,
+   "transcripcion": {
+    "disponible": false,
+    "palabras": 0,
+    "archivo": null
+   },
+   "textos_clave": {
+    "fuente": "extracto_busqueda",
+    "gancho_original": "Six autonomous AI agents.",
+    "frases_clave": [
+     "One consumer-grade 16GB GPU."
+    ],
+    "datos_y_cifras": [
+     "One consumer-grade 16GB GPU."
+    ],
+    "cierre_original": null,
+    "herramientas": [],
+    "hashtags": [],
+    "capitulos": []
+   },
+   "adaptacion": {
+    "pilar": "Análisis sin humo con pruebas reales",
+    "formato_sugerido": "largo",
+    "short_puente": true,
+    "angulo_dev_al_grano": "la herramienta del vídeo: probado en local, en español, sin humo y a 0 $/mes",
+    "checklist": [
+     "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
+     "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
+     "Bucle abierto cada 90–120 s y cambio visual cada 4–6 s",
+     "Veredicto final propio (¿merece la pena frente a la opción de pago?)",
+     "Añadir términos nuevos a diccionario_fonetico.json o al campo 'fonetica' del episodio"
+    ]
+   }
+  },
+  {
+   "id": "A6lQ43JJrYI",
+   "url": "https://www.youtube.com/watch?v=A6lQ43JJrYI",
+   "titulo": "Why Every AI Platform Went to War Over MCP",
+   "canal": "Margin & Code",
+   "pilar": "cli",
+   "consulta": "cli tools",
+   "publicado": "2026-12-15",
+   "publicado_txt": "6d ago",
+   "dias": 6.0,
+   "vistas": 4270,
+   "vistas_dia": 712,
+   "likes": null,
+   "comentarios": null,
+   "engagement": null,
+   "suscriptores": null,
+   "ratio_vistas_suscriptores": null,
+   "duracion_s": 618,
+   "cc": true,
+   "relevancia": 1.0,
+   "claves_nicho": [
+    "cli",
+    "coding",
+    "command line"
+   ],
+   "temas": [],
+   "score_viral": 996.3,
+   "fuente_metadatos": "busqueda_youtube",
+   "tags": [],
+   "extracto": "On December 9, 2025, Anthropic handed the Model Context Protocol over to the Linux Foundation alongside OpenAI, Google, ... The plain CLI took 27000. That's a 4 to 1 tax. Why did plain command line tools beat Eager MCP so badly on local coding tasks?",
+   "descripcion": null,
+   "transcripcion": {
+    "disponible": false,
+    "palabras": 0,
+    "archivo": null
+   },
+   "textos_clave": {
+    "fuente": "extracto_busqueda",
+    "gancho_original": "On December 9, 2025, Anthropic handed the Model Context Protocol over to the Linux Foundation alongside OpenAI, Google,.",
+    "frases_clave": [
+     "On December 9, 2025, Anthropic handed the Model Context Protocol over to the Linux Foundation alongside OpenAI, Google,.",
+     "The plain CLI took 27000."
+    ],
+    "datos_y_cifras": [],
+    "cierre_original": null,
+    "herramientas": [
+     "OpenAI"
+    ],
+    "hashtags": [],
+    "capitulos": []
+   },
+   "adaptacion": {
+    "pilar": "Herramientas Dev y CLI al grano",
+    "formato_sugerido": "largo",
+    "short_puente": true,
+    "angulo_dev_al_grano": "OpenAI: probado en local, en español, sin humo y a 0 $/mes",
+    "checklist": [
+     "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
+     "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
+     "Bucle abierto cada 90–120 s y cambio visual cada 4–6 s",
+     "Veredicto final propio (¿merece la pena frente a la opción de pago?)",
+     "Añadir términos nuevos a diccionario_fonetico.json o al campo 'fonetica' del episodio"
+    ]
+   }
+  }
+ ]
+}
