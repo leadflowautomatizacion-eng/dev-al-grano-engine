@@ -1,0 +1,74 @@
+"""Pruebas sin red: python pruebas/prueba.py"""
+import json
+import sys
+import tempfile
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import empaquetar as e  # noqa: E402
+from motor import minis, modelo, ver, yt  # noqa: E402
+from motor.texto import cifras, simbolos  # noqa: E402
+
+for s, n in {"534.206 visualizaciones": 534206, "1,2 M de visualizaciones": 1200000, "53 mil visualizaciones": 53000,
+             "1.2M views": 1200000, "12,345 views": 12345, "9K views": 9000}.items():
+    assert yt.visitas(s) == n, (s, yt.visitas(s))
+for s, n in {"hace 7 meses": 210, "hace 1 año": 365, "hace 2 semanas": 14, "hace 6 días": 6, "3 weeks ago": 21, "1 year ago": 365,
+             "2 months ago": 60}.items():
+    assert yt.antiguedad(s) == n, (s, yt.antiguedad(s))
+assert cifras("1.656 y 2,5 y 120.000") == {"1656", "2.5", "120000"} and simbolos("380 dólares") == "380 $"
+
+ok = {"1656"}
+assert "cifra" in e.motivo_titulo("Las Meninas vale 999 millones", ok, {})
+assert "emoji" in e.motivo_titulo("El cuadro que te mira 👁️", ok, {}) and e.motivo_titulo("El cuadro que te mira 👁️", ok, {"emoji_titulo": True}) is None
+assert e.motivo_titulo("Las Meninas: qué pasó en 1656", ok, {}) is None
+assert minis.motivo({"plantilla": "foto", "texto": "uno dos tres cuatro cinco", "fotograma": 1}, ok, Path("."), 3)
+assert minis.motivo({"plantilla": "foto", "texto": "Mira", "fotograma": 9}, ok, Path("."), 3)
+assert e.capitulos([{"t": "0:00", "titulo": "a"}, {"t": "0:20", "titulo": "b"}, {"t": "1:05", "titulo": "c"}], 90)[0][2] == "1:05 c"
+assert e.capitulos([{"t": "0:00", "titulo": "a"}, {"t": "0:05", "titulo": "b"}, {"t": "1:05", "titulo": "c"}], 90)[1]
+
+# el modelo encuentra una señal real y NO se inventa una que no existe
+r = np.random.default_rng(0)
+
+
+def muestra(s):
+    X, f = [], []
+    for c in range(40):
+        for _ in range(25):
+            x = (r.random(12) < .3).astype(float)
+            X.append(x)
+            f.append({"canal_id": str(c), "dias": 30, "x": 2 ** (s * x[0] + r.normal())})
+    return modelo.Modelo(np.array(X), f)
+
+
+assert muestra(1.2).peso > .3 and muestra(0).peso < .2
+
+# encuadre: la cara acaba fuera de la zona del texto, esté donde esté
+Z = {"izquierda": (0, .06, .56, .94), "derecha": (.46, .06, 1, .88)}
+for cara in ([.45, .2, .12, .25], [.1, .3, .1, .2], [.8, .3, .1, .2]):
+    im = Image.new("RGB", (1920, 1080), "#000")
+    ImageDraw.Draw(im).rectangle([cara[0] * 1920, cara[1] * 1080, (cara[0] + cara[2]) * 1920, (cara[1] + cara[3]) * 1080], fill="#FFF")
+    rec, lado = minis.encuadrar(im, [cara], 16 / 9, Z)
+    a = np.asarray(rec.convert("L")) > 128
+    ys, xs = np.nonzero(a)
+    z = Z[lado]
+    dentro = a[int(z[1] * a.shape[0]):int(z[3] * a.shape[0]), int(z[0] * a.shape[1]):int(z[2] * a.shape[1])].sum()
+    assert len(xs) and dentro < .06 * a.sum(), (cara, lado, dentro / a.sum())
+
+# todas las plantillas, en los dos formatos, sin texto cortado ni ilegible
+d = Path(tempfile.mkdtemp())
+Image.effect_noise((1920, 1080), 60).convert("RGB").save(d / "f.jpg")
+sp = [{"plantilla": "foto", "texto": "Mira el espejo", "fotograma": 1}, {"plantilla": "marco", "texto": "Mira detrás", "sub": "3 años después", "fotograma": 1},
+      {"plantilla": "cifra", "texto": "380 $", "sub": "en una noche"}, {"plantilla": "versus", "contra": "0 $", "texto": "380 $", "sub": "al mes"},
+      {"plantilla": "alerta", "texto": "No lo hagas"}, {"plantilla": "terminal", "texto": "Sin límite", "sub": "docker"}]
+col = e.leer(e.AQUI / "canales.json")["arte-del-trasfondo"]["colores"]
+for f in ("largo", "short"):
+    for p in minis.render(sp, f, [{"archivo": "f.jpg", "caras": []}], d, d, col):
+        assert not p["fallos"], (f, p["plantilla"], p["tono"], p["fallos"])
+t = d / "s.srt"
+t.write_text("1\n00:00:01,000 --> 00:00:03,500\nHola <i>mundo</i>\n\n2\n00:01:02,000 --> 00:01:04,000\nAdiós\n", encoding="utf-8")
+assert [(x["ini"], x["texto"]) for x in ver.leer_subs(t)] == [(1.0, "Hola mundo"), (62.0, "Adiós")]
+json.dumps(col)
+print("PRUEBAS: OK")

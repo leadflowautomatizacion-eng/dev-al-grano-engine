@@ -1,16 +1,22 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><title>Dev Al Grano — miniatura</title>
-<!-- window.pintar({plantilla,texto,sub,contra,icono,imagen(data URI),tono}, w, h) → {px, tinta, fondo, problemas}. Lo usa empaquetar.py -->
+<html lang="es"><head><meta charset="utf-8"><title>Miniatura</title>
+<!-- window.pintar({plantilla,texto,resalta,sub,contra,icono,imagen,fondo,foco,lado,tono,colores}, w, h)
+     → {px, tinta, fondo, rects, problemas}. foto y marco usan un fotograma (fondo); el resto, color plano. -->
 <style>
-@font-face{font-family:Inter;font-weight:900;src:url(public/fonts/Inter-Black.otf)}
-@font-face{font-family:Inter;font-weight:800;src:url(public/fonts/Inter-ExtraBold.otf)}
-@font-face{font-family:JB;font-weight:800;src:url(public/fonts/JetBrainsMono-ExtraBold.ttf)}
+@font-face{font-family:Inter;font-weight:900;src:url(fuentes/Inter-Black.otf)}
+@font-face{font-family:Inter;font-weight:800;src:url(fuentes/Inter-ExtraBold.otf)}
+@font-face{font-family:JB;font-weight:800;src:url(fuentes/JetBrainsMono-ExtraBold.ttf)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{overflow:hidden;font-family:Inter,sans-serif;font-weight:900}
 #m{position:relative;overflow:hidden;background:var(--fondo);color:var(--tinta)}
 .noche{--fondo:#0B1220;--tinta:#FFFFFF;--ac:#38BDF8;--actinta:#0B1220;--panel:#16223A;--halo:#1D4ED8;--cif:#FACC15}
 .claro{--fondo:#F8FAFC;--tinta:#0F172A;--ac:#2563EB;--actinta:#FFFFFF;--panel:#FFFFFF;--halo:#7DD3FC;--cif:#C81E1E}
 .impacto{--fondo:#FACC15;--tinta:#0F172A;--ac:#0F172A;--actinta:#FACC15;--panel:#FDE68A;--halo:#FEF08A;--cif:#0F172A}
+#bg{position:absolute;background-size:cover}
+#velo{position:absolute;inset:0}
+.foto #m0{} .foto .g,.foto .sub{text-shadow:none}
+.foto .g{-webkit-text-stroke:.055em #05070C;paint-order:stroke fill;filter:drop-shadow(0 .05em .09em rgba(0,0,0,.65))}
+.foto{--tinta:#FFFFFF}
 #halo{position:absolute;inset:0;background:radial-gradient(circle at 82% 30%,var(--halo) 0,transparent 55%)}
 #zona{position:absolute;display:flex;flex-direction:column;justify-content:center;gap:3.5%}
 .caja{width:100%;display:flex;align-items:center}
@@ -20,7 +26,7 @@ body{overflow:hidden;font-family:Inter,sans-serif;font-weight:900}
      padding:.16em .42em .2em;border-radius:.2em;font-weight:800}
 #ico{position:absolute;color:var(--ac);filter:drop-shadow(0 18px 30px rgba(2,6,23,.35))}
 #ico img{width:100%;height:100%;object-fit:contain;display:block}
-.num{color:var(--cif)}
+.num,.res{color:var(--cif)}
 #ico svg{width:100%;height:100%;display:block}
 .term{background:var(--panel);border-radius:28px;box-shadow:0 0 0 5px var(--ac)}
 .barra{position:absolute;display:flex;gap:14px}.barra i{width:26px;height:26px;border-radius:50%}
@@ -42,24 +48,40 @@ function partir(t){const p=t.split(' '),r=[[t]];
   for(let i=1;i<p.length;i++){r.push([p.slice(0,i).join(' '),p.slice(i).join(' ')]);
     for(let j=i+1;j<p.length;j++)r.push([p.slice(0,i).join(' '),p.slice(i,j).join(' '),p.slice(j).join(' ')])}
   return r}
+let RES=[];
+const marca=l=>l.split(' ').map(p=>RES.includes(p.toLowerCase().replace(/[.,:;!?¿¡]/g,''))?`<span class="res">${esc(p)}</span>`:esc(p)).join(' ');
 function ajustar(el,t,W,H,max){let best=[0,null];
-  for(const ls of partir(t)){el.innerHTML=ls.map(l=>`<span class="l">${esc(l).replace(/ ([$€%])/g,'&nbsp;$1')}</span>`).join('');
+  for(const ls of partir(t)){el.innerHTML=ls.map(l=>`<span class="l">${marca(l).replace(/ ([$€%])/g,'&nbsp;$1')}</span>`).join('');
     el.style.fontSize='100px';const r=el.getBoundingClientRect(),px=Math.min(max,100*W/r.width,100*H/r.height);
     if(px>best[0])best=[px,el.innerHTML]}
   el.innerHTML=best[1];el.style.fontSize=Math.floor(best[0])+'px';return Math.floor(best[0])}
+const v0=(w,h)=>h>w;
 window.pintar=(d,w,h)=>{
-  const v=h>w,m=document.getElementById('m');m.className=d.tono;m.style.cssText=`width:${w}px;height:${h}px`;
+  const v=h>w,m=document.getElementById('m');const ft=d.plantilla==='foto',mc=d.plantilla==='marco';
+  m.className=d.tono+(ft?' foto':'');m.style.cssText=`width:${w}px;height:${h}px`;
+  for(const[k,x]of Object.entries(d.tono==='canal'?d.colores||{}:{}))m.style.setProperty('--'+k,x);
+  if(ft){m.style.setProperty('--tinta','#FFFFFF');m.style.setProperty('--cif',{noche:'#FACC15',claro:'#FFFFFF',impacto:'#FACC15'}[d.tono]||d.colores?.foto||'#FACC15')}
+  RES=String(d.resalta||'').toLowerCase().split(' ').filter(Boolean);const L=d.lado||(v0(w,h)?'abajo':'izquierda');
   // zona segura: márgenes del 6 %; en horizontal libre la esquina de la duración; en vertical libre la interfaz de Shorts
   const Z=v?{x:.075*w,y:.15*h,w:.80*w,h:.60*h}:{x:.06*w,y:.08*h,w:.88*w,h:.80*h};
   const t=d.plantilla,ver=t==='versus',te=t==='terminal';
-  const ic=te?0:d.imagen?(v?560:500):v?420:440, num=t==='cifra'||ver;
-  m.innerHTML=`<div id="halo"></div>${te?'<div class="term" id="panel"></div>':''}<div id="zona">
+  const ic=te||ft||mc?0:d.imagen?(v?560:500):v?420:440, num=t==='cifra'||ver;
+  m.innerHTML=`${ft||mc?'<div id="bg"></div><div id="velo"></div>':'<div id="halo"></div>'}${te?'<div class="term" id="panel"></div>':''}<div id="zona">
    ${te?`<div class="caja"><span class="prompt" id="s">$ ${esc(d.sub||'')}</span></div>`:''}
    ${ver?`<div class="caja"><span class="g tach" id="c"></span></div>`:''}
    <div class="caja"><span class="g ${num?'num':''}" id="g"></span></div>
    ${!te&&d.sub?`<div class="caja"><span class="sub" id="s">${esc(d.sub)}</span></div>`:''}</div>
    ${ic?`<div id="ico">${d.imagen?`<img src="${d.imagen}">`:`<svg viewBox="0 0 24 24">${I[d.icono]||(ver?I.dinero:I.rayo)}</svg>`}</div>`:''}`;
   const z=document.getElementById('zona');let q={...Z};
+  if(ft||mc){const b=document.getElementById('bg'),ve=document.getElementById('velo'),F=d.foco||[.5,.4];
+    b.style.backgroundImage=`url(${d.fondo})`;
+    let bx=[0,0,w,h];
+    if(mc)bx=v?(L==='abajo'?[0,0,w,h*.46]:[0,h*.42,w,h*.58]):L==='izquierda'?[w*.46,0,w*.54,h]:[0,0,w*.54,h];
+    b.style.cssText+=`;left:${bx[0]}px;top:${bx[1]}px;width:${bx[2]}px;height:${bx[3]}px;background-position:${F[0]*100}% ${F[1]*100}%`;
+    if(mc&&!v)b.style.clipPath=L==='izquierda'?'polygon(12% 0,100% 0,100% 100%,0 100%)':'polygon(0 0,100% 0,88% 100%,0 100%)';
+    if(ft&&d.texto)ve.style.background=`linear-gradient(${v?(L==='abajo'?'to top':'to bottom'):L==='izquierda'?'to right':'to left'},rgba(3,6,14,.90) 0%,rgba(3,6,14,${v?.82:.74}) ${v?36:34}%,rgba(3,6,14,0) ${v?64:66}%)`;
+    if(v)q=L==='abajo'?{x:.075*w,y:.49*h,w:.80*w,h:.27*h}:{x:.075*w,y:.12*h,w:.80*w,h:.27*h};
+    else q=L==='izquierda'?{x:.055*w,y:.08*h,w:(mc?.40:.50)*w,h:.82*h}:{x:(mc?.555:.47)*w,y:.07*h,w:(mc?.39:.475)*w,h:.77*h}}
   if(te){const p=document.getElementById('panel');p.style.cssText=`position:absolute;left:${Z.x}px;top:${Z.y}px;width:${Z.w}px;height:${Z.h}px`;
     const b=document.createElement('div');b.className='barra';b.style.cssText=`left:${Z.x+36}px;top:${Z.y+32}px`;
     b.innerHTML='<i style="background:#EF4444"></i><i style="background:#F59E0B"></i><i style="background:#10B981"></i>';m.append(b);
@@ -76,8 +98,8 @@ window.pintar=(d,w,h)=>{
   if(c){ajustar(c,d.contra,W*.7,H*.36,H*.36);H*=.58}
   // el visual ocupa la derecha: el texto no puede invadirlo
   if(ic&&!v)W=w-ic-.035*w-24-q.x;
-  const px=ajustar(g,d.texto,W,H,v?520:430);
-  const R=e=>e.getBoundingClientRect(),P=[],cj=[g,s,c].filter(Boolean);
+  const px=d.texto?ajustar(g,d.texto,W,H,ft?(v?300:250):v?520:430):0;
+  const R=e=>e.getBoundingClientRect(),P=[],cj=[g,s,c].filter(e=>e&&e.textContent.trim());
   for(const e of cj){const r=R(e);
     if(r.left<.05*w-1||r.right>.95*w+1||r.top<.05*h-1||r.bottom>(v?.78:.95)*h+1)P.push('texto fuera de márgenes: '+e.textContent);
     if(!v&&r.right>.85*w&&r.bottom>.88*h)P.push('texto bajo la duración del vídeo');
@@ -85,5 +107,5 @@ window.pintar=(d,w,h)=>{
     const i=document.getElementById('ico');if(i){const a=R(i);if(r.left<a.right&&r.right>a.left&&r.top<a.bottom&&r.bottom>a.top)P.push('solape con el icono')}}
   if(!document.fonts.check('900 20px Inter'))P.push('fuente Inter no cargada');
   const cs=getComputedStyle(m),val=n=>cs.getPropertyValue(n).trim();
-  return{px,tinta:val(num?'--cif':'--tinta'),fondo:te?val('--panel'):val('--fondo'),problemas:[...new Set(P)]}};
+  return{px,rects:cj.map(e=>{const r=R(e);return[r.left,r.top,r.width,r.height]}),tinta:val(num?'--cif':'--tinta'),fondo:ft?'#03060E':te?val('--panel'):val('--fondo'),problemas:[...new Set(P)]}};
 </script></body></html>
