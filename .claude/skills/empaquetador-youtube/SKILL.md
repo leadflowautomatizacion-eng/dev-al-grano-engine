@@ -1,12 +1,16 @@
 ---
 name: empaquetador-youtube
-description: Ve un vídeo terminado de YouTube (largo o Short, de cualquier canal) y entrega el mejor título, miniatura, descripción y tags, comparando con lo que busca la gente, los competidores y los vídeos que han triunfado sobre el tema. Además analiza a la competencia y propone qué vídeos grabar después. Úsala siempre que el usuario suba un vídeo, o diga «empaqueta», «título», «miniatura», «descripción», «tags» o «SEO» de un vídeo, o pida ideas o temas a partir de uno.
+description: Ve un vídeo terminado de YouTube (largo o Short, de cualquier canal) y entrega el mejor título, miniatura, descripción y tags, comparando con lo que busca la gente, los competidores y los vídeos que han triunfado sobre el tema. Además analiza a la competencia y propone qué vídeos grabar después. Úsala siempre que el usuario suba un vídeo, o diga «empaqueta», «título», «miniatura», «descripción», «tags» o «SEO» de un vídeo, o pida ideas o temas a partir de uno. También caza nichos: compara en directo lo que triunfa en inglés con el hueco en español, el dinero estimado y los meses hasta monetizar. Úsala también con «busca nichos», «qué canal abro», «qué está petando», «ideas para ganar dinero con YouTube» o «analiza el nicho…».
 ---
 
 # Empaquetador de YouTube
 
 Genérica: no hay lista de canales que mantener. Nicho, idioma y competidores salen del propio vídeo.
 No uses vidIQ ni generación de imágenes de pago. `P` es la carpeta de esta skill.
+
+**¿Pide nichos, canales nuevos o ideas para ganar dinero, sin vídeo?** Haz la preparación y sigue `NICHOS.md`, no el flujo de abajo.
+
+**¿Dudas de estrategia, algoritmo, monetización o herramientas de YouTube (doblaje, idiomas, pruebas A/B)?** Responde con `YOUTUBE.md`, separando lo oficial del criterio propio.
 
 ## Preparación (una vez por sesión)
 ```bash
@@ -86,6 +90,7 @@ Un canal diminuto con x1000 no es una prueba: mira también las visitas totales.
 En salud, dinero o leyes, avisa de que hay que comprobar los datos en la fuente oficial antes de grabar.
 
 ## Entrega
+Si el vídeo es largo, añade **«Saca más partido»** con lo que aplique de `YOUTUBE.md`: prueba A/B, y si el tema interesa fuera de España, título y descripción en inglés listos para pegar y cómo activar el doblaje.
 Envía `miniatura_A.jpg` (y B, C) y, listos para copiar: título, 2 alternativas, descripción, tags y comentario fijado.
 En una línea, por qué gana: qué búsqueda ataca y en qué se diferencia de las ganadoras.
 En Shorts la portada se elige entre los fotogramas: hay que meter la miniatura dentro del vídeo.

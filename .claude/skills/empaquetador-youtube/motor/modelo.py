@@ -2,6 +2,9 @@
 from __future__ import annotations
 
 import re
+import time
+
+import os
 
 import numpy as np
 from PIL import Image
@@ -39,10 +42,13 @@ class Incrustador:
     def __init__(self, tipo: str):
         self.tipo = tipo
         self.f = CACHE / f"vec_{tipo}.npz"
-        self.mem = {}
+        self.mem, self.ultimo = {}, 0.0
         if self.f.is_file():
-            with np.load(self.f, allow_pickle=False) as z:
-                self.mem = dict(zip(z["k"].tolist(), z["v"]))
+            try:
+                with np.load(self.f, allow_pickle=False) as z:
+                    self.mem = dict(zip(z["k"].tolist(), z["v"]))
+            except Exception:  # noqa: BLE001
+                log("[modelo] caché dañada: se rehace")
 
     def _modelo(self):
         if self.tipo not in self._vivos:
@@ -64,9 +70,12 @@ class Incrustador:
                 return None
             for i, v in zip(falta, m.embed([cosas[i] for i in falta], batch_size=32)):
                 self.mem[claves[i]] = np.asarray(v, dtype=np.float32)
-            if guardar:
+            if guardar and time.time() - self.ultimo > 15:            # el archivo entero pesa: no reescribirlo en cada llamada
+                self.ultimo = time.time()
                 CACHE.mkdir(parents=True, exist_ok=True)
-                np.savez(self.f, k=np.array(list(self.mem)), v=np.stack(list(self.mem.values())))
+                tmp = self.f.with_name(f"{self.f.stem}_{os.getpid()}.npz")      # si se corta a medias, no estropea lo guardado
+                np.savez(tmp, k=np.array(list(self.mem)), v=np.stack(list(self.mem.values())))
+                tmp.replace(self.f)
         return np.stack([self.mem[k] for k in claves])
 
 

@@ -83,4 +83,22 @@ vs = [{"titulo": t} for t in ("Pensión en España", "Aviso del IMSS", "El Segur
 assert [v["titulo"] for v in yt.quitar(vs, pat)] == ["Pensión en España"] and yt.quitar(vs, yt.de_fuera(None, [])) == vs
 assert yt.RARO.search("posso me aposentar? não") and not yt.RARO.search("¿cuánto cobrarás de pensión?")
 assert ideas.etiqueta(["Jubilación anticipada ya", "La jubilación anticipada"], __import__("collections").Counter(), 10).startswith(("jubilación", "anticipada"))
+
+assert [yt.antiguedad(x) for x in ("hace 2 m", "hace 3 min", "hace 4 sem.", "hace 1 a", "2 months ago", "5 minutes ago")] == [60, .06, 28, 365, 60, .1]
+
+# nichos: dinero, rapidez, filtros y veredictos
+import nichos as nn  # noqa: E402
+assert nn.rpm("finanzas", 1)[1] > nn.rpm("finanzas", 0)[1] * 3
+c = {"meses": 2, "subs": 2000, "horas": 16000, "canal_id": "a", "canal": "A", "vistas_mes": 400_000, "videos": 9, "videos_mes": 9, "minutos": 12, "foco": 1, "nuevo": True,
+     "mejores": [{"vistas": 90_000}, {"vistas": 50_000}], "ganadores": [], "vids": [[12, 9000]] * 4}
+assert nn.meses_meta(c) == 1.0 and nn.meses_meta({**c, "subs": None}) is None and nn.meses_meta(c, .1) == 10.0
+assert nn.triunfa_nuevo(c, "en") and not nn.triunfa_nuevo({**c, "subs": 100}, "en") and not nn.triunfa_nuevo({**c, "meses": 40}, "en")
+m = lambda cs, v, dia: {"videos": v, "vis_dia": dia, "canales": cs}  # noqa: E731
+ok = nn.juzgar({"cat": "legal", "en_m": m([c] * 5, 30, 20_000), "es_m": m([{**c, "nuevo": False}], 9, 2_000)}, .35, 50, .1)
+lleno = nn.juzgar({"cat": "legal", "en_m": m([c] * 5, 30, 20_000), "es_m": m([{**c, "nuevo": False}] * 9, 30, 9_000)}, .35, 50, .1)
+assert ok["veredicto"] == "ENTRAR" and "ocupado" in lleno["veredicto"] and ok["nota"] > lleno["nota"], (ok, lleno)
+assert "rentable" in nn.juzgar({"cat": "infantil", "en_m": m([c] * 5, 30, 20_000), "es_m": m([c], 9, 2_000)}, .35, 150, .1)["veredicto"]
+assert nn.otro_idioma(["यह कैसे काम करता है"] * 3 + ["How it works"], "en") and not nn.otro_idioma(["How the bridge was built and why", "The story of the ship"], "en")
+for s_ in json.loads((nn.AQUI / "semillas.json").read_text(encoding="utf-8")):
+    assert s_["cat"] in nn.DINERO and s_["en"] and s_["es"], s_
 print("PRUEBAS: OK")

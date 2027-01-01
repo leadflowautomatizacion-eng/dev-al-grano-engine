@@ -1,6 +1,7 @@
 """Datos públicos de YouTube, sin clave ni API de pago. Si YouTube bloquea, se sigue sin ese dato."""
 from __future__ import annotations
 
+import gzip
 import hashlib
 import io
 import json
@@ -23,10 +24,18 @@ UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chr
 PAIS = {"es": "ES", "en": "US"}
 
 
+def limpiar() -> None:
+    """Borra páginas caducadas: el disco de claude.ai es pequeño."""
+    for f in CACHE.glob("*") if CACHE.is_dir() else []:
+        if re.fullmatch(r"[0-9a-f]{40}", f.name) and time.time() - f.stat().st_mtime > CACHE_H * 3600:
+            f.unlink(missing_ok=True)
+
+
 def bajar(url: str, idioma: str = "es", binario: bool = False):
     f = CACHE / hashlib.sha1(f"{idioma}|{url}".encode()).hexdigest()
     if f.is_file() and time.time() - f.stat().st_mtime < CACHE_H * 3600:
         d = f.read_bytes()
+        d = gzip.decompress(d) if d[:2] == b"\x1f\x8b" else d
     else:
         # Accept-Language manda: sin él, YouTube traduce los títulos y el análisis sale falseado
         req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": f"{idioma}-{PAIS[idioma]},{idioma}"})
@@ -40,12 +49,17 @@ def bajar(url: str, idioma: str = "es", binario: bool = False):
                     raise
                 time.sleep(2 ** (i + 1))
         CACHE.mkdir(parents=True, exist_ok=True)
-        f.write_bytes(d)
+        f.write_bytes(d if binario else gzip.compress(d, 1))      # cada página pesa 1-2 MB
     return d if binario else d.decode("utf-8", "ignore")
 
 
 def datos(url: str, idioma: str) -> dict:
-    m = re.search(r"var ytInitialData\s*=\s*(\{.*?\});\s*</script>", bajar(url, idioma), re.S)
+    for i in range(3):
+        m = re.search(r"var ytInitialData\s*=\s*(\{.*?\});\s*</script>", bajar(url, idioma), re.S)
+        if m:
+            break
+        (CACHE / hashlib.sha1(f"{idioma}|{url}".encode()).hexdigest()).unlink(missing_ok=True)   # a veces llega una página a medias
+        time.sleep(1 + 2 * i)
     if not m:
         raise ValueError("YouTube no ha devuelto datos (bloqueo o cambio de formato)")
     return json.loads(m.group(1))
@@ -77,11 +91,11 @@ def visitas(s: str) -> int | None:
 
 def antiguedad(s: str) -> float | None:
     s = plano(s)
-    m = re.search(r"hace\s+(\d+)\s*(segundo|minuto|min|hora|h|dia|semana|sem|mes|ano|d|a)", s) or \
+    m = re.search(r"hace\s+(\d+)\s*(segundo|minuto|min|hora|h|dia|semana|sem|mes|ano|d|a|m)", s) or \
         re.search(r"(\d+)\s*(second|minute|min|hour|h|day|d|week|w|month|mo|year|y)\w*\s+ago", s)
     if not m:
         return None
-    dias = {"semana": 7, "sem": 7, "week": 7, "w": 7, "mes": 30, "month": 30, "mo": 30, "ano": 365, "a": 365,
+    dias = {"semana": 7, "sem": 7, "week": 7, "w": 7, "mes": 30, "m": 30, "month": 30, "mo": 30, "ano": 365, "a": 365,
             "year": 365, "y": 365, "dia": 1, "day": 1, "d": 1}
     return int(m.group(1)) * dias.get(m.group(2), 0.02)
 
@@ -106,6 +120,17 @@ def _short(s: dict) -> dict | None:
     return {"id": vid, "titulo": t, "vistas": n, "dias": None, "short": True} if t and n and not t.endswith("...") else None
 
 
+def _minutos(l: dict) -> float | None:
+    """Duración en minutos, leída de la etiqueta de la miniatura."""
+    for b in nodos(l.get("contentImage", {}), "thumbnailBadgeViewModel"):
+        if re.fullmatch(r"(\d+:)?\d{1,2}:\d\d", b.get("text", "")):
+            s = 0
+            for x in b["text"].split(":"):
+                s = s * 60 + int(x)
+            return round(s / 60, 1)
+    return None
+
+
 ESTE_MES = "&sp=CAMSBAgEEAE%253D"                          # filtro del propio YouTube: vídeos de este mes, por visitas
 
 
@@ -125,7 +150,7 @@ def buscar(q: str, idioma: str, corto: bool = False, filtro: str = "") -> list[d
     return out
 
 
-def videos_canal(ruta: str, corto: bool, idioma: str) -> list[dict]:
+def videos_canal(ruta: str, corto: bool, idioma: str, minimo: int = 8) -> list[dict]:
     """Últimos ~30 vídeos con su multiplicador: visitas / mediana del propio canal."""
     d = datos(f"https://www.youtube.com/{ruta}/{'shorts' if corto else 'videos'}?hl={idioma}&gl={PAIS[idioma]}", idioma)
     nombre = next(nodos(d, "channelMetadataRenderer"), {})
@@ -142,13 +167,32 @@ def videos_canal(ruta: str, corto: bool, idioma: str) -> list[dict]:
             n = next((x for x in map(visitas, p) if x), None)
             a = next((x for x in map(antiguedad, p) if x is not None), None)
             if n and a is not None and a <= 1100:
-                vs.append({"id": l["contentId"], "titulo": m["title"]["content"], "vistas": n, "dias": a, "short": False})
+                vs.append({"id": l["contentId"], "titulo": m["title"]["content"], "vistas": n, "dias": a, "short": False, "min": _minutos(l)})
     hechos = [v["vistas"] for v in vs if v["dias"] is None or v["dias"] >= 7]   # lo de esta semana aún está creciendo
-    if len(hechos) < 8:
+    if len(hechos) < minimo:
         return []
     med = statistics.median(hechos)
     return [{**v, "canal_id": nombre.get("externalId", ruta), "canal": nombre.get("title", ruta), "mediana": int(med),
              "x": round(v["vistas"] / max(med, 1), 2), "orden": i} for i, v in enumerate(vs)]
+
+
+def ficha(canal_id: str, idioma: str) -> dict:
+    """Fecha de alta, país y suscriptores públicos de un canal."""
+    d = datos(f"https://www.youtube.com/channel/{canal_id}/about?hl=en&gl={PAIS[idioma]}", "en")
+    a = next(nodos(d, "aboutChannelViewModel"), {})
+    m = re.search(r"([A-Z][a-z]{2}) (\d{1,2}), (\d{4})", json.dumps(a.get("joinedDateText", "")))
+    alta = time.mktime(time.strptime(" ".join(m.groups()), "%b %d %Y")) if m else None
+    n = re.search(r"([\d.,]+)\s*([KMB]?)", a.get("subscriberCountText", "") if isinstance(a.get("subscriberCountText"), str) else "")
+    subs = int(float(n.group(1).replace(",", "")) * {"": 1, "K": 1e3, "M": 1e6, "B": 1e9}[n.group(2)]) if n else None
+    return {"meses": round((time.time() - alta) / 2629800, 1) if alta else None, "pais": a.get("country"), "subs": subs}
+
+
+def titulo_original(vid: str) -> str | None:
+    """El título tal como lo escribió el autor: delata los canales extranjeros traducidos o doblados."""
+    try:
+        return json.loads(bajar(f"https://www.youtube.com/oembed?url=https://youtu.be/{vid}&format=json", "en"))["title"]
+    except Exception:  # noqa: BLE001
+        return None
 
 
 def miniatura(v: dict) -> Image.Image | None:
