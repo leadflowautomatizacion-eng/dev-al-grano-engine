@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Dev Al Grano — miniatura</title>
+<!-- window.pintar({plantilla,texto,sub,contra,icono,imagen(data URI),tono}, w, h) → {px, tinta, fondo, problemas}. Lo usa empaquetar.py -->
+<style>
+@font-face{font-family:Inter;font-weight:900;src:url(public/fonts/Inter-Black.otf)}
+@font-face{font-family:Inter;font-weight:800;src:url(public/fonts/Inter-ExtraBold.otf)}
+@font-face{font-family:JB;font-weight:800;src:url(public/fonts/JetBrainsMono-ExtraBold.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow:hidden;font-family:Inter,sans-serif;font-weight:900}
+#m{position:relative;overflow:hidden;background:var(--fondo);color:var(--tinta)}
+.noche{--fondo:#0B1220;--tinta:#FFFFFF;--ac:#38BDF8;--actinta:#0B1220;--panel:#16223A;--halo:#1D4ED8;--cif:#FACC15}
+.claro{--fondo:#F8FAFC;--tinta:#0F172A;--ac:#2563EB;--actinta:#FFFFFF;--panel:#FFFFFF;--halo:#7DD3FC;--cif:#C81E1E}
+.impacto{--fondo:#FACC15;--tinta:#0F172A;--ac:#0F172A;--actinta:#FACC15;--panel:#FDE68A;--halo:#FEF08A;--cif:#0F172A}
+#halo{position:absolute;inset:0;background:radial-gradient(circle at 82% 30%,var(--halo) 0,transparent 55%)}
+#zona{position:absolute;display:flex;flex-direction:column;justify-content:center;gap:3.5%}
+.caja{width:100%;display:flex;align-items:center}
+.g{line-height:1;letter-spacing:-.035em;white-space:nowrap;display:inline-block}
+.g .l{display:block}
+.sub{display:inline-block;line-height:1.15;white-space:nowrap;background:var(--ac);color:var(--actinta);
+     padding:.16em .42em .2em;border-radius:.2em;font-weight:800}
+#ico{position:absolute;color:var(--ac);filter:drop-shadow(0 18px 30px rgba(2,6,23,.35))}
+#ico img{width:100%;height:100%;object-fit:contain;display:block}
+.num{color:var(--cif)}
+#ico svg{width:100%;height:100%;display:block}
+.term{background:var(--panel);border-radius:28px;box-shadow:0 0 0 5px var(--ac)}
+.barra{position:absolute;display:flex;gap:14px}.barra i{width:26px;height:26px;border-radius:50%}
+.prompt{font-family:JB,monospace;font-weight:800;color:var(--ac);white-space:nowrap;line-height:1.1;display:inline-block}
+.claro .prompt{color:#1D4ED8}.impacto .prompt{color:#0F172A}
+.tach{position:relative;opacity:.62}.tach::after{content:"";position:absolute;left:-2%;right:-2%;top:50%;height:.1em;
+     background:#EF4444;transform:rotate(-4deg)}
+</style></head><body><div id="m"></div>
+<script>
+const I={ // iconos SVG inline
+ alerta:'<path d="M12 2.5 1.5 21h21z" fill="currentColor"/><path d="M12 9v6M12 17.6v.9" stroke="var(--fondo)" stroke-width="2.4" stroke-linecap="round"/>',
+ dinero:'<circle cx="12" cy="12" r="10.5" fill="currentColor"/><path d="M15.6 8.4c-.7-1.2-2-1.7-3.6-1.7-2 0-3.6.9-3.6 2.6 0 3.6 7.4 1.7 7.4 5.3 0 1.8-1.700 2.700-3.800 2.700-1.800 0-3.200-.6-3.900-1.900M12 4.700v14.600" stroke="var(--fondo)" stroke-width="2" fill="none" stroke-linecap="round"/>',
+ terminal:'<rect x="1" y="3" width="22" height="18" rx="3" fill="currentColor"/><path d="m6 8.500 4 3.500-4 3.500M12.500 16H18" stroke="var(--fondo)" stroke-width="2.200" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+ rayo:'<path d="M14 1 3.500 14H11l-1.500 9L20.500 9.500H13z" fill="currentColor"/>',
+ candado:'<path d="M7 11V7.500a5 5 0 0 1 10 0V11" stroke="currentColor" stroke-width="2.600" fill="none"/><rect x="3.500" y="10.500" width="17" height="12" rx="2.500" fill="currentColor"/>'};
+const esc=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+// parte el texto en 1-3 líneas; se queda con la que permite la letra más grande
+function partir(t){const p=t.split(' '),r=[[t]];
+  for(let i=1;i<p.length;i++){r.push([p.slice(0,i).join(' '),p.slice(i).join(' ')]);
+    for(let j=i+1;j<p.length;j++)r.push([p.slice(0,i).join(' '),p.slice(i,j).join(' '),p.slice(j).join(' ')])}
+  return r}
+function ajustar(el,t,W,H,max){let best=[0,null];
+  for(const ls of partir(t)){el.innerHTML=ls.map(l=>`<span class="l">${esc(l).replace(/ ([$€%])/g,'&nbsp;$1')}</span>`).join('');
+    el.style.fontSize='100px';const r=el.getBoundingClientRect(),px=Math.min(max,100*W/r.width,100*H/r.height);
+    if(px>best[0])best=[px,el.innerHTML]}
+  el.innerHTML=best[1];el.style.fontSize=Math.floor(best[0])+'px';return Math.floor(best[0])}
+window.pintar=(d,w,h)=>{
+  const v=h>w,m=document.getElementById('m');m.className=d.tono;m.style.cssText=`width:${w}px;height:${h}px`;
+  // zona segura: márgenes del 6 %; en horizontal libre la esquina de la duración; en vertical libre la interfaz de Shorts
+  const Z=v?{x:.075*w,y:.15*h,w:.80*w,h:.60*h}:{x:.06*w,y:.08*h,w:.88*w,h:.80*h};
+  const t=d.plantilla,ver=t==='versus',te=t==='terminal';
+  const ic=te?0:d.imagen?(v?560:500):v?420:440, num=t==='cifra'||ver;
+  m.innerHTML=`<div id="halo"></div>${te?'<div class="term" id="panel"></div>':''}<div id="zona">
+   ${te?`<div class="caja"><span class="prompt" id="s">$ ${esc(d.sub||'')}</span></div>`:''}
+   ${ver?`<div class="caja"><span class="g tach" id="c"></span></div>`:''}
+   <div class="caja"><span class="g ${num?'num':''}" id="g"></span></div>
+   ${!te&&d.sub?`<div class="caja"><span class="sub" id="s">${esc(d.sub)}</span></div>`:''}</div>
+   ${ic?`<div id="ico">${d.imagen?`<img src="${d.imagen}">`:`<svg viewBox="0 0 24 24">${I[d.icono]||(ver?I.dinero:I.rayo)}</svg>`}</div>`:''}`;
+  const z=document.getElementById('zona');let q={...Z};
+  if(te){const p=document.getElementById('panel');p.style.cssText=`position:absolute;left:${Z.x}px;top:${Z.y}px;width:${Z.w}px;height:${Z.h}px`;
+    const b=document.createElement('div');b.className='barra';b.style.cssText=`left:${Z.x+36}px;top:${Z.y+32}px`;
+    b.innerHTML='<i style="background:#EF4444"></i><i style="background:#F59E0B"></i><i style="background:#10B981"></i>';m.append(b);
+    q={x:Z.x+48,y:Z.y+84,w:Z.w-96,h:Z.h-114}}
+  if(ic){const i=document.getElementById('ico');
+    if(v){i.style.cssText=`left:${Z.x}px;top:${Z.y}px;width:${ic}px;height:${ic}px`;q.y+=ic+50;q.h-=ic+50}
+    else{i.style.cssText=`left:${w-ic-.035*w}px;top:${(h-ic)/2-.02*h}px;width:${ic}px;height:${ic}px`}}
+  z.style.cssText=`left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px`;
+  const s=document.getElementById('s');let sh=0;
+  if(s){s.style.fontSize='100px';const r=s.getBoundingClientRect();
+    const px=Math.min((v?.11:.14)*(v?w:h),100*q.w*.98/r.width);s.style.fontSize=Math.floor(ic&&!v?Math.min(px,100*(w-ic-.035*w-24-q.x)/r.width):px)+'px';sh=s.getBoundingClientRect().height}
+  const g=document.getElementById('g'),c=document.getElementById('c');
+  let H=q.h-sh-(s?.05*q.h:0),W=q.w;
+  if(c){ajustar(c,d.contra,W*.7,H*.36,H*.36);H*=.58}
+  // el visual ocupa la derecha: el texto no puede invadirlo
+  if(ic&&!v)W=w-ic-.035*w-24-q.x;
+  const px=ajustar(g,d.texto,W,H,v?520:430);
+  const R=e=>e.getBoundingClientRect(),P=[],cj=[g,s,c].filter(Boolean);
+  for(const e of cj){const r=R(e);
+    if(r.left<.05*w-1||r.right>.95*w+1||r.top<.05*h-1||r.bottom>(v?.78:.95)*h+1)P.push('texto fuera de márgenes: '+e.textContent);
+    if(!v&&r.right>.85*w&&r.bottom>.88*h)P.push('texto bajo la duración del vídeo');
+    for(const o of cj)if(o!==e){const a=R(o);if(r.left<a.right-2&&r.right>a.left+2&&r.top<a.bottom-2&&r.bottom>a.top+2)P.push('solape de textos')}
+    const i=document.getElementById('ico');if(i){const a=R(i);if(r.left<a.right&&r.right>a.left&&r.top<a.bottom&&r.bottom>a.top)P.push('solape con el icono')}}
+  if(!document.fonts.check('900 20px Inter'))P.push('fuente Inter no cargada');
+  const cs=getComputedStyle(m),val=n=>cs.getPropertyValue(n).trim();
+  return{px,tinta:val(num?'--cif':'--tinta'),fondo:te?val('--panel'):val('--fondo'),problemas:[...new Set(P)]}};
+</script></body></html>

@@ -1,0 +1,40 @@
+{
+  "tema": "OpenClaw",
+  "titulos": [
+    "OpenClaw es gratis. Usarlo costó 380 $ en una noche",
+    "OpenClaw gratis: la trampa de los 380 $ en una noche",
+    "380 $ en una noche: la trampa de OpenClaw",
+    "El saludo de OpenClaw que costó 380 $",
+    "OpenClaw es gratis. La factura de una noche, no"
+  ],
+  "miniaturas": [
+    {
+      "plantilla": "versus",
+      "contra": "0 $",
+      "texto": "380 $",
+      "sub": "en una noche"
+    },
+    {
+      "plantilla": "cifra",
+      "texto": "380 $",
+      "sub": "por un saludo",
+      "icono": "dinero"
+    },
+    {
+      "plantilla": "alerta",
+      "texto": "Gratis, dicen",
+      "sub": "mira la factura",
+      "icono": "alerta"
+    },
+    {
+      "plantilla": "terminal",
+      "texto": "Sin límite",
+      "sub": "openclaw"
+    }
+  ],
+  "tags": [
+    "OpenClaw gratis",
+    "OpenClaw coste",
+    "agentes de IA"
+  ]
+}
