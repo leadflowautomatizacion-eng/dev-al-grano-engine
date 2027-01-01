@@ -16,6 +16,7 @@ import subprocess
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
+from multiprocessing import get_context
 from pathlib import Path
 
 import cv2
@@ -340,7 +341,7 @@ def hacer(ruta: Path, a) -> int:
     cola = [(k, x, y) for k, e in enumerate(p["escenas"]) for x, y in trozos(e)]
     print(f"[granja] {len(cola)} trozos, {sum(e['n'] for e in p['escenas'])} fotogramas, {n} obreros", flush=True)
     malos, hechos = [], 0
-    with ProcessPoolExecutor(n) as ex:
+    with ProcessPoolExecutor(n, mp_context=get_context("spawn")) as ex:      # con fork, OpenCV se bloquea si ya se usó antes
         fs = {ex.submit(trozo, str(ruta), *c, max(1, (os.cpu_count() or 2) // n)): c for c in cola}
         for f in as_completed(fs):
             try:
@@ -401,8 +402,10 @@ def revisar(p) -> int:
             (db, ss), zona = parecido(im, real), peor_zona(im, real)
             cv2.imwrite(str(ex / f"{e['id']}_{f}.jpg"), np.vstack([im, real]))
             linea = f"{e['id']}: calculado frente a real, {ss:.1%} parecido, {db} dB, {h:.1%} sin dato, peor zona {zona:.0f}/255"
-            malo = ss < .9 or zona > 25
-            (mal if malo else av).append(linea + (" → hay algo en movimiento o brillos fuertes: usa modo «todo»" if malo else ""))
+            crece = e["motor"] == "guion" and zona > 25 and ss >= .9      # obra a otra altura: se mira, no se suspende
+            malo = ss < .9 or (zona > 25 and not crece)
+            (mal if malo else av).append(linea + (" → hay algo en movimiento o brillos fuertes: usa modo «todo» o baja «cada»" if malo else
+                                                  f" → MIRA examen/{e['id']}_{f}.jpg (arriba calculado, abajo real): algo crece o se mueve" if crece else ""))
     t = 0
     for e in p["escenas"]:                     # una captura del centro de cada escena para mirarla
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{(t + e['n'] / 2) / p['fps']:.3f}", "-i", str(fin), "-frames:v", "1", "-q:v", "3", str(ex / f"escena_{e['id']}.jpg")])

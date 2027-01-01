@@ -58,7 +58,7 @@ with tempfile.TemporaryDirectory() as t:
     r, s = corre("guion", [gu])
     d = t / "produccion" / "guion" / "g"
     assert (d / "000012.npy").exists() and len(json.loads((d / "plan.json").read_text())["claves"]) == 4, s
-    assert "61 fotogramas" in s and "dB" in s, s
+    assert r == 0 and "61 fotogramas" in s and "QA: OK" in s, s
     r, s = corre("roto", [gu | {"orden": ["python3", "crece.py"]}])
     assert r == 1 and "no ha dado ninguna imagen" in s, s
 print("PRUEBAS: OK")
