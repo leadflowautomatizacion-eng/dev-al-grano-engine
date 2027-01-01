@@ -84,6 +84,7 @@ def cmd_ver(a) -> str:
             segs, idioma = ver.transcribir(v, info["duracion"], a.idioma)
         else:
             segs, idioma = [], a.idioma
+            log(f"[ver] no puedo escuchar el vídeo ({str(e).splitlines()[0][:80] if str(e) else type(e).__name__}): sube los subtítulos .srt y usa --subs")
         fotos = ojos.result()
     guardar(sal / "video.json", {"id": pid, "video": str(v), "idioma": idioma or yt.adivina_idioma(" ".join(s["texto"] for s in segs)), **info, "transcripcion": segs, "fotogramas": fotos})
     (sal / "transcripcion.txt").write_text("\n".join(f"[{mmss(s['ini'])}] {s['texto']}" for s in segs), encoding="utf-8")
@@ -507,9 +508,53 @@ def cmd_final(a, pid: str) -> int:
     return 1 if prob else 0
 
 
+def cmd_comprobar() -> int:
+    """Qué funciona en este ordenador y qué hay que activar."""
+    import shutil
+
+    def red(u):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=12) as r:
+                return r.status < 400
+        except Exception as e:  # noqa: BLE001
+            return getattr(e, "code", 0) in (404, 405) and "blocked" not in str(getattr(e, "reason", "")).lower()
+
+    def youtube():
+        try:
+            return len(yt.buscar("recetas faciles", "es")) > 3
+        except Exception:  # noqa: BLE001
+            return False
+
+    def navegador():
+        try:
+            from playwright.sync_api import sync_playwright
+            with sync_playwright() as pw:
+                minis.navegador(pw).close()
+            return True
+        except Exception:  # noqa: BLE001
+            return False
+
+    def importa(m):
+        try:
+            __import__(m)
+            return True
+        except Exception:  # noqa: BLE001
+            return False
+    R = [("FFmpeg", bool(shutil.which("ffmpeg")), "imprescindible para ver el vídeo"),
+         ("Navegador para las miniaturas", navegador(), "ejecuta: playwright install chromium"),
+         ("YouTube (búsquedas, competencia, ideas)", youtube(), "sin esto no hay comparación real: permite www.youtube.com, i.ytimg.com y suggestqueries.google.com"),
+         ("Hugging Face (modelos de voz y significado)", red("https://huggingface.co/api/models/Systran/faster-whisper-small"), "sin esto hay que subir los subtítulos .srt"),
+         ("faster-whisper", importa("faster_whisper"), "pip install faster-whisper, o sube los subtítulos .srt"),
+         ("fastembed", importa("fastembed"), "pip install fastembed; sin él no hay grupos de temas")]
+    for n, ok, m in R:
+        print(f"{'OK   ' if ok else 'FALTA'} {n}" + ("" if ok else f" → {m}"))
+    return 0 if all(ok for _, ok, _ in R) else 1
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest="cmd", required=True)
+    sp.add_parser("comprobar")
     for c in ("ver", "investigar", "final", "ideas", "auto"):
         q = sp.add_parser(c)
         q.add_argument("video" if c in ("ver", "auto") else "id")
@@ -527,6 +572,8 @@ def main() -> int:
             q.add_argument("--tema", help="cómo lo buscaría la gente, en pocas palabras")
             q.add_argument("--busquedas", help="otras búsquedas relacionadas, separadas por ;")
     a = ap.parse_args()
+    if a.cmd == "comprobar":
+        return cmd_comprobar()
     pid = cmd_ver(a) if a.cmd in ("ver", "auto") else a.id
     if not (SALIDA / pid / "video.json").is_file():
         print(f"No existe {SALIDA / pid}: ejecuta antes «ver»", file=sys.stderr)

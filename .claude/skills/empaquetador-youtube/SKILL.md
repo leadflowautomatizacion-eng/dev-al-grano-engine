@@ -10,10 +10,17 @@ No uses vidIQ ni generación de imágenes de pago. `P` es la carpeta de esta ski
 
 ## Preparación (una vez por sesión)
 ```bash
-pip install -q -r $P/requirements.txt
+pip install -q -r $P/requirements.txt          # si falla por el sistema: añade --break-system-packages
+python $P/empaquetar.py comprobar
 ```
-Hacen falta FFmpeg, Chromium de Playwright, acceso a youtube.com y, la primera vez, a huggingface.co.
-Si falta Chromium: `playwright install chromium`, salvo que el entorno ya traiga uno.
+`comprobar` dice qué falta y cómo activarlo. Si falta el navegador: `playwright install chromium`.
+
+**En claude.ai** (chat o proyecto):
+- El vídeo está en `/mnt/user-data/uploads/`. Trabaja en tu carpeta y copia lo entregable a `/mnt/user-data/outputs/`.
+- Ejecuta los pasos uno a uno, no `auto`: cada orden tiene tiempo limitado.
+- **Sin acceso a YouTube**: dilo lo primero y pide activarlo (ajustes de Claude → Capacidades → salida de red). Mientras tanto puedes investigar con tu búsqueda web, pero avisa de que esa parte no está medida y no des multiplicadores ni notas de competencia. No intentes saltarte el bloqueo.
+- **Sin Hugging Face**: pide los subtítulos `.srt` y usa `--subs`. Si no hay, trabaja con los fotogramas y pregunta de qué va.
+- Si YouTube corta la conexión a mitad, espera un minuto y repite el paso una vez.
 
 ## Flujo por vídeo
 **1. Ver**

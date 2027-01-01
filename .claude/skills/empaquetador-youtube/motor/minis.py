@@ -22,7 +22,9 @@ def navegador(pw):
     try:
         return pw.chromium.launch(args=args)
     except Exception:
-        for c in (os.environ.get("CHROMIUM_PATH", ""), "/opt/pw-browsers/chromium", "/usr/bin/chromium", "/usr/bin/google-chrome"):
+        for c in (os.environ.get("CHROMIUM_PATH", ""), "/opt/pw-browsers/chromium", "/usr/bin/chromium", "/usr/bin/chromium-browser", "/usr/bin/google-chrome",
+                  *sorted(map(str, (p for b in (Path.home() / ".cache/ms-playwright", Path("/opt/pw-browsers")) if b.is_dir()
+                                    for p in b.glob("chromium*/chrome-*/*") if p.name in ("chrome", "headless_shell", "chrome-headless-shell"))))):
             if c and Path(c).exists():
                 return pw.chromium.launch(executable_path=c, args=args)
         raise
