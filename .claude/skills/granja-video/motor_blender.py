@@ -56,18 +56,36 @@ def camara(f: int, an: int, al: int) -> dict:
             "cx": float(an / 2 * (1 - P[0, 2])), "cy": float(al / 2 * (1 + P[1, 2]))}
 
 
+def limpiar(c: dict, destino: Path):
+    """Quita el ruido fuera de Blender, con la escena ya descargada: así cabe en 16 GB. Mismo color que el archivo."""
+    import pyoidn
+    s = bpy.context.scene
+
+    def canal(n, ejes):
+        return np.ascontiguousarray(np.stack([c[next(k for k in c if f".{n}." in k and k.endswith("." + e))] for e in ejes], -1).astype(np.float32))
+    o = pyoidn.denoise(canal("Combined", "RGB"), albedo=canal("Denoising Albedo", "RGB"), normal=canal("Denoising Normal", "XYZ"), hdr=True)
+    h, w = o.shape[:2]
+    b = bpy.data.images.new("limpia", w, h, float_buffer=True)
+    b.colorspace_settings.name = "Linear Rec.709"
+    b.pixels.foreach_set(np.dstack([o, np.ones((h, w), np.float32)])[::-1].astype(np.float32).ravel())
+    b.save_render(str(destino), scene=s)
+    bpy.data.images.remove(b)
+
+
 def render(destino: Path | None, tmp: Path, con_z: bool) -> np.ndarray | None:
     s = bpy.context.scene
+    fuera = bool(destino) and s.view_layers[0].cycles.denoising_store_passes
+    con_z, quiere_z = con_z or fuera, con_z
     r = s.render
     bpy.ops.render.render()
     img = bpy.data.images["Render Result"]
     im = r.image_settings
-    if destino:
+    if destino and not fuera:
         if hasattr(im, "media_type"):
             im.media_type = "IMAGE"
         im.file_format, im.color_mode, im.color_depth, im.compression = "PNG", "RGB", "8", 15
         img.save_render(str(destino) + ".tmp.png", scene=s)
-    z = None
+    z, todos = None, {}
     if con_z:
         if hasattr(im, "media_type"):
             im.media_type = "MULTI_LAYER_IMAGE"
@@ -76,13 +94,19 @@ def render(destino: Path | None, tmp: Path, con_z: bool) -> np.ndarray | None:
         img.save_render(e, scene=s)
         for parte in OpenEXR.File(e, separate_channels=True).parts:
             for k, c in parte.channels.items():
-                if "Depth" in k:
+                todos[k] = c.pixels
+                if k.endswith("Depth.Z") and "Denoising" not in k:
                     z = np.minimum(c.pixels.astype(np.float32), 1e6)
         if z is None:
             raise SystemExit("El render no trae profundidad")
+    if fuera:
+        if hasattr(im, "media_type"):
+            im.media_type = "IMAGE"
+        im.file_format, im.color_mode, im.color_depth, im.compression = "PNG", "RGB", "8", 15
+        limpiar(todos, Path(str(destino) + ".tmp.png"))
     if destino:
         Path(str(destino) + ".tmp.png").replace(destino)      # a medias nunca cuenta como hecha
-    return z
+    return z if quiere_z else None
 
 
 def elegir(desde: int, hasta: int, paso: int, tmp: Path, tope: float, maximo: int) -> tuple[list[int], dict]:
@@ -98,7 +122,7 @@ def elegir(desde: int, hasta: int, paso: int, tmp: Path, tope: float, maximo: in
         ca[f] = camara(f, *CERCA)
         zs[f] = render(None, tmp, True)
     r.resolution_x, r.resolution_y, r.resolution_percentage, cy.samples, cy.use_denoising, cy.use_adaptive_sampling, cy.max_bounces = antes
-    claves = [desde, hasta]
+    claves, peor = [desde, hasta], 0
     while len(claves) < min(maximo, len(fs)):
         peor, donde = 0, None
         for f in fs:
@@ -138,6 +162,10 @@ def main():
     s.render.use_persistent_data = True       # no reconstruye la ciudad en cada imagen
     s.view_layers[0].use_pass_z = True
     disp = gpu()
+    if disp == "CPU":                         # sin GPU manda la memoria: nada se queda cargado entre imágenes
+        s.render.use_persistent_data = False
+        if s.cycles.use_denoising:
+            s.cycles.use_denoising, s.view_layers[0].cycles.denoising_store_passes = False, True
     print(f"[blender] {disp} · {s.cycles.samples} muestras · escena lista en {time.time() - t0:.0f} s", flush=True)
     if a.planos:
         for x in a.planos.split(","):

@@ -5,7 +5,7 @@ description: Granja propia para producir vídeos largos sin instalar nada en el 
 
 # Granja de vídeo
 
-`G` es la carpeta de esta skill. Todo corre en la nube: el usuario no instala nada. El montaje va en la máquina de la sesión (gratis) y solo Blender usa la GPU de Modal.
+`G` es la carpeta de esta skill. Todo corre en la nube: el usuario no instala nada. El montaje va en la máquina de la sesión (gratis). Blender también puede ir ahí, sin GPU; Modal solo cuando haga falta ir más rápido.
 
 ```bash
 pip install -r $G/requisitos.txt                 # bpy pide la versión de Python que indique su rueda (bpy 5.3 → 3.13)
@@ -31,6 +31,13 @@ Modelo en `ejemplo/proyecto.json`. Por escena: `id`, `motor`, `archivo` y
 - `imagen`: `segundos`, `de` y `a` = [zoom, centro x, centro y].
 - `video`: `segundos`, `desde`. Si el clip es corto, falla en vez de congelarse.
 General: `fps`, `ancho`, `alto`, `kbps` (80000 por defecto; para YouTube bastan 20000 y pesa cuatro veces menos), `audio`.
+
+## Blender sin GPU (0 $): prueba esto primero
+- `hacer` renderiza en la máquina de la sesión si no hay GPU. El ruido se limpia fuera de Blender y, si falta memoria, sigue donde iba.
+- Medido en una ciudad muy pesada (4 núcleos, 16 GB, 1920×1080, 6 muestras): 53 s por imagen real. Mide tres imágenes antes de prometer plazos.
+- Si no cabe en memoria, reduce una **copia** de las texturas a 512 px (nunca la del cielo) y baja las copias de gente. Dile al usuario qué has reducido: en planos cercanos se nota.
+- Lo que cambia de forma (edificios creciendo, gente cerca) no se calcula bien entre imágenes: usa `todo` o más imágenes reales en ese plano.
+- La sesión se borra si queda parada: lanza por partes y entrega cada plano según sale.
 
 ## Blender en Modal
 Modal da crédito mensual gratis (30 $ en el plan Starter; compruébalo en modal.com/pricing).

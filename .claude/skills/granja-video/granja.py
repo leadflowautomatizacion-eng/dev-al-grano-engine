@@ -237,7 +237,14 @@ def hacer(ruta: Path, a) -> int:
         return 3
     for o in ordenes_blender(p, pend, str(p["_base"]), str(p["_dir"])):
         print(f"[granja] Blender: {o[-1]}", flush=True)
-        r = subprocess.run([sys.executable, str(AQUI / "motor_blender.py"), *o], capture_output=True, text=True)
+        hechas = -1
+        while True:
+            r = subprocess.run([sys.executable, str(AQUI / "motor_blender.py"), *o], capture_output=True, text=True)
+            n = len(list(p["_dir"].glob("*/??????.png")))
+            if r.returncode != -9 or n <= hechas:      # -9: sin memoria. Si avanzó, se reanuda solo
+                break
+            hechas = n
+            print(f"[granja] sin memoria con {n} imágenes hechas: sigo donde iba", flush=True)
         if r.returncode:
             print(r.stdout[-800:], r.stderr[-1500:], file=sys.stderr)
             return 1
