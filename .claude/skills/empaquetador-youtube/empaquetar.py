@@ -81,10 +81,13 @@ def cmd_ver(a) -> str:
         if a.subs:
             segs, idioma = ver.leer_subs(Path(a.subs)), a.idioma
         elif info["audio"]:
-            segs, idioma = ver.transcribir(v, info["duracion"], a.idioma)
+            try:
+                segs, idioma = ver.transcribir(v, info["duracion"], a.idioma)
+            except Exception as e:  # noqa: BLE001
+                segs, idioma = [], a.idioma
+                log(f"[ver] no puedo escuchar el vídeo ({type(e).__name__}): sube los subtítulos .srt y usa --subs")
         else:
             segs, idioma = [], a.idioma
-            log(f"[ver] no puedo escuchar el vídeo ({str(e).splitlines()[0][:80] if str(e) else type(e).__name__}): sube los subtítulos .srt y usa --subs")
         fotos = ojos.result()
     guardar(sal / "video.json", {"id": pid, "video": str(v), "idioma": idioma or yt.adivina_idioma(" ".join(s["texto"] for s in segs)), **info, "transcripcion": segs, "fotogramas": fotos})
     (sal / "transcripcion.txt").write_text("\n".join(f"[{mmss(s['ini'])}] {s['texto']}" for s in segs), encoding="utf-8")
