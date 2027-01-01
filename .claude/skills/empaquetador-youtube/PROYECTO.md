@@ -10,7 +10,7 @@ CUANDO SUBA UN VÍDEO, aunque no escriba nada, usa la skill «empaquetador-youtu
 5. Analiza a la competencia y dime qué vídeos debería grabar después.
 
 CUANDO ESCRIBA «busca nichos» (o pregunte qué canal abrir, qué está petando o cómo ganar dinero), usa la misma skill y sigue su archivo NICHOS.md completo, sin pedirme permiso en cada paso:
-1. Mira en directo qué canales nuevos triunfan en inglés.
+1. Mira en directo qué canales nuevos triunfan en inglés, también fuera de la lista de temáticas (`descubrir`), y mide los nichos nuevos que salgan.
 2. Compáralo con España: hueco, competencia, dinero estimado y meses hasta monetizar.
 3. Busca subnichos concretos, no solo temáticas amplias.
 4. Comprueba que mis ideas no estén ya hechas en español.

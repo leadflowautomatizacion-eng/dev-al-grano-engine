@@ -6,12 +6,13 @@ Solo datos públicos de YouTube del momento. Si falla el acceso, dilo lo primero
 ## Pasos
 ```bash
 python $P/nichos.py explorar                 # mercado inglés ahora: 51 temáticas y canales nuevos
+python $P/nichos.py descubrir                # sin lista: canales nuevos de nichos que no conocemos
 python $P/nichos.py comparar --top 6         # los más calientes, inglés frente a español
 python $P/nichos.py comparar --desde 6 --top 6 --sumar     # los siguientes, sumados al mismo informe
 ```
 Cada orden tiene tiempo limitado en claude.ai: tandas de 5-6. Si se corta, repite la misma: retoma lo ya bajado.
 
-**1. Lee `nichos/EXPLORACION.md` entero.** La mejor pista son los canales de pocos meses con muchas visitas repartidas en varios vídeos.
+**1. Lee `nichos/DESCUBIERTO.md` y `nichos/EXPLORACION.md` enteros.** Las temáticas de `semillas.json` son un punto de partida, no el mercado. Lo de DESCUBIERTO no encaja en ninguna: si 2 o más canales repiten formato, es un nicho nuevo. Ponle nombre, añádelo a `subnichos.json` y mídelo. Un canal suelto puede ser solo una persona con gancho. La mejor pista son los canales de pocos meses con muchas visitas repartidas en varios vídeos.
 Si ves un subnicho concreto que se repite (p. ej. «controles de tráfico explicados por un abogado» dentro de «derecho»), escríbelo tú y mídelo: los subnichos ganan a las temáticas amplias.
 
 **2. Escribe `subnichos.json` con 5-10 subnichos y compáralos.** Este paso es el que encuentra lo que otros no ven.

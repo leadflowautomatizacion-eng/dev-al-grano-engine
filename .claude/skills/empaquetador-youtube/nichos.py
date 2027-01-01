@@ -2,6 +2,7 @@
 """Cazador de nichos: qué está triunfando AHORA en YouTube en inglés y dónde queda hueco rentable en español.
 
   python nichos.py explorar                       # barre el mercado inglés: nichos calientes y canales nuevos que lo petan
+  python nichos.py descubrir                      # sin lista de temas: canales nuevos de nichos que no conocemos
   python nichos.py comparar nichos.json           # mide cada nicho en inglés y en español: hueco, dinero y veredicto
   python nichos.py comparar --top 10              # lo mismo con los más calientes de la exploración
   python nichos.py idea "título 1" "título 2"     # ¿está ya hecho en español? ¿funcionó?
@@ -217,6 +218,58 @@ def explorar(a) -> int:
         L += [f"**{f['nicho']}**"] + [f"- {n(por_dia(v))}/día · [{v['titulo']}](https://youtu.be/{v['id']}) ({v['canal']})" for v in f["top"][:4]] + [""]
     (SALIDA / "EXPLORACION.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print(f"{len(nuevos)} canales nuevos con éxito · temáticas más calientes: {', '.join(f['nicho'] for f in filas[:6])}\n→ {SALIDA / 'EXPLORACION.md'}")
+    return 0
+
+
+# ----------------------------------------------------------------------------- 1b. descubrir nichos fuera de la lista
+
+# Formas de titular, no temas: así sale lo que no se nos ha ocurrido buscar
+MOLDES = """the truth about|nobody talks about this|why nobody|the real reason|what happens when|what happened to|the rise and fall of|how it works|
+how it's made|explained in 20 minutes|explained in 1 hour|full documentary|documentary 2026|documentary 2027|things you didn't know|you've been doing it wrong|mistakes beginners make|
+before you buy|never do this|stop doing this|the dark side of|the secret behind|hidden features|the weirdest|the strangest|the most dangerous|the most expensive|
+the cheapest|the forgotten|abandoned|lost for years|banned|every type of|every level of|ranked worst to best|tier list explained|iceberg explained|a day in the life of|
+what it's like to be|i tried|i spent 30 days|i built|from scratch|restoration|timelapse|satisfying|comparison|size comparison|vs which is better|
+the history of|the science of|the psychology of|the economics of|the engineering of|the insane logistics of|how the world|how ancient people|why old|why modern|
+why rich people|why countries|what if|what would happen|could you survive|how to survive|animated story|animated documentary|ai documentary|stickman explained|simply explained|for sleep|
+to fall asleep|compilation stories|true stories|caught on camera|confessions of|interview with|old man explains|grandma teaches|expert reacts|reacts to|the end of|
+is dying|is changing|just collapsed|nobody wants anymore|signs you|habits of|rules for|lessons from|hacks that work|the best way to|step by step for beginners|hobby nobody knows|
+strange jobs|small town|family secrets|village life|tiny house|night shift|underground|world record""".replace("\n", "").split("|")
+
+
+def descubrir(a) -> int:
+    sem = json.loads((AQUI / "semillas.json").read_text(encoding="utf-8"))
+    log(f"[descubrir] {len(MOLDES)} formas de titular, sin tema, último mes")
+    res = en_paralelo(lambda q: del_mes(q, "en"), MOLDES[:6])
+    if any(res):
+        res += en_paralelo(lambda q: del_mes(q, "en"), MOLDES[6:])
+    if not any(res):
+        print("YouTube no responde: sin sus datos no hay análisis. Revisa la salida de red.", file=sys.stderr)
+        return 2
+    vs = {v["id"]: v for r in res for v in r if v["vistas"] >= 5000}
+    cids = list(dict.fromkeys(v["canal_id"] for v in sorted(vs.values(), key=por_dia, reverse=True)))[:a.canales]
+    log(f"[descubrir] {len(vs)} vídeos; revisando la edad de {len(cids)} canales")
+    fichas = dict(zip(cids, en_paralelo(lambda c: seguro(lambda x: yt.ficha(x, "en"), c, d={}) or {}, cids, 6)))
+    cand = [c for c in cids if (fichas[c].get("meses") or 99) <= NUEVO or (fichas[c].get("subs") or 1e9) <= 30_000]
+    nuevos = [p for p in en_paralelo(lambda c: perfil(c, "en"), cand[:130]) if p and triunfa_nuevo(p, "en")]
+    for p in nuevos:
+        f, s = max(((foco(p, s), s["nicho"]) for s in sem), key=lambda x: x[0])
+        p["cerca"], p["parecido"] = s, f
+    nuevos.sort(key=lambda p: -p["vistas_mes"] / (p["meses"] + 1) ** .5)
+    fuera, dentro = [p for p in nuevos if p["parecido"] < .4], [p for p in nuevos if p["parecido"] >= .4]
+    SALIDA.mkdir(exist_ok=True)
+    fecha = time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())
+    (SALIDA / "descubierto.json").write_text(json.dumps({"fecha": fecha, "fuera": fuera, "dentro": dentro}, ensure_ascii=False, indent=1), encoding="utf-8")
+    L = [f"# Descubierto fuera de la lista · {fecha}", "", f"{len(MOLDES)} búsquedas sin tema, {len(vs)} vídeos y {len(cids)} canales revisados.", "",
+         "## Nichos que no teníamos", "Canales nuevos con éxito que no encajan en ninguna temática conocida. Ponles nombre y mídelos con `comparar`.", ""]
+    for p in fuera:
+        L += [f"- **[{p['canal']}](https://www.youtube.com/channel/{p['canal_id']})** · {p['meses']} meses · {n(p['vistas_mes'])} visitas/mes con {p['videos_mes']} vídeos"
+              + (f" · {n(p['subs'])} subs" if p["subs"] else "") + f" · {p['minutos']:.0f} min"]
+        L += [f"  - {n(v['vistas'])} · [{v['titulo']}](https://youtu.be/{v['id']})" for v in p["mejores"]]
+    L += [] if fuera else ["Ninguno hoy."]
+    L += ["", "## Canales nuevos de temáticas ya conocidas", ""]
+    L += [f"- [{p['canal']}](https://www.youtube.com/channel/{p['canal_id']}) · {p['meses']} meses · {n(p['vistas_mes'])} visitas/mes · {p['cerca']}" for p in dentro]
+    (SALIDA / "DESCUBIERTO.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+    print(f"{len(fuera)} canales nuevos con éxito fuera de la lista y {len(dentro)} dentro\n→ {SALIDA / 'DESCUBIERTO.md'}")
     return 0
 
 
@@ -519,6 +572,8 @@ def main() -> int:
     e = sp.add_parser("explorar")
     e.add_argument("--semillas", help="otro .json con temáticas")
     e.add_argument("--canales", type=int, default=260, help="cuántos canales revisar")
+    de = sp.add_parser("descubrir")
+    de.add_argument("--canales", type=int, default=260, help="cuántos canales revisar")
     c = sp.add_parser("comparar")
     c.add_argument("archivo", nargs="?")
     c.add_argument("--top", type=int, default=10)
@@ -532,7 +587,7 @@ def main() -> int:
     i.add_argument("--pais", default="ES")
     a = ap.parse_args()
     yt.limpiar()
-    return {"explorar": explorar, "comparar": comparar, "idea": idea}[a.cmd](a)
+    return {"explorar": explorar, "descubrir": descubrir, "comparar": comparar, "idea": idea}[a.cmd](a)
 
 
 if __name__ == "__main__":

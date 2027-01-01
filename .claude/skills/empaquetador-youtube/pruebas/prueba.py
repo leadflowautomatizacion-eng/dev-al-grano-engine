@@ -104,4 +104,5 @@ for s_ in json.loads((nn.AQUI / "semillas.json").read_text(encoding="utf-8")):
 for k_ in nn.DINERO:
     assert k_[0] == "_" or set(nn.FORMATOS[k_]) == {"ia", "tipo", "como", "evita"} and nn.FORMATOS[k_]["ia"] in ("alta", "media", "baja"), k_
 assert nn.formato({"nicho": "x", "cat": "ciencia", "formato": None})["ia"] == "alta"
+assert len(nn.MOLDES) == len(set(nn.MOLDES)) > 90 and all(m.strip() == m and m for m in nn.MOLDES)
 print("PRUEBAS: OK")
