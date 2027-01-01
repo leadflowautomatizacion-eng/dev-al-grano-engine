@@ -1,0 +1,8 @@
+{
+ "id": "prueba", "fps": 30, "ancho": 1920, "alto": 1080, "kbps": 80000,
+ "escenas": [
+  {"id": "vuelo", "motor": "blender", "modo": "vuelo", "archivo": "ciudad.py", "desde": 1, "hasta": 240},
+  {"id": "cifras", "motor": "web", "archivo": "tarjeta.html", "segundos": 5,
+   "datos": {"titulo": "Población de la ciudad por siglo", "barras": [["Siglo IV", 120000], ["Siglo VI", 480000], ["Siglo XV", 50000]]}}
+ ]
+}

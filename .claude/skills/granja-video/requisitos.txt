@@ -1,0 +1,6 @@
+bpy
+numba
+numpy
+opencv-python-headless
+OpenEXR
+playwright

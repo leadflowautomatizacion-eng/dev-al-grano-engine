@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}body{width:100vw;height:100vh;overflow:hidden;background:#12161c;color:#f4efe6;font-family:Georgia,"DejaVu Serif",serif}
+h1{position:absolute;left:8vw;top:12vh;font-size:6.4vw;font-weight:400;line-height:1.05;max-width:80vw}
+#b{position:absolute;left:8vw;right:8vw;bottom:12vh;display:grid;gap:2.4vh;font:400 2vw/1.2 "DejaVu Sans",Arial,sans-serif}
+.f{display:grid;grid-template-columns:20vw 1fr 12vw;align-items:center;gap:1.5vw}.f i{display:block;height:5vh;background:#d9a441;transform-origin:left}.f b{font-weight:400;font-variant-numeric:tabular-nums}
+</style><h1 id="t"></h1><div id="b"></div><script>
+// pintar(segundo, duración, datos): mismo segundo, misma imagen. Sin setTimeout, sin transiciones CSS, sin Math.random
+const s=x=>{x=Math.max(0,Math.min(1,x));return 1-(1-x)**3};
+window.pintar=(t,d,x)=>{const h=document.getElementById('t');h.textContent=x.titulo||'';h.style.opacity=s(t/.6);h.style.transform=`translateY(${(1-s(t/.9))*3}vh)`;
+const m=Math.max(1,...(x.barras||[]).map(b=>b[1])),c=document.getElementById('b');
+c.innerHTML=(x.barras||[]).map(()=>'<div class="f"><span></span><i></i><b></b></div>').join('');
+[...c.children].forEach((f,i)=>{const[n,v]=x.barras[i],k=s((t-.5-i*.25)/1.4);f.children[0].textContent=n;f.children[1].style.transform=`scaleX(${v/m*k})`;f.children[2].textContent=Math.round(v*k).toLocaleString('es-ES');f.style.opacity=s((t-.4-i*.25)/.4)})}
+</script>
