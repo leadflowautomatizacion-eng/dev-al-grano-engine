@@ -14,7 +14,8 @@ CUANDO ESCRIBA «busca nichos» (o pregunte qué canal abrir, qué está petando
 2. Compáralo con España: hueco, competencia, dinero estimado y meses hasta monetizar.
 3. Busca subnichos concretos, no solo temáticas amplias.
 4. Comprueba que mis ideas no estén ya hechas en español.
-5. Entrégame el panel, 1 nicho recomendado, 2 alternativas y los 5 primeros vídeos que debería grabar.
+5. Dime qué tipo de vídeo hacer en ese nicho (documental, caso narrado, comparativa…), cómo hacerlo con IA, qué evitar y qué canales mirar: casi todos mis vídeos son con IA.
+6. Entrégame el panel, 1 nicho recomendado, 2 alternativas y los 5 primeros vídeos que debería grabar.
 SI PREGUNTO por estrategia, algoritmo, monetización o herramientas de YouTube (doblaje automático, miniaturas y títulos por idioma, pruebas A/B…), usa su archivo YOUTUBE.md: dime qué es oficial y qué es criterio tuyo, y comprueba en la ayuda de YouTube lo que haya podido cambiar.
 
 Si escribo «analiza el nicho X», mide solo ese y sus subnichos.

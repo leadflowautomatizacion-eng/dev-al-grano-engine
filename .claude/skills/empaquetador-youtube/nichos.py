@@ -30,6 +30,7 @@ from motor.texto import contenido, log  # noqa: E402
 yt.CACHE_H = 6                               # «ahora» no puede ser de hace tres días
 SALIDA = Path.cwd() / "nichos"
 DINERO = json.loads((AQUI / "dinero.json").read_text(encoding="utf-8"))
+FORMATOS = json.loads((AQUI / "formatos.json").read_text(encoding="utf-8"))
 NUEVO = 12                                   # meses
 EXITO = {"en": 100_000, "es": 30_000}        # visitas al mes para decir que un canal nuevo funciona
 META_HORAS, META_SUBS = 8000, 1000           # anuncios para canales nuevos desde el 1-feb-2027 (support.google.com/youtube/answer/12843009)
@@ -158,7 +159,9 @@ def explorar(a) -> int:
     sem = json.loads(Path(a.semillas).read_text(encoding="utf-8")) if a.semillas else json.loads((AQUI / "semillas.json").read_text(encoding="utf-8"))
     log(f"[explorar] {len(sem)} temáticas en inglés, último mes")
     qs = [(i, q) for i, s in enumerate(sem) for q in s["en"]]
-    res = en_paralelo(lambda x: del_mes(x[1], "en"), qs)
+    res = en_paralelo(lambda x: del_mes(x[1], "en"), qs[:6])      # primero unas pocas: sin red, avisa ya
+    if any(res):
+        res += en_paralelo(lambda x: del_mes(x[1], "en"), qs[6:])
     if not any(res):
         print("YouTube no responde: sin sus datos no hay análisis. Revisa la salida de red.", file=sys.stderr)
         return 2
@@ -371,6 +374,11 @@ def ganancias(c: dict, cat: str, parte_es: float, escala: float | None) -> str:
     return t + (f"; **{dolares(c['vistas_mes'] * escala, aqui)} con las visitas que caben aquí** ({n(c['vistas_mes'] * escala)})" if escala else "")
 
 
+def formato(h: dict) -> dict:
+    """Qué tipo de vídeo hacer y cómo con IA. Se puede fijar uno propio en el .json del nicho con la clave «formato»."""
+    return h.get("formato") or FORMATOS.get(h["nicho"]) or FORMATOS.get(h["cat"]) or FORMATOS["otro"]
+
+
 def fila_canal(c: dict) -> str:
     return (f"[{c['canal']}](https://www.youtube.com/channel/{c['canal_id']}) · {c['meses'] if c['meses'] is not None else '?'} meses · {n(c['vistas_mes'])} visitas/mes · "
             f"{c['videos_mes']} vídeos/mes de {c['minutos']:.0f} min" + (" · NUEVO CON ÉXITO" if c["nuevo"] else ""))
@@ -393,7 +401,7 @@ def comparar(a) -> int:
     hechos = []
     for i, s in enumerate(lista, 1):
         log(f"[comparar] {i}/{len(lista)} {s['nicho']}")
-        h = {**{k: s[k] for k in ("nicho", "cat", "en", "es")}, "angulo": s.get("angulo"), "en_m": medir(s, "en"), "es_m": medir(s, "es")}
+        h = {**{k: s[k] for k in ("nicho", "cat", "en", "es")}, "formato": s.get("formato"), "en_m": medir(s, "en"), "es_m": medir(s, "es")}
         caidas = [q for q in s["en"] + s["es"] if q in FALLIDAS]
         if len([q for q in s["en"] if q in caidas]) == len(s["en"]) or len([q for q in s["es"] if q in caidas]) == len(s["es"]):
             log(f"[comparar] {s['nicho']}: YouTube no ha respondido; se deja fuera en vez de inventar")
@@ -431,6 +439,8 @@ def comparar(a) -> int:
         d = duraciones([c for m in (en, es) for c in m["canales"] if c["foco"] >= .4])
         h["duraciones"], h["mejor_duracion"] = d, mejor_duracion(d)
         L += [f"- **Duración**: " + (f"lo que más horas junta por vídeo es {h['mejor_duracion']}." if h["mejor_duracion"] else "muestra insuficiente para recomendar una.")]
+        fm = formato(h)
+        L += [f"- **Qué vídeo hacer**: {fm['tipo']}. Facilidad con IA: {fm['ia']}.", f"  - Cómo: {fm['como']}", f"  - Evita: {fm['evita']}"]
         if DINERO[h["cat"]]["riesgo"]:
             L += [f"- **Cuidado**: {RIESGO[DINERO[h['cat']]['riesgo']]}"]
         if h["veredicto"][0] != "D":
@@ -471,7 +481,7 @@ def panel(fecha: str, r: list[dict], parte_es: float) -> None:
         return {k: c[k] for k in ("canal", "canal_id", "meses", "subs", "vistas_mes", "videos_mes", "minutos", "nuevo")}
     d = [{**{k: h.get(k) for k in ("nicho", "veredicto", "nota", "exito_en", "hueco", "dinero", "rapidez", "confianza", "meses_meta", "rpm", "ingreso_mes",
                                    "vistas_base", "especialistas", "fuertes", "nuevos_en", "nuevos_es", "mejor_duracion", "duraciones")},
-          "ideas": h.get("ideas") or [], "rpm_us": DINERO[h["cat"]]["us"], "base_rpm": DINERO[h["cat"]]["base"], "riesgo": RIESGO[DINERO[h["cat"]]["riesgo"]],
+          "formato": formato(h), "ideas": h.get("ideas") or [], "rpm_us": DINERO[h["cat"]]["us"], "base_rpm": DINERO[h["cat"]]["base"], "riesgo": RIESGO[DINERO[h["cat"]]["riesgo"]],
           "dia_en": round(h["en_m"]["vis_dia"]), "dia_es": round(h["es_m"]["vis_dia"]),
           "en": [canal(c) for c in sorted(h["en_m"]["canales"], key=lambda c: (-c["nuevo"], -c["vistas_mes"])) if c["foco"] >= .4][:5],
           "es": [canal(c) for c in sorted(h["es_m"]["canales"], key=lambda c: -c["vistas_mes"]) if c["foco"] >= .4][:5]} for h in r]

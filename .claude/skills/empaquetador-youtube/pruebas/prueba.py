@@ -101,4 +101,7 @@ assert "rentable" in nn.juzgar({"cat": "infantil", "en_m": m([c] * 5, 30, 20_000
 assert nn.otro_idioma(["यह कैसे काम करता है"] * 3 + ["How it works"], "en") and not nn.otro_idioma(["How the bridge was built and why", "The story of the ship"], "en")
 for s_ in json.loads((nn.AQUI / "semillas.json").read_text(encoding="utf-8")):
     assert s_["cat"] in nn.DINERO and s_["en"] and s_["es"], s_
+for k_ in nn.DINERO:
+    assert k_[0] == "_" or set(nn.FORMATOS[k_]) == {"ia", "tipo", "como", "evita"} and nn.FORMATOS[k_]["ia"] in ("alta", "media", "baja"), k_
+assert nn.formato({"nicho": "x", "cat": "ciencia", "formato": None})["ia"] == "alta"
 print("PRUEBAS: OK")

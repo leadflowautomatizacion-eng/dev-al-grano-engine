@@ -18,7 +18,7 @@ Si ves un subnicho concreto que se repite (p. ej. «controles de tráfico explic
 ```json
 [{"nicho": "Qué hacer si te para la policía", "cat": "legal", "en": ["traffic stop mistakes lawyer", "what to say to police"], "es": ["qué hacer si te para la policía abogado", "control de tráfico derechos"]}]
 ```
-`cat` es una clave de `dinero.json`. Las búsquedas en español, como las escribiría alguien de aquí, no traducidas al pie de la letra.
+`cat` es una clave de `dinero.json`. Opcional: `"formato": {"ia": "alta", "tipo": "…", "como": "…", "evita": "…"}` si el de su categoría no encaja. Las búsquedas en español, como las escribiría alguien de aquí, no traducidas al pie de la letra.
 ```bash
 python $P/nichos.py comparar subnichos.json --sumar
 ```
@@ -32,10 +32,12 @@ LIBRE: nadie lo ha hecho. PROBADA: ya funcionó, hazla mejor. RECIÉN HECHA: bus
 **4. Entrega**
 - `nichos/PANEL.html`: muéstralo como artefacto o archivo para abrir.
 - **El nicho recomendado** y 2 alternativas. De cada uno: hueco, meses hasta monetizar, ingreso estimado, 2 canales ingleses que lo prueban con enlace, duración recomendada y riesgo.
+- **Qué tipo de vídeo hacer**: formato, cómo producirlo con IA, qué evitar y 2-3 canales de referencia. Parte de `formatos.json`, pero abre las miniaturas y títulos de esas referencias y concreta: estructura del vídeo, estilo visual y voz. No afirmes que un canal usa IA si no lo sabes.
 - **Los 5 primeros vídeos** del nicho recomendado: título, texto de miniatura, vídeo inglés en que se apoya y resultado de `idea`.
 - Qué haría que lo abandonaras: p. ej. «si con 12 vídeos ninguno pasa de 1.000 visitas, cambia».
 
 ## Criterio
+- El usuario hace casi todos sus vídeos con IA: entre nichos parecidos, prioriza los de facilidad «alta» y avisa de los que piden persona real o grabación propia.
 - ENTRAR exige éxito en inglés, hueco en español y dinero. Si ninguno sale ENTRAR, dilo; no subas uno a la fuerza.
 - Tu lectura manda sobre la nota: descarta nichos que dependan de una noticia, de material ajeno o de una persona famosa.
 - Traer un formato a España es adaptar tema y mecanismo. Traducir o doblar vídeos de otros es contenido reutilizado: YouTube no lo monetiza, ni con permiso.
