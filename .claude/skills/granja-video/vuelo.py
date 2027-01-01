@@ -80,6 +80,44 @@ def huecos(cam: dict, z: np.ndarray, fuentes: list) -> float:
     return 1 - float(cv2.morphologyEx(visto.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8)).mean())
 
 
+def falta_en(cam: dict, zb: np.ndarray, ok: np.ndarray, otra: dict, zo: np.ndarray) -> np.ndarray:
+    """Píxeles que en la otra imagen real no existían: allí se ve más lejos a través de ellos. Es cambio de verdad, no tapado."""
+    h, w = zb.shape
+    i, j = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32))
+    z = np.where(ok, zb, 1).astype(np.float32)
+    T = (np.linalg.inv(np.array(otra["mundo"])) @ np.array(cam["mundo"])).astype(np.float32)
+    x, y = (i + .5 - cam["cx"]) / cam["fx"] * z, -(j + .5 - cam["cy"]) / cam["fy"] * z
+    px, py, pz = (T[k, 0] * x + T[k, 1] * y - T[k, 2] * z + T[k, 3] for k in range(3))
+    s = np.maximum(-pz, 1e-3)
+    X, Y = otra["cx"] + otra["fx"] * px / s - .5, otra["cy"] - otra["fy"] * py / s - .5
+    cerca = cv2.remap(cv2.erode(np.minimum(zo, 1e6).astype(np.float32), np.ones((3, 3))), X.astype(np.float32), Y.astype(np.float32), cv2.INTER_NEAREST, borderValue=0)
+    m = (ok & (zb < 1e5) & (cerca > s * 1.012 + .05)).astype(np.uint8)
+    return cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((2, 2), np.uint8)) > 0
+
+
+def alzar(cam: dict, zb: np.ndarray, m: np.ndarray, s: float) -> np.ndarray:
+    """Cuánto se ve de lo nuevo en el momento s (0-1). Lo grande sube desde abajo, como una obra; lo pequeño se funde."""
+    h, w = zb.shape
+    i, j = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32))
+    M = np.array(cam["mundo"], np.float32)
+    alto = M[2, 0] * (i + .5 - cam["cx"]) / cam["fx"] * zb - M[2, 1] * (j + .5 - cam["cy"]) / cam["fy"] * zb - M[2, 2] * zb + M[2, 3]
+    g = cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+    n, et, st, _ = cv2.connectedComponentsWithStats(g, connectivity=8)
+    v = np.where(m, s * s * (3 - 2 * s), 0).astype(np.float32)
+    for k in range(1, n):
+        x, y, a, b, area = st[k]
+        if area < w * h * 1.5e-4:
+            continue
+        c = (slice(y, y + b), slice(x, x + a))
+        q = (et[c] == k) & m[c]
+        if q.sum() < 50:
+            continue
+        lo, hi = np.percentile(alto[c][q], (1, 99.5))
+        borde = max(.04 * (hi - lo), .05)
+        v[c][q] = np.clip((lo + (hi - lo + borde) * s - alto[c][q]) / borde, 0, 1)
+    return np.where(m, cv2.GaussianBlur(v, (3, 3), .8), cv2.GaussianBlur(v, (3, 3), .8) * .5)
+
+
 class Vuelo:
     def __init__(self, carpeta: Path):
         self.d = Path(carpeta)
@@ -91,7 +129,7 @@ class Vuelo:
         if f not in self._c:
             for k in sorted(self._c, key=lambda k: abs(k - f))[3:]:
                 del self._c[k]
-            self._c[f] = (cv2.imread(str(self.d / f"{f:06d}.png")), np.load(self.d / f"{f:06d}.npy"))
+            self._c[f] = (cv2.imread(str(self.d / f"{f:06d}.png")), np.load(self.d / f"{f:06d}.npy").astype(np.float32))
         return self._c[f]
 
     def fotograma(self, f: int, sin=()) -> tuple[np.ndarray, float]:
@@ -107,13 +145,32 @@ class Vuelo:
             h, w = z.shape
             zb, U, V = mirar(self.cams[k], z, self.cams[f], (w, h))
             col = cv2.remap(img, U, V, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
-            capas.append((col, zb, U >= 0, 1 - abs(k - f) / max(1, b - a)))
-        zmin = np.minimum.reduce([np.where(ok, zb, 1e9) for _, zb, ok, _ in capas])
+            capas.append([col, zb, U >= 0, 1 - abs(k - f) / max(1, b - a), k, None])
+        if len(capas) == 2:                   # lo que nace o desaparece entre las dos: que entre poco a poco, no de golpe
+            for c, o in (capas, capas[::-1]):
+                c[5] = falta_en(self.cams[f], c[1], c[2], self.cams[o[4]], self.clave(o[4])[1])
+        nuevo = [c[5] if c[5] is not None else np.zeros(c[1].shape, bool) for c in capas]
+        zmin = np.minimum.reduce([np.where(c[2] & ~q, c[1], 1e9) for c, q in zip(capas, nuevo)])
+        zmin = np.where(zmin > 1e8, np.minimum.reduce([np.where(c[2], c[1], 1e9) for c in capas]), zmin)
         num, den = np.zeros((*zmin.shape, 3), np.float32), np.zeros(zmin.shape, np.float32)
-        for col, zb, ok, p in capas:          # manda lo que está delante; si coinciden, se mezclan según cercanía
-            q = np.where(ok & (zb <= zmin * 1.03 + .02), p, 0).astype(np.float32)
+        if len(capas) == 2:                   # el borde de lo nuevo es de un píxel y se escapa
+            for k, o in ((0, 1), (1, 0)):
+                cerca = cv2.dilate(nuevo[k].astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+                nuevo[k] |= cerca & capas[k][2] & capas[o][2] & (capas[k][1] < capas[o][1] * .985)
+            zmin = np.minimum.reduce([np.where(c[2] & ~q, c[1], 1e9) for c, q in zip(capas, nuevo)])
+            zmin = np.where(zmin > 1e8, np.minimum.reduce([np.where(c[2], c[1], 1e9) for c in capas]), zmin)
+        solo = [c[2] & ~q for c, q in zip(capas, nuevo)]
+        nadie = ~np.logical_or.reduce(solo)
+        for (col, zb, ok, p, _, _), v in zip(capas, solo):    # manda lo que está delante; si coinciden, se mezclan según cercanía
+            q = np.where((v | (nadie & ok)) & (zb <= zmin * 1.03 + .02), p, 0).astype(np.float32)
             num += col * q[..., None]
             den += q
+        for (col, zb, ok, p, _, _), nv in zip(capas, nuevo):
+            m = nv & ~nadie & (zb < zmin * .995)
+            if m.any():
+                s = float(np.clip((p - .1) / .8, 0, 1))
+                m = alzar(self.cams[f], zb, m, s)[..., None]
+                num = (num / np.maximum(den, 1e-6)[..., None] * (1 - m) + col * m) * den[..., None]
         falta = den <= 0
         out = np.clip(num / np.maximum(den, 1e-6)[..., None], 0, 255).astype(np.uint8)
         if falta.any():                       # grietas de un píxel: se cierran con el vecino
@@ -124,6 +181,33 @@ class Vuelo:
         borde = (cv2.blur(borde, (3, 3)) * .8)[..., None]
         out = (out * (1 - borde) + cv2.GaussianBlur(out, (3, 3), .8) * borde + .5).astype(np.uint8)
         return out, float(falta.mean())
+
+
+def camaras_entre(reales: list[dict], ts: list[float]) -> dict:
+    """Cámaras para instantes sin render: curva suave por las reales (posición, giro y lente)."""
+    from scipy.interpolate import CubicSpline
+    from scipy.spatial.transform import Rotation, RotationSpline
+    reales = sorted(reales, key=lambda c: c["f"])
+    f, M = np.array([c["f"] for c in reales], float), np.array([c["mundo"] for c in reales])
+    if len(f) < 2:
+        return {reales[0]["f"]: reales[0]}
+    esc = np.linalg.norm(M[:, :3, 0], axis=1)[:, None, None]
+    pos, giro = CubicSpline(f, M[:, :3, 3]), RotationSpline(f, Rotation.from_matrix(M[:, :3, :3] / esc))
+    lente = CubicSpline(f, np.array([[c[k] for k in ("fx", "fy", "cx", "cy")] for c in reales]))
+    sal = {}
+    for t in ts:
+        t = round(t) if abs(t - round(t)) < 1e-6 else t
+        m = np.eye(4)
+        m[:3, :3], m[:3, 3] = giro(t).as_matrix(), pos(t)
+        sal[t] = {"f": t, "mundo": m.tolist(), **dict(zip(("fx", "fy", "cx", "cy"), map(float, lente(t))))}
+    return {**sal, **{c["f"]: c for c in reales}}
+
+
+def cambio(w: Vuelo, a: int, b: int) -> float:
+    """Parte de la imagen que solo existe en una de las dos: cuanto más, más falta hace una real en medio."""
+    (_, za), (_, zb) = w.clave(a), w.clave(b)
+    ok = np.ones(za.shape, bool)
+    return float(falta_en(w.cams[a], za, ok, w.cams[b], zb).mean() + falta_en(w.cams[b], zb, ok, w.cams[a], za).mean())
 
 
 def peor_zona(a: np.ndarray, b: np.ndarray) -> float:

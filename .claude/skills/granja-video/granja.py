@@ -5,7 +5,7 @@
   python granja.py hacer   proyecto.json        # produce el vídeo. Si se corta, repite: sigue donde iba
   python granja.py revisar proyecto.json        # examen del resultado
 
-Motores: blender (vuelo | todo), web (HTML, Three.js, mapas, gráficos, textos), imagen, video."""
+Motores: blender (vuelo | todo), guion (tu propio script de Blender en Python, sin tocarlo), web (HTML, Three.js, mapas, gráficos, textos), imagen, video."""
 from __future__ import annotations
 
 import argparse
@@ -45,7 +45,11 @@ def leer(ruta: Path) -> dict:
             raise SystemExit(f"{e['id']}: motor «{e['motor']}» desconocido. Hay: {', '.join(MOTORES)}")
         if not (p["_base"] / e["archivo"]).exists():
             raise SystemExit(f"{e['id']}: no existe {e['archivo']}")
-        if e["motor"] == "blender":
+        if e["motor"] == "guion":              # desde/hasta/cada, en la numeración del guion, que va a «fps» imágenes por segundo
+            e.setdefault("cada", e["fps"])
+            e.setdefault("extra", 0)
+            e["n"] = round((e["hasta"] - e["desde"]) / e["fps"] * p["fps"]) + 1
+        elif e["motor"] == "blender":
             e.setdefault("modo", "vuelo")
             e["n"] = e["hasta"] - e["desde"] + 1
         else:
@@ -153,7 +157,27 @@ class Blender:
         pass
 
 
-MOTORES = {"blender": Blender, "web": Web, "imagen": Imagen, "video": Video}
+class Guion:
+    """Vuelo entre las imágenes reales que dejó un script propio. La cámara de en medio sale de una curva por las reales."""
+    def __init__(self, p, e):
+        from vuelo import camaras_entre
+        self.b = Blender(p, e)
+        self.t = [e["desde"] + i / p["fps"] * e["fps"] for i in range(e["n"])]
+        d = carpeta(p, e)
+        self.b.v.cams.update(camaras_entre([json.loads((d / f"{k:06d}.json").read_text()) for k in self.b.v.claves], self.t))
+
+    def __call__(self, i):
+        t = self.t[i]
+        im, _ = self.b.v.fotograma(round(t) if abs(t - round(t)) < 1e-6 else t)
+        if im is None:
+            raise RuntimeError(f"{self.b.e['id']}: falta la imagen {t}")
+        return im
+
+    def fin(self):
+        pass
+
+
+MOTORES = {"blender": Blender, "guion": Guion, "web": Web, "imagen": Imagen, "video": Video}
 
 
 def carpeta(p, e) -> Path:
@@ -166,6 +190,8 @@ def huella(p, e) -> str:
     h = hashlib.sha1(json.dumps([{k: v for k, v in e.items()}, p["fps"], p["ancho"], p["alto"], p["kbps"]], sort_keys=True).encode())
     a = p["_base"] / e["archivo"]
     h.update(f"{a.stat().st_size}{a.stat().st_mtime_ns}".encode())
+    if e["motor"] == "guion" and (carpeta(p, e) / "plan.json").exists():
+        h.update((carpeta(p, e) / "plan.json").read_bytes())
     return h.hexdigest()[:10]
 
 
@@ -227,6 +253,65 @@ def ordenes_blender(p, es, base: str, salida: str) -> list[list[str]]:
              ",".join(f"{e['id']}:{e['desde']}:{e['hasta']}" + (":todo" if e["modo"] == "todo" else "") for e in l)] for (a, h), l in g.items()]
 
 
+def claves_guion(e) -> list[int]:
+    return sorted({*range(e["desde"], e["hasta"] + 1, e["cada"]), e["hasta"]})
+
+
+def intercambio(p) -> bool:
+    """Una ciudad grande pasa de 14 GB. Si se ha quedado sin memoria y se puede, añade 12 GB en disco."""
+    import shutil
+    if os.geteuid() or len(Path("/proc/swaps").read_text().splitlines()) > 1 or shutil.disk_usage(p["_dir"]).free < 25e9:
+        return False
+    f = p["_dir"] / "intercambio.bin"
+    o = f"dd if=/dev/zero of='{f}' bs=1M count=12288 && chmod 600 '{f}' && mkswap '{f}' && swapon '{f}'"
+    if subprocess.run(["sh", "-c", o], capture_output=True).returncode:
+        f.unlink(missing_ok=True)
+        return False
+    print("[granja] sin memoria: añado 12 GB en disco y sigo", flush=True)
+    return True
+
+
+def hacer_guion(p, e) -> bool:
+    """Lanza el script del usuario con la lista de imágenes que faltan. Si se queda sin memoria, sigue; luego añade imágenes donde más cambia."""
+    from vuelo import Vuelo, cambio
+    d = carpeta(p, e)
+    d.mkdir(parents=True, exist_ok=True)
+    claves, reg = claves_guion(e), d / "registro.txt"
+    hecha = lambda f: (d / f"{f:06d}.png").exists() and (d / f"{f:06d}.json").exists()  # noqa: E731
+    ex = e["desde"] + (e["hasta"] - e["desde"]) // 2
+    ex = next((f for f in range(ex, e["hasta"]) if f not in claves), None)
+    previos = json.loads((d / "plan.json").read_text())["claves"] if (d / "plan.json").exists() else []
+    claves = sorted({*claves, *[k for k in previos if e["desde"] <= k <= e["hasta"]]})
+    for vuelta in range(2 if e["extra"] else 1):
+        if vuelta:                             # dónde se ve nacer o caer más cosas entre dos imágenes
+            (d / "camaras.json").write_text(json.dumps([json.loads((d / f"{k:06d}.json").read_text()) for k in claves]))
+            w = Vuelo(d)
+            nuevas = max(0, e["extra"] - (len(claves) - len(claves_guion(e))))
+            m = sorted(((cambio(w, a, b), (a + b) // 2) for a, b in zip(claves, claves[1:]) if b - a > 1), reverse=True)[:nuevas]
+            print(f"[granja] {e['id']}: {len(m)} imágenes más donde más crece", flush=True)
+            claves = sorted({*claves, *[f for _, f in m]})
+        while True:
+            faltan = [f for f in sorted({*claves, *([ex] if ex else [])}) if not hecha(f)]
+            if not faltan:
+                break
+            print(f"[granja] {e['id']}: faltan {len(faltan)} imágenes reales", flush=True)
+            tmp = d / "guion"                  # donde escribe el script; lo que vale es la copia de la granja
+            tmp.mkdir(exist_ok=True)
+            o = [sys.executable, str(AQUI / "motor_guion.py"), str(d), "--carpeta", str((p["_base"] / e["archivo"]).resolve().parent), "--textura", str(e.get("textura", 512)), "--tam", f"{p['ancho']}x{p['alto']}"]
+            for k, v in {**e.get("env", {}), e.get("lista", "F"): ",".join(map(str, faltan))}.items():
+                o += ["--env", f"{k}={v}"]
+            with reg.open("a") as sal:
+                fin = subprocess.run([*o, "--", *[x.replace("{salida}", str(tmp.resolve())) for x in e["orden"]]], stdout=sal, stderr=sal).returncode
+            if fin in (-9, 137, 247) and intercambio(p):
+                continue
+            if all(not hecha(f) for f in faltan):
+                print(f"{e['id']}: el guion no ha dado ninguna imagen nueva. Mira {reg}:\n" + reg.read_text()[-1200:], file=sys.stderr)
+                return False
+        (d / "plan.json").write_text(json.dumps({"rango": [e["desde"], e["hasta"]], "claves": claves, "examen": [ex] if ex and ex not in claves else [], "todo": False}))
+        (d / "camaras.json").write_text(json.dumps([json.loads((d / f"{k:06d}.json").read_text()) for k in sorted({*claves, *([ex] if ex else [])})]))
+    return True
+
+
 def hacer(ruta: Path, a) -> int:
     p = leer(ruta)
     p["_dir"].mkdir(parents=True, exist_ok=True)
@@ -247,6 +332,9 @@ def hacer(ruta: Path, a) -> int:
             print(f"[granja] sin memoria con {n} imágenes hechas: sigo donde iba", flush=True)
         if r.returncode:
             print(r.stdout[-800:], r.stderr[-1500:], file=sys.stderr)
+            return 1
+    for e in p["escenas"]:
+        if e["motor"] == "guion" and not hacer_guion(p, e):
             return 1
     n = a.obreros or max(1, (os.cpu_count() or 2))
     cola = [(k, x, y) for k, e in enumerate(p["escenas"]) for x, y in trozos(e)]
@@ -304,7 +392,7 @@ def revisar(p) -> int:
     ex = p["_dir"] / "examen"
     ex.mkdir(exist_ok=True)
     for e in p["escenas"]:
-        if e["motor"] != "blender" or e["modo"] == "todo":
+        if e["motor"] not in ("blender", "guion") or e.get("modo") == "todo":
             continue
         w = Vuelo(carpeta(p, e))
         for f in w.plan["examen"]:
@@ -333,9 +421,11 @@ def plan(p, a) -> int:
         if e["motor"] == "blender":
             f = carpeta(p, e) / "plan.json"
             r = e["n"] if e["modo"] == "todo" else (len(json.loads(f.read_text())["claves"]) + 1 if f.exists() else math.ceil(e["n"] / fps * a.por_segundo) + 2)
+        if e["motor"] == "guion":
+            r = len(claves_guion(e)) + e["extra"] + 1
         tot, reales = tot + e["n"], reales + r
-        print(f"  {e['id']:<22}{e['motor']:<9}{e['n'] / fps:6.1f} s   {r or '—':>6} renders de GPU")
-    h = (reales * a.segundos + len({e["archivo"] for e in p["escenas"] if e["motor"] == "blender"}) * a.carga) / 3600
+        print(f"  {e['id']:<22}{e['motor']:<9}{e['n'] / fps:6.1f} s   {r or '—':>6} renders reales")
+    h = (reales * a.segundos + len({e["archivo"] for e in p["escenas"] if e["motor"] in ("blender", "guion")}) * a.carga) / 3600
     c = h * (GPU_HORA[a.gpu] + RESTO_HORA)
     print(f"\n{reales} renders reales de {tot} fotogramas\nGPU {a.gpu}: {h:.2f} h, unos {c:.2f} $ por vídeo; con 30 $ de crédito al mes, {int(30 / c)} vídeos.\nSupone {a.segundos:g} s por render: mídelo en esa GPU con una escena antes de fiarte" if reales else "\nSin GPU: 0 $")
     return 0
