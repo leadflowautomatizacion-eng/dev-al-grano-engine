@@ -22,7 +22,10 @@ assert cifras("1.656 y 2,5 y 120.000") == {"1656", "2.5", "120000"} and simbolos
 
 ok = {"1656"}
 assert "cifra" in e.motivo_titulo("Las Meninas vale 999 millones", ok, {})
-assert "emoji" in e.motivo_titulo("El cuadro que te mira 👁️", ok, {}) and e.motivo_titulo("El cuadro que te mira 👁️", ok, {"emoji_titulo": True}) is None
+assert "emoji" in e.motivo_titulo("El cuadro que te mira 🪞🔥", ok, {}) and e.motivo_titulo("El cuadro que te mira 🪞", ok, {}) is None
+assert e.ruta_canal("https://www.youtube.com/@Uno.Dos/videos") == "@Uno.Dos" and e.ruta_canal("@x") == "@x"
+assert e.ruta_canal("https://youtube.com/channel/UC" + "a" * 22) == "channel/UC" + "a" * 22
+assert yt.adivina_idioma("the history of the war and how it is told to you") == "en" and yt.adivina_idioma("el arte de la guerra y los reyes") == "es"
 assert e.motivo_titulo("Las Meninas: qué pasó en 1656", ok, {}) is None
 assert minis.motivo({"plantilla": "foto", "texto": "uno dos tres cuatro cinco", "fotograma": 1}, ok, Path("."), 3)
 assert minis.motivo({"plantilla": "foto", "texto": "Mira", "fotograma": 9}, ok, Path("."), 3)
@@ -63,7 +66,7 @@ Image.effect_noise((1920, 1080), 60).convert("RGB").save(d / "f.jpg")
 sp = [{"plantilla": "foto", "texto": "Mira el espejo", "fotograma": 1}, {"plantilla": "marco", "texto": "Mira detrás", "sub": "3 años después", "fotograma": 1},
       {"plantilla": "cifra", "texto": "380 $", "sub": "en una noche"}, {"plantilla": "versus", "contra": "0 $", "texto": "380 $", "sub": "al mes"},
       {"plantilla": "alerta", "texto": "No lo hagas"}, {"plantilla": "terminal", "texto": "Sin límite", "sub": "docker"}]
-col = e.leer(e.AQUI / "canales.json")["arte-del-trasfondo"]["colores"]
+col = {"fondo": "#1A120B", "tinta": "#FFF7E8", "ac": "#E0B354", "actinta": "#1A120B", "panel": "#2A1D12", "halo": "#5B3A1A", "cif": "#F2C14E"}
 for f in ("largo", "short"):
     for p in minis.render(sp, f, [{"archivo": "f.jpg", "caras": []}], d, d, col):
         assert not p["fallos"], (f, p["plantilla"], p["tono"], p["fallos"])

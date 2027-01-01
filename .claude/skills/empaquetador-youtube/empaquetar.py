@@ -6,11 +6,13 @@
   3. final       puntúa los candidatos, dibuja las miniaturas, pasa el control de calidad y elige
   auto           los tres seguidos, sin candidatos escritos (usa Ollama si lo tienes abierto)
 
-  python empaquetar.py ver video.mp4 --canal arte-del-trasfondo [--subs video.srt]
-  python empaquetar.py investigar <id> --tema "Las Meninas" --busquedas "velázquez; familia de felipe iv"
+  python empaquetar.py ver video.mp4 [--subs video.srt]
+  python empaquetar.py investigar <id> --tema "Las Meninas" --busquedas "velázquez; museo del prado" \\
+         --nicho "cuadros explicados; historia del arte" [--canal @tucanal] [--competidores "@uno; @otro"]
   python empaquetar.py final <id>                          # lee paquetes/<id>/candidatos.json
-  python empaquetar.py auto video.mp4 --canal nick-towers --tema "Theranos"
+  python empaquetar.py auto video.mp4 [--tema "Theranos"]
 
+Sirve para cualquier canal sin configurar nada: el nicho, el idioma y los competidores salen del vídeo.
 Todo queda en paquetes/<id>/. Sin API de pago. Salida 0 = QA: OK · 1 = QA: FAIL · 2 = falta algo.
 """
 from __future__ import annotations
@@ -44,11 +46,16 @@ def guardar(p: Path, d) -> None:
     p.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
-def canal(c: str | None) -> tuple[str, dict]:
-    cs = leer(AQUI / "canales.json")
-    if c not in cs:
-        raise SystemExit(f"Indica --canal. Disponibles: {', '.join(cs)}. Se añaden en canales.json")
-    return c, cs[c]
+def lista(x: str | None) -> list[str]:
+    return [y.strip() for y in (x or "").split(";") if y.strip()]
+
+
+def ruta_canal(c: str) -> str:
+    """@handle, enlace o id de canal → ruta de YouTube."""
+    m = re.search(r"(@[\w.\-·]+|channel/UC[\w-]{22}|UC[\w-]{22})", c)
+    if not m:
+        return "@" + re.sub(r"\s+", "", c)
+    return "channel/" + m.group(1) if m.group(1).startswith("UC") else m.group(1)
 
 
 def mmss(t: float) -> str:
@@ -62,7 +69,6 @@ def cmd_ver(a) -> str:
     v = Path(a.video).resolve()
     if not v.is_file():
         raise SystemExit(f"No existe {v}")
-    k, conf = canal(a.canal)
     pid = a.id or re.sub(r"[^a-z0-9]+", "_", plano(v.stem)).strip("_")[:60] or "video"
     sal = SALIDA / pid
     sal.mkdir(parents=True, exist_ok=True)
@@ -72,18 +78,18 @@ def cmd_ver(a) -> str:
     with ThreadPoolExecutor(1) as ex:                        # mira y escucha a la vez
         ojos = ex.submit(ver.elegir_fotogramas, v, info, sal)
         if a.subs:
-            segs = ver.leer_subs(Path(a.subs))
+            segs, idioma = ver.leer_subs(Path(a.subs)), a.idioma
         elif info["audio"]:
-            segs = ver.transcribir(v, info["duracion"], conf["idioma"])
+            segs, idioma = ver.transcribir(v, info["duracion"], a.idioma)
         else:
-            segs = []
+            segs, idioma = [], a.idioma
         fotos = ojos.result()
-    guardar(sal / "video.json", {"id": pid, "video": str(v), "canal": k, **info, "transcripcion": segs, "fotogramas": fotos})
+    guardar(sal / "video.json", {"id": pid, "video": str(v), "idioma": idioma or yt.adivina_idioma(" ".join(s["texto"] for s in segs)), **info, "transcripcion": segs, "fotogramas": fotos})
     (sal / "transcripcion.txt").write_text("\n".join(f"[{mmss(s['ini'])}] {s['texto']}" for s in segs), encoding="utf-8")
     vert = info["alto"] > info["ancho"]
     ver.hoja([(Image.open(sal / f["archivo"]), f"nº {f['n']} · {mmss(f['t'])}" + (" · cara" if f["caras"] else "")) for f in fotos],
              sal / "hoja_fotogramas.jpg", 7 if vert else 4, 190 if vert else 360)
-    print(f"id: {pid}\nformato: {info['formato']} · {mmss(info['duracion'])} · {info['ancho']}x{info['alto']}\n"
+    print(f"id: {pid}\nidioma: {leer(sal / 'video.json')['idioma']}\nformato: {info['formato']} · {mmss(info['duracion'])} · {info['ancho']}x{info['alto']}\n"
           f"transcripción: {sum(len(s['texto'].split()) for s in segs)} palabras → {sal / 'transcripcion.txt'}\n"
           f"fotogramas: {len(fotos)} → {sal / 'hoja_fotogramas.jpg'}")
     if not segs:
@@ -102,28 +108,32 @@ def tema_auto(segs: list[dict]) -> str:
     c = Counter(w for w in palabras(t) if len(w) > 5 and w not in VACIAS).most_common(1)
     if not c:
         raise SystemExit("No sé de qué va el vídeo: pasa --tema")
-    return c[0][0]
+    formas = Counter(w.lower() for w in re.findall(r"\w+", t) if plano(w) == c[0][0])   # con sus tildes
+    return formas.most_common(1)[0][0] if formas else c[0][0]
 
 
 def cmd_investigar(a, pid: str) -> None:
     sal = SALIDA / pid
     V = leer(sal / "video.json")
-    _, conf = canal(V["canal"])
-    corto, idioma = V["formato"] == "short", conf["idioma"]
+    corto, idioma = V["formato"] == "short", a.idioma or V["idioma"]
+    if idioma not in yt.PAIS:
+        raise SystemExit(f"Idioma «{idioma}»: de momento solo sé investigar en {', '.join(yt.PAIS)}. Fuerza uno con --idioma")
     tema = a.tema or tema_auto(V["transcripcion"])
-    extra = [x.strip() for x in (a.busquedas or "").split(";") if x.strip()]
-    semillas = [tema] + extra
+    semillas = [tema] + lista(a.busquedas)
+    conf = {"nicho": lista(a.nicho), "handle": ruta_canal(a.canal) if a.canal else None,
+            "competidores": [ruta_canal(c) for c in lista(a.competidores)]}
     texto = " ".join(s["texto"] for s in V["transcripcion"])
     vocab = {raiz(w) for w in palabras(texto + " " + " ".join(semillas))}
     log(f"[investigar] «{tema}» · {V['formato']} · {idioma}")
     try:
         frases, res, fuera = yt.busquedas(semillas, vocab, idioma, corto)
+        conf["nicho"] = conf["nicho"] or yt.nicho_auto(semillas, res)
         comp = yt.competencia(conf, res, idioma, corto)
     except Exception as e:  # noqa: BLE001
         log(f"[investigar] YouTube no responde: {e}")
         frases, res, fuera, comp = [], [], [], {"corpus": [], "rivales": [], "propio": []}
     gan = yt.ganadores(semillas, res, comp["corpus"], corto)
-    d = {"tema": tema, "semillas": semillas, "busquedas": frases, "no_cubiertas": fuera, "rivales": comp["rivales"][:10],
+    d = {"canal": comp["propio"][0]["canal"] if comp["propio"] else None, "nicho": conf["nicho"], "tema": tema, "semillas": semillas, "busquedas": frases, "no_cubiertas": fuera, "rivales": comp["rivales"][:10],
          "ganadores": gan, "propio": comp["propio"], "corpus": comp["corpus"], "canales": len(comp["rivales"])}
     m, _ = modelos(d, False)
     d["efectos"] = modelo.efectos(d["corpus"], m)
@@ -140,7 +150,7 @@ def cmd_investigar(a, pid: str) -> None:
         L += ["", "**También se busca, pero tu vídeo no lo cubre** (ideas; no usar en título ni tags): " + " · ".join(f["frase"] for f in fuera)]
     L += ["", "## Vídeos que han triunfado sobre el tema", "Mira `ganadoras.jpg`.", ""]
     L += [f"- {g['vistas']:,} visitas".replace(",", ".") + (f" · x{g['x']} su canal" if g["x"] else "") + f" · {g['titulo']} ({g['canal'] or 'Short'})" for g in gan] or ["- ninguno"]
-    L += ["", "## Tus competidores", ""]
+    L += ["", "## Tus competidores", "Nicho usado para buscarlos: " + "; ".join(d["nicho"]), ""]
     for r in d["rivales"]:
         L += [f"- **{r['canal']}**{' (fijado por ti)' if r['fijo'] else ''} · mediana {r['mediana']:,} visitas".replace(",", ".")]
         L += [f"  - x{v['x']} · {v['titulo']}" for v in r["mejores"]]
@@ -177,8 +187,8 @@ def motivo_titulo(t: str, permitidas: set[str], conf: dict) -> str | None:
         return f"cifra que no sale en el vídeo: {', '.join(sorted(f))}"
     if "$" in t and "€" in t:
         return "mezcla $ y €"
-    if EMOJI.search(t) and not conf.get("emoji_titulo"):
-        return "este canal no lleva emojis en el título"
+    if len(EMOJI.findall(t)) > 1:
+        return "más de un emoji"
     if re.search(r"[<>]", t):
         return "YouTube no admite < >"
     return None
@@ -187,7 +197,7 @@ def motivo_titulo(t: str, permitidas: set[str], conf: dict) -> str | None:
 def reglas_titulo(t: str, inv: dict, conf: dict) -> tuple[int, dict]:
     """Cada criterio suma; la nota se reparte sobre el máximo posible en ese canal."""
     p, top = {}, {}
-    c, nombra = contenido(t), conf.get("nombrar_tema", True)
+    c, nombra = contenido(t), not conf.get("intriga")
     mejor, frase = 0.0, None
     maxn = max((f["nota"] for f in inv["busquedas"]), default=1)
     for f in inv["busquedas"]:
@@ -208,10 +218,12 @@ def reglas_titulo(t: str, inv: dict, conf: dict) -> tuple[int, dict]:
     total = 100 * sum(p.values()) / sum(top.values())
     if len(re.findall(r"\b[A-ZÁÉÍÓÚÑ]{5,}\b", t)) > 2 or re.search(r"[!?]{2,}", t):
         total -= 20
+    if plano(t).startswith(plano(inv["tema"]) + ":"):         # el tema pegado delante como etiqueta no es un título
+        total -= 15
     return max(0, round(total)), {**p, "frase_buscada": frase if frase and contenido(frase) <= c else None}
 
 
-def candidatos_auto(V: dict, inv: dict, conf: dict) -> dict:
+def candidatos_auto(V: dict, inv: dict) -> dict:
     """Sin nadie que escriba: Ollama si está abierto; si no, frases del propio vídeo."""
     texto = " ".join(s["texto"] for s in V["transcripcion"])
     host = os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434")
@@ -220,7 +232,7 @@ def candidatos_auto(V: dict, inv: dict, conf: dict) -> dict:
     try:
         with urllib.request.urlopen(host + "/api/tags", timeout=2) as r:
             mod = os.environ.get("OLLAMA_MODEL") or json.load(r)["models"][0]["name"]
-        pr = (f"Canal: {conf['nombre']}. Estilo: {conf['estilo']}\nTema: {inv['tema']}\nTRANSCRIPCIÓN:\n{texto[:9000]}\n\n"
+        pr = (f"Tema: {inv['tema']}\nTRANSCRIPCIÓN:\n{texto[:9000]}\n\n"
               "La gente busca: " + "; ".join(f["frase"] for f in inv["busquedas"][:8]) + "\nHan triunfado: " +
               "; ".join(g["titulo"] for g in inv["ganadores"][:8]) +
               "\nDevuelve JSON {\"titulos\":[10 títulos de menos de 55 caracteres, distintos de los que han triunfado],"
@@ -236,7 +248,7 @@ def candidatos_auto(V: dict, inv: dict, conf: dict) -> dict:
                                for i, t in enumerate(x for x in d.get("textos_miniatura", []) if isinstance(x, str)) if nf]}
     except Exception as e:  # noqa: BLE001
         log(f"[final] sin candidatos escritos ni Ollama ({str(e)[:50]}): uso frases del vídeo; la calidad será menor")
-    T, ts, ms = inv["tema"], [], []
+    T, ts, ms = inv["tema"][:1].upper() + inv["tema"][1:], [], []
     for f in re.split(r"(?<=[.!?])\s+", simbolos(texto)):
         for c in [f] + re.split(r"[,;:]\s+", f):
             c = c.strip(" .,:;")
@@ -244,16 +256,20 @@ def candidatos_auto(V: dict, inv: dict, conf: dict) -> dict:
                 ts.append(c[:1].upper() + c[1:] if contenido(T) & contenido(c) else f"{T}: {c[:1].lower() + c[1:]}")
             if 2 <= len(c.split()) <= 4 and len(c) <= 24 and contenido(c):
                 ms.append(c[:1].upper() + c[1:])
-    ts += [f"¿Qué esconde {T}?", f"{T}: la verdad, explicada", f"Por qué {T} importa más de lo que crees"]
-    ms += ["La verdad", "¿Por qué?", "Mira bien", "Nadie lo cuenta"]
+    if V.get("idioma") == "en":
+        ts += [f"What Nobody Tells You About {T}", f"The Truth About {T}", f"Why {T} Matters More Than You Think"]
+        ms += ["The truth", "Why?", "Look closer", "Nobody says it"]
+    else:
+        ts += [f"¿Qué esconde {T}?", f"La verdad sobre {T}", f"Por qué {T} importa más de lo que crees"]
+        ms += ["La verdad", "¿Por qué?", "Mira bien", "Nadie lo cuenta"]
     return {"titulos": ts, "miniaturas": [{"plantilla": "marco" if i % 2 else "foto", "fotograma": i % nf + 1, "texto": t}
                                           for i, t in enumerate(dict.fromkeys(ms)) if nf][:8]}
 
 
-def hacer_tags(inv: dict, extra: list[str], conf: dict) -> list[str]:
+def hacer_tags(inv: dict, extra: list[str]) -> list[str]:
     T = inv["tema"]
     partido = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", T)
-    base = [T] + [f["frase"] for f in inv["busquedas"][:9]] + extra + inv["semillas"][1:] + [plano(T), partido, conf["nombre"]]
+    base = [T] + [f["frase"] for f in inv["busquedas"][:9]] + extra + inv["semillas"][1:] + [plano(T), partido] + ([inv["canal"]] if inv.get("canal") else [])
     out, total = [], 0
     for t in base:
         t = re.sub(r"[<>,\"#]", "", t).strip()
@@ -278,7 +294,7 @@ def capitulos(cs: list[dict], dur: float) -> tuple[list[str], str | None]:
     return [f"{mmss(t)} {c['titulo']}" for t, c in zip(ts, cs)], None
 
 
-def describir(C: dict, V: dict, inv: dict, conf: dict, tags: list[str], caps: list[str]) -> str:
+def describir(C: dict, V: dict, inv: dict, tags: list[str], caps: list[str]) -> str:
     d = (C.get("descripcion") or "").strip()
     if not d:
         for s in re.split(r"(?<=[.!?])\s+", " ".join(x["texto"] for x in V["transcripcion"])):
@@ -288,7 +304,7 @@ def describir(C: dict, V: dict, inv: dict, conf: dict, tags: list[str], caps: li
         if not contenido(inv["tema"]) <= contenido(d[:150]):
             d = f"{inv['tema']}: {d}"
     p = [d] + (["CAPÍTULOS\n" + "\n".join(caps)] if caps else []) + (["ENLACES\n" + "\n".join(C["enlaces"])] if C.get("enlaces") else [])
-    p += [conf["pie"]] if conf.get("pie") else []
+    p += [C["pie"]] if C.get("pie") else []
     hs = [re.sub(r"[^\w]", "", h) for h in C.get("hashtags", [])] or [re.sub(r"\W", "", x.title()) for x in [inv["tema"], *tags[1:]] if len(x.split()) <= 3]
     return "\n\n".join(p + [" ".join("#" + h for h in dict.fromkeys(hs) if h)[:200] if C.get("hashtags") else " ".join("#" + h for h in list(dict.fromkeys(hs))[:3])])
 
@@ -296,9 +312,9 @@ def describir(C: dict, V: dict, inv: dict, conf: dict, tags: list[str], caps: li
 def cmd_final(a, pid: str) -> int:
     sal = SALIDA / pid
     V, inv = leer(sal / "video.json"), leer(sal / "investigacion.json")
-    _, conf = canal(V["canal"])
     fc = sal / "candidatos.json"
-    C = leer(fc) if fc.is_file() else candidatos_auto(V, inv, conf)
+    C = leer(fc) if fc.is_file() else candidatos_auto(V, inv)
+    conf = {"intriga": C.get("intriga")}                    # título que NO nombra el tema, a propósito
     texto = " ".join(s["texto"] for s in V["transcripcion"])
     permitidas = cifras(simbolos(texto)) | {NUM_PAL[w] for w in palabras(texto) if w in NUM_PAL} | cifras(" ".join(map(str, C.get("datos_verificados", []))))
     permitidas |= {"0"} if re.search(r"\bgratis\b|\bcero\b", texto, re.I) else set()
@@ -318,7 +334,7 @@ def cmd_final(a, pid: str) -> int:
             s = {**s, "texto": simbolos(s.get("texto") or "")}
             m = minis.motivo(s, permitidas, sal, len(V["fotogramas"]))
             fuera.append((f"miniatura «{s['texto']}»", m)) if m else specs.append(s)
-        pint = minis.render(specs[:16], V["formato"], V["fotogramas"], sal, sal, conf.get("colores")) if specs else []
+        pint = minis.render(specs[:16], V["formato"], V["fotogramas"], sal, sal, C.get("colores")) if specs else []
         mt, mi = fm.result()
     log(f"[final] acierto en canales no vistos · títulos {mt.r:.2f} · miniaturas {mi.r:.2f}")
 
@@ -382,9 +398,9 @@ def cmd_final(a, pid: str) -> int:
             s = B @ A[0] / (np.linalg.norm(B, axis=1) * np.linalg.norm(A[0]) + 1e-9)
             t["parecidos"] = [{"titulo": list(pool)[i], "x": list(pool.values())[i]["x"]} for i in np.argsort(-s)[:3]]
 
-    tags = hacer_tags(inv, C.get("tags", []), conf)
+    tags = hacer_tags(inv, C.get("tags", []))
     caps, pc = capitulos(C.get("capitulos", []), V["duracion"])
-    desc = describir(C, V, inv, conf, tags, caps)
+    desc = describir(C, V, inv, tags, caps)
     prob = [pc] if pc else []
     if len(top3) < 3:
         prob.append(f"solo {len(top3)} títulos válidos y distintos (hacen falta 3)")
@@ -401,7 +417,7 @@ def cmd_final(a, pid: str) -> int:
     if not fc.is_file():
         avisos.append("sin candidatos.json: textos automáticos, de calidad limitada")
 
-    L = [f"# {titulo}", "", f"**QA: {'FAIL' if prob else 'OK'}** · {conf['nombre']} · {V['formato']} · {mmss(V['duracion'])}"]
+    L = [f"# {titulo}", "", f"**QA: {'FAIL' if prob else 'OK'}** · {V['formato']} · {mmss(V['duracion'])}"]
     L += [f"- {x}" for x in prob + avisos]
     L += ["", "## Título", "```text", titulo, "```", "Para «Probar y comparar»:"]
     for l, t in zip("ABC", top3):
@@ -421,7 +437,7 @@ def cmd_final(a, pid: str) -> int:
     if fuera:
         L += ["", "## Descartados"] + [f"- {x}: {m}" for x, m in fuera]
     (sal / "PAQUETE.md").write_text("\n".join(L) + "\n", encoding="utf-8")
-    guardar(sal / "paquete.json", {"id": pid, "canal": V["canal"], "ok": not prob, "problemas": prob, "avisos": avisos, "titulo": titulo, "titulos": top3,
+    guardar(sal / "paquete.json", {"id": pid, "ok": not prob, "problemas": prob, "avisos": avisos, "titulo": titulo, "titulos": top3,
                                    "descripcion": desc, "tags": tags, "capitulos": caps, "comentario": C.get("comentario"),
                                    "miniaturas": [{k: v for k, v in p.items() if k not in ("lienzo", "fallos")} for p in eleg],
                                    "todos_los_titulos": tit, "descartados": fuera})
@@ -438,11 +454,14 @@ def main() -> int:
         q = sp.add_parser(c)
         q.add_argument("video" if c in ("ver", "auto") else "id")
         if c in ("ver", "auto"):
-            q.add_argument("--canal", required=True)
             q.add_argument("--id")
             q.add_argument("--subs", help=".srt, .vtt o .txt si ya lo tienes (ahorra la transcripción)")
             q.add_argument("--formato", choices=["short", "largo"])
+        q.add_argument("--idioma", help="es o en; si no, se detecta")
         if c in ("investigar", "auto"):
+            q.add_argument("--nicho", help="2-5 búsquedas que describan el canal, separadas por ;")
+            q.add_argument("--canal", help="opcional: tu @handle o enlace, para mirar qué te ha funcionado")
+            q.add_argument("--competidores", help="opcional: @handles separados por ;")
             q.add_argument("--tema", help="cómo lo buscaría la gente, en pocas palabras")
             q.add_argument("--busquedas", help="otras búsquedas relacionadas, separadas por ;")
     a = ap.parse_args()

@@ -1,0 +1,78 @@
+---
+name: empaquetador-youtube
+description: Ve un vídeo terminado de YouTube (largo o Short, de cualquier canal) y entrega el mejor título, miniatura, descripción y tags, comparando con lo que busca la gente, los competidores y los vídeos que han triunfado sobre el tema. Úsala siempre que el usuario suba un vídeo, o diga «empaqueta», «título», «miniatura», «descripción», «tags» o «SEO» de un vídeo.
+---
+
+# Empaquetador de YouTube
+
+Genérica: no hay lista de canales que mantener. Nicho, idioma y competidores salen del propio vídeo.
+No uses vidIQ ni generación de imágenes de pago. `P` es la carpeta de esta skill.
+
+## Preparación (una vez por sesión)
+```bash
+pip install -q -r $P/requirements.txt
+```
+Hacen falta FFmpeg, Chromium de Playwright, acceso a youtube.com y, la primera vez, a huggingface.co.
+Si falta Chromium: `playwright install chromium`, salvo que el entorno ya traiga uno.
+
+## Flujo por vídeo
+**1. Ver**
+```bash
+python $P/empaquetar.py ver video.mp4            # --subs video.srt si hay subtítulos: más rápido y exacto
+```
+Lee `paquetes/<id>/transcripcion.txt` ENTERA y mira `hoja_fotogramas.jpg`. Corrige mentalmente los nombres que Whisper haya oído mal.
+
+**2. Investigar.** Decide tú, a partir de lo visto:
+- `--tema`: cómo lo escribiría alguien en el buscador («Las Meninas», no «el cuadro del espejo»).
+- `--busquedas`: 3-5 búsquedas que el vídeo responde de verdad.
+- `--nicho`: 2-4 búsquedas que describan el TIPO de canal («cuadros explicados»). De aquí salen los competidores.
+- `--canal @handle` y `--competidores "@a; @b"`: solo si el usuario los ha dado. Los suyos mandan. No los inventes.
+```bash
+python $P/empaquetar.py investigar <id> --tema "…" --busquedas "…; …" --nicho "…; …"
+```
+Lee `INVESTIGACION.md` y mira `ganadoras.jpg`. Si los competidores no son del nicho, repite con otro `--nicho`.
+Fíjate en qué tienen en común las ganadoras y en qué hueco dejan libre.
+
+**3. Escribir `paquetes/<id>/candidatos.json`**
+```json
+{
+  "titulos": ["12 o más"],
+  "miniaturas": [{"plantilla": "foto", "fotograma": 1, "texto": "No la mires", "resalta": "No"}],
+  "descripcion": "2 párrafos; la búsqueda principal en la primera frase",
+  "capitulos": [{"t": "0:00", "titulo": "…"}],
+  "tags": [], "hashtags": [], "enlaces": [], "comentario": "pregunta para fijar", "pie": ""
+}
+```
+- **Títulos**: menos de 55 caracteres, la búsqueda cerca del principio y una tensión real que el vídeo resuelva. Ángulos distintos entre sí. Nada que el vídeo no cumpla.
+- **Miniaturas**: 6 o más. Máximo 4 palabras que NO repitan el título. Mejor `foto` o `marco` con un fotograma real.
+  - Plantillas: `foto`, `marco`, `cifra`, `versus`, `alerta`, `terminal`. Opcionales: `sub`, `contra`, `icono`, `lado`, `tono` (noche, claro, impacto).
+  - `imagen`: ruta relativa a `paquetes/<id>/` de una cara, logo o captura del usuario. `encuadre`: `[x, y, zoom]` si el recorte automático no acierta.
+- **Capítulos**: solo en largos; mínimo 3, de 10 s o más.
+- `colores` (opcional): `{fondo, tinta, ac, actinta, panel, halo, cif, foto}` si el canal tiene marca.
+- `intriga: true`: solo si el canal evita nombrar el tema en el título.
+- Una cifra que no salga en el vídeo se descarta. Si la has verificado fuera, añádela a `datos_verificados`.
+
+**4. Puntuar y montar**
+```bash
+python $P/empaquetar.py final <id>
+```
+**Mira** `miniatura_A/B/C.jpg` y `estanteria.jpg` (la tuya junto a las ganadoras, a tamaño real). ¿Destaca? ¿Se lee? ¿Cara entera?
+Si no, cambia `candidatos.json` y repite. Entrega solo con `QA: OK`.
+
+Tu criterio cuenta: si la nota pone primero un título peor que otro, dilo y recomienda el bueno con el motivo.
+
+## Entrega
+Envía `miniatura_A.jpg` (y B, C) y, listos para copiar: título, 2 alternativas, descripción, tags y comentario fijado.
+En una línea, por qué gana: qué búsqueda ataca y en qué se diferencia de las ganadoras.
+En Shorts la portada se elige entre los fotogramas: hay que meter la miniatura dentro del vídeo.
+
+## Honestidad
+- Nadie conoce el algoritmo. La nota ordena candidatos; **no predice visitas**.
+- El peso de los datos depende de lo que aciertan en canales no vistos. Si no aciertan, pesan 0 y el paquete lo dice.
+- El interés de búsqueda es una estimación: YouTube no publica volúmenes.
+- Recomienda subir A, B y C a «Probar y comparar» de YouTube Studio: esa es la prueba real.
+
+## Sin Claude
+`python $P/empaquetar.py auto video.mp4` hace todo solo, con Ollama si está abierto o con frases del vídeo. Da peor resultado.
+
+Pruebas: `python $P/pruebas/prueba.py`

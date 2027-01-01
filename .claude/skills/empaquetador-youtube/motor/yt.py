@@ -156,6 +156,16 @@ def miniatura(v: dict) -> Image.Image | None:
     return None
 
 
+def adivina_idioma(t: str) -> str:
+    return "en" if t and _idioma_ok([t], "en") else "es"
+
+
+def nicho_auto(semillas: list[str], resultados: list[dict]) -> list[str]:
+    """Sin nicho indicado: el tema más los títulos que mejor funcionan en esas búsquedas."""
+    mejores = sorted((v for v in resultados if not v["short"]), key=lambda v: -v["vistas"] / max(v["dias"] or 365, 1))
+    return semillas[:4] + [" ".join(v["titulo"].split()[:8]) for v in mejores[:4]]
+
+
 def _idioma_ok(ts: list[str], idioma: str) -> bool:
     t = " ".join(ts).lower()
     es = len(re.findall(r"\b(el|la|los|las|de|que|con|para|una|en|tu|cómo|y|por)\b", t))
@@ -267,7 +277,7 @@ def competencia(conf: dict, resultados: list[dict], idioma: str, corto: bool, ma
             veces[v["canal_id"]] += 2
     for v in nicho:
         veces[v["canal_id"]] += 1
-    fijos = [c if c.startswith(("@", "channel/")) else "@" + c for c in conf.get("competidores", [])]
+    fijos = conf.get("competidores", [])
     rutas = fijos + [f"channel/{c}" for c, _ in veces.most_common(maximo)]
     cuenta = Counter(w for v in resultados + nicho for w in contenido(v["titulo"]))
     tema = {w for w, n in cuenta.items() if n >= 3 and len(w) > 2 and w not in GENERICAS}
@@ -284,7 +294,7 @@ def competencia(conf: dict, resultados: list[dict], idioma: str, corto: bool, ma
     propio = uno(conf["handle"]) if conf.get("handle") else []
     yo = propio[0]["canal_id"] if propio else None
     corpus, rivales, vistos = [], [], set()
-    af = afinidades(lotes, conf.get("nicho", []) or [conf["nombre"]])
+    af = afinidades(lotes, conf["nicho"])
     corte = None
     if af:                                                  # el listón lo pone el propio nicho, no un número fijo
         buenos = sorted((a for a, l in zip(af, lotes) if l), reverse=True)

@@ -46,21 +46,21 @@ def leer_subs(p: Path) -> list[dict]:
             for q in x.replace(",", ".").split(":"):
                 r = r * 60 + float(q)
             return r
-        c = re.sub(r"<[^>]+>|\s+", " ", c).strip()
+        c = " ".join(re.sub(r"<[^>]+>", "", c).split())
         if c:
             seg.append({"ini": s(a), "fin": s(b), "texto": c})
     return seg or [{"ini": 0, "fin": 0, "texto": x.strip()} for x in re.split(r"(?<=[.!?])\s+|\n+", t) if x.strip()]
 
 
-def transcribir(v: Path, dur: float, idioma: str) -> list[dict]:
+def transcribir(v: Path, dur: float, idioma: str | None) -> tuple[list[dict], str]:
     from faster_whisper import WhisperModel
     mod = "small" if dur <= 900 else "base"                # en vídeos largos, el pequeño para no eternizarse
     log(f"[ver] escuchando {dur / 60:.1f} min (Whisper {mod}, en local)")
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(v), "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
                          capture_output=True, check=True).stdout
     onda = np.frombuffer(raw, dtype=np.float32)            # con FFmpeg, sin depender de la versión de PyAV
-    segs, _ = WhisperModel(mod, device="cpu", compute_type="int8").transcribe(onda, language=idioma, beam_size=1, vad_filter=True)
-    return [{"ini": round(s.start, 2), "fin": round(s.end, 2), "texto": s.text.strip()} for s in segs if s.text.strip()]
+    segs, inf = WhisperModel(mod, device="cpu", compute_type="int8").transcribe(onda, language=idioma, beam_size=1, vad_filter=True)
+    return [{"ini": round(s.start, 2), "fin": round(s.end, 2), "texto": s.text.strip()} for s in segs if s.text.strip()], inf.language
 
 
 class Caras:

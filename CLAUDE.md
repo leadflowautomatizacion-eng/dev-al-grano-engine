@@ -60,7 +60,7 @@ python pipeline.py episodios/<ep>.json --guardar          # TODO en uno: autofix
 python generar_niveles_audio.py episodios/<ep>.json        # voz + audio_levels.json + timeline.json
 python render_video.py episodios/<ep>.json                 # Playwright + FFmpeg a 60 fps
 python qa_check.py episodios/<ep>.json                     # QA: OK / QA: FAIL
-python empaquetar.py episodios/<ep>.json                   # título + miniatura + descripción + tags
+python .claude/skills/empaquetador-youtube/empaquetar.py auto <video.mp4>   # título + miniatura + descripción + tags
 python radar_viral.py --dias 7                             # ideas: vídeos recientes en inglés + transcripciones
 ```
 Salida en `build/<id>/` (`audio.wav`, `audio_levels.json`, `timeline.json`, `<id>.mp4`).
@@ -108,11 +108,8 @@ Abre e inspecciona visualmente las imágenes generadas en `qa_frames/*.png` con 
 
 Si falla cualquier punto técnico o visual, corrige el código, vuelve a renderizar y repite el QA hasta que salga limpio.
 
-## 11. Empaquetado (`empaquetar.py`)
-- Cuando se pida «empaqueta» un vídeo: escribir candidatos en `empaquetados/<id>.json` (8+ títulos y 5+ miniaturas), ejecutar `empaquetar.py` y **mirar** `miniatura_A/B/C.png` y `estanteria.png` antes de entregar.
-- Los candidatos van en `empaquetados/`, no en `episodios/`: tocar `episodios/` relanza el render.
-- Usa datos públicos de YouTube, sin API de pago ni vidIQ. Compara cada vídeo con la mediana de su propio canal.
-- El peso de los datos en la nota depende de lo que acierten en canales no vistos; si no aciertan, pesan 0. **Nunca presentar la nota como visitas garantizadas.**
-- Una cifra que no esté en el guion se descarta. Miniatura: máximo 4 palabras, sin repetir el título.
-- Con imagen propia (`"imagen": "ruta.png"`: cara, logo o captura) la miniatura compite mucho mejor.
-- Entregar solo con `QA: OK`. Subir A, B y C a «Probar y comparar» de YouTube Studio.
+## 11. Empaquetado (skill `empaquetador-youtube`)
+- Sirve para **cualquier canal**, no solo este. Cuando se suba un vídeo terminado o se pida «empaqueta», seguir `.claude/skills/empaquetador-youtube/SKILL.md`.
+- Las reglas de las secciones 1–10 son de Dev Al Grano: no aplicarlas a vídeos de otros canales.
+- Salida en `paquetes/<id>/` (no se sube a git). Entregar solo con `QA: OK` y tras **mirar** las miniaturas.
+- Sin vidIQ ni API de pago. **Nunca presentar la nota como visitas garantizadas.**
