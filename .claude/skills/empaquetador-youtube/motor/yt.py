@@ -106,8 +106,11 @@ def _short(s: dict) -> dict | None:
     return {"id": vid, "titulo": t, "vistas": n, "dias": None, "short": True} if t and n and not t.endswith("...") else None
 
 
-def buscar(q: str, idioma: str, corto: bool = False) -> list[dict]:
-    d = datos(f"https://www.youtube.com/results?hl={idioma}&gl={PAIS[idioma]}&search_query=" + urllib.parse.quote_plus(q), idioma)
+ESTE_MES = "&sp=CAMSBAgEEAE%253D"                          # filtro del propio YouTube: vídeos de este mes, por visitas
+
+
+def buscar(q: str, idioma: str, corto: bool = False, filtro: str = "") -> list[dict]:
+    d = datos(f"https://www.youtube.com/results?hl={idioma}&gl={PAIS[idioma]}&search_query=" + urllib.parse.quote_plus(q) + filtro, idioma)
     out = []
     for v in nodos(d, "videoRenderer"):
         try:
@@ -138,13 +141,14 @@ def videos_canal(ruta: str, corto: bool, idioma: str) -> list[dict]:
                  for ps in nodos(m.get("metadata", {}), "metadataParts") for x in ps]
             n = next((x for x in map(visitas, p) if x), None)
             a = next((x for x in map(antiguedad, p) if x is not None), None)
-            if n and a is not None and 7 <= a <= 1100:
+            if n and a is not None and a <= 1100:
                 vs.append({"id": l["contentId"], "titulo": m["title"]["content"], "vistas": n, "dias": a, "short": False})
-    if len(vs) < 8:
+    hechos = [v["vistas"] for v in vs if v["dias"] is None or v["dias"] >= 7]   # lo de esta semana aún está creciendo
+    if len(hechos) < 8:
         return []
-    med = statistics.median(v["vistas"] for v in vs)
+    med = statistics.median(hechos)
     return [{**v, "canal_id": nombre.get("externalId", ruta), "canal": nombre.get("title", ruta), "mediana": int(med),
-             "x": round(v["vistas"] / max(med, 1), 2)} for v in vs]
+             "x": round(v["vistas"] / max(med, 1), 2), "orden": i} for i, v in enumerate(vs)]
 
 
 def miniatura(v: dict) -> Image.Image | None:
@@ -166,8 +170,35 @@ def nicho_auto(semillas: list[str], resultados: list[dict]) -> list[str]:
     return semillas[:4] + [" ".join(v["titulo"].split()[:8]) for v in mejores[:4]]
 
 
+RARO = re.compile(r"[ãõ]|ção|\b(?:não|você|uma|sua|ao|com|tenho|meu)\b|[\u0400-\u04ff\u0600-\u06ff\u0900-\u097f]{3}")   # portugués, ruso, árabe, hindi
+LUGARES = {   # palabras que delatan para qué país es un vídeo
+    "ES": "españa español española dgt imserso",
+    "MX": "méxico mexicano mexicanos mexicana imss issste infonavit sheinbaum amlo afore cdmx",
+    "CO": "colombia colombiano colombianos colpensiones petro bogotá",
+    "AR": "argentina argentino argentinos anses milei pami",
+    "PE": "perú peruano peruanos onp lima",
+    "CL": "chile chileno chilenos boric kast",
+    "EC": "ecuador ecuatoriano iess", "VE": "venezuela venezolano ivss maduro", "CR": "rop fcl ccss", "US": "uscis eeuu medicare medicaid roth 401k ssdi", "GB": "hmrc britain nhs"}
+
+
+def de_fuera(pais: str | None, excluir: list[str]) -> re.Pattern | None:
+    """Patrón con lo que delata a otro país, más lo que se pida excluir."""
+    ws = [w for p, t in LUGARES.items() if pais and p != pais for w in t.split()] + excluir
+    return re.compile(r"\b(" + "|".join(sorted({re.escape(plano(w)) for w in ws}, key=len, reverse=True)) + r")\b") if ws else None
+
+
+def quitar(vs: list[dict], pat: re.Pattern | None) -> list[dict]:
+    """Fuera los vídeos de otro país y, si son 1 de cada 5 en un canal, el canal entero."""
+    if not pat:
+        return vs
+    malos = [bool(pat.search(plano(v["titulo"]))) for v in vs]
+    return [] if vs and sum(malos) >= .2 * len(vs) and len(vs) >= 8 else [v for v, m in zip(vs, malos) if not m]
+
+
 def _idioma_ok(ts: list[str], idioma: str) -> bool:
     t = " ".join(ts).lower()
+    if len(RARO.findall(t)) >= max(1, len(ts) * .25):
+        return False                                        # portugués y ruso
     es = len(re.findall(r"\b(el|la|los|las|de|que|con|para|una|en|tu|cómo|y|por)\b", t))
     en = len(re.findall(r"\b(the|with|for|your|how|to|and|of|is|why)\b", t))
     a, b = (es, en) if idioma == "es" else (en, es)
@@ -260,7 +291,7 @@ def afinidades(lotes: list[list[dict]], temas: list[str]) -> list[float] | None:
     return [float(np.sort(norm(E[[pos[v["titulo"]] for v in l]]) @ T.T, axis=1)[:, -2:].mean()) if l else 0.0 for l in lotes]
 
 
-def competencia(conf: dict, resultados: list[dict], idioma: str, corto: bool, maximo: int = 75) -> dict:
+def competencia(conf: dict, resultados: list[dict], idioma: str, corto: bool, maximo: int = 75, pat: re.Pattern | None = None) -> dict:
     def una(q):
         try:
             return buscar(q, idioma)
@@ -293,7 +324,7 @@ def competencia(conf: dict, resultados: list[dict], idioma: str, corto: bool, ma
         lotes = list(ex.map(uno, rutas))
     propio = uno(conf["handle"]) if conf.get("handle") else []
     yo = propio[0]["canal_id"] if propio else None
-    corpus, rivales, vistos = [], [], set()
+    corpus, rivales, vistos, nuevos = [], [], set(), []
     af = afinidades(lotes, conf["nicho"])
     corte = None
     if af:                                                  # el listón lo pone el propio nicho, no un número fijo
@@ -305,15 +336,20 @@ def competencia(conf: dict, resultados: list[dict], idioma: str, corto: bool, ma
         ts = [v["titulo"] for v in l]
         afin = af[i] if af else sum(bool(contenido(t) & tema) for t in ts) / len(ts)
         fijo = r in fijos
+        l = l if fijo else quitar(l, pat)
+        if not l:
+            continue
         if not fijo and (not _idioma_ok(ts, idioma) or afin < (.3 if corte is None else corte) or l[0]["mediana"] < 100):
             continue
         vistos.add(l[0]["canal_id"])
+        nuevos += [v for v in l if v["dias"] is not None and v["dias"] < 7]
+        l = [v for v in l if v["dias"] is None or v["dias"] >= 7]
         corpus += l
         rivales.append({"canal": l[0]["canal"], "canal_id": l[0]["canal_id"], "mediana": l[0]["mediana"], "fijo": fijo,
                         "apariciones": veces[l[0]["canal_id"]], "afinidad": round(afin, 2),
                         "mejores": [{k: v[k] for k in ("id", "titulo", "vistas", "x", "short")} for v in sorted(l, key=lambda v: -v["x"])[:3]]})
     rivales.sort(key=lambda r: (-r["fijo"], -r["afinidad"] * min(r["apariciones"], 6) ** .5))
-    return {"corpus": corpus, "rivales": rivales, "propio": sorted(propio, key=lambda v: -v["x"])}
+    return {"corpus": corpus, "nuevos": nuevos, "rivales": rivales, "propio": sorted(propio, key=lambda v: -v["x"])}
 
 
 def ganadores(semillas: list[str], resultados: list[dict], corpus: list[dict], corto: bool, n: int = 12) -> list[dict]:

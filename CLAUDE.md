@@ -111,5 +111,6 @@ Si falla cualquier punto técnico o visual, corrige el código, vuelve a renderi
 ## 11. Empaquetado (skill `empaquetador-youtube`)
 - Sirve para **cualquier canal**, no solo este. Cuando se suba un vídeo terminado o se pida «empaqueta», seguir `.claude/skills/empaquetador-youtube/SKILL.md`.
 - Las reglas de las secciones 1–10 son de Dev Al Grano: no aplicarlas a vídeos de otros canales.
+- Además del paquete, entregar siempre **qué grabar después**: temas que están funcionando en la competencia, con enlaces que lo prueben.
 - Salida en `paquetes/<id>/` (no se sube a git). Entregar solo con `QA: OK` y tras **mirar** las miniaturas.
 - Sin vidIQ ni API de pago. **Nunca presentar la nota como visitas garantizadas.**

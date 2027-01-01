@@ -10,6 +10,7 @@
   python empaquetar.py investigar <id> --tema "Las Meninas" --busquedas "velázquez; museo del prado" \\
          --nicho "cuadros explicados; historia del arte" [--canal @tucanal] [--competidores "@uno; @otro"]
   python empaquetar.py final <id>                          # lee paquetes/<id>/candidatos.json
+  python empaquetar.py ideas <id>                          # qué grabar después
   python empaquetar.py auto video.mp4 [--tema "Theranos"]
 
 Sirve para cualquier canal sin configurar nada: el nicho, el idioma y los competidores salen del vídeo.
@@ -30,7 +31,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from motor import minis, modelo, ver, yt
+from motor import ideas, minis, modelo, ver, yt  # noqa: E402
 from motor.texto import (EMOJI, GENERICAS, NUM_PAL, VACIAS, cifras, contenido, log, palabras, parecido, plano, raiz,
                          simbolos)
 
@@ -123,18 +124,24 @@ def cmd_investigar(a, pid: str) -> None:
     conf = {"nicho": lista(a.nicho), "handle": ruta_canal(a.canal) if a.canal else None,
             "competidores": [ruta_canal(c) for c in lista(a.competidores)]}
     texto = " ".join(s["texto"] for s in V["transcripcion"])
+    pais = (a.pais or "").upper() or None
+    if pais:
+        yt.PAIS[idioma] = pais
+    pat = yt.de_fuera(pais, lista(a.excluir))
     vocab = {raiz(w) for w in palabras(texto + " " + " ".join(semillas))}
     log(f"[investigar] «{tema}» · {V['formato']} · {idioma}")
     try:
         frases, res, fuera = yt.busquedas(semillas, vocab, idioma, corto)
         conf["nicho"] = conf["nicho"] or yt.nicho_auto(semillas, res)
-        comp = yt.competencia(conf, res, idioma, corto)
+        comp = yt.competencia(conf, res, idioma, corto, pat=pat)
+        res = [v for v in res if not (pat and pat.search(plano(v["titulo"])))]
     except Exception as e:  # noqa: BLE001
         log(f"[investigar] YouTube no responde: {e}")
-        frases, res, fuera, comp = [], [], [], {"corpus": [], "rivales": [], "propio": []}
+        frases, res, fuera, comp = [], [], [], {"corpus": [], "nuevos": [], "rivales": [], "propio": []}
     gan = yt.ganadores(semillas, res, comp["corpus"], corto)
     d = {"canal": comp["propio"][0]["canal"] if comp["propio"] else None, "nicho": conf["nicho"], "tema": tema, "semillas": semillas, "busquedas": frases, "no_cubiertas": fuera, "rivales": comp["rivales"][:10],
-         "ganadores": gan, "propio": comp["propio"], "corpus": comp["corpus"], "canales": len(comp["rivales"])}
+         "ganadores": gan, "propio": comp["propio"], "corpus": comp["corpus"], "nuevos": comp["nuevos"], "idioma": idioma, "pais": pais, "excluir": lista(a.excluir),
+         "canales_todos": [{k: r[k] for k in ("canal", "canal_id", "mediana")} for r in comp["rivales"]], "canales": len(comp["rivales"])}
     m, _ = modelos(d, False)
     d["efectos"] = modelo.efectos(d["corpus"], m)
     d["r_titulos"] = round(m.r, 2)
@@ -162,6 +169,59 @@ def cmd_investigar(a, pid: str) -> None:
     (sal / "INVESTIGACION.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print(f"{len(frases)} búsquedas · {len(gan)} ganadores · {d['canales']} competidores · {len(d['corpus'])} vídeos comparados\n"
           f"→ {sal / 'INVESTIGACION.md'}\n→ {sal / 'ganadoras.jpg'}")
+
+
+def hace(v: dict) -> str:
+    d = v.get("dias")
+    if d is None:
+        return "Short"
+    return "hoy" if d < 1 else f"hace {round(d)} días" if d < 60 else f"hace {round(d / 30)} meses"
+
+
+def linea(v: dict) -> str:
+    return f"x{v['x']} · {v['vistas']:,} visitas · {hace(v)}".replace(",", ".") + f" · [{v['titulo']}](https://youtu.be/{v['id']}) ({v['canal']})"
+
+
+def cmd_ideas(pid: str) -> None:
+    sal = SALIDA / pid
+    V, inv = leer(sal / "video.json"), leer(sal / "investigacion.json")
+    corto = V["formato"] == "short"
+    if inv.get("pais"):
+        yt.PAIS[inv["idioma"]] = inv["pais"]
+    log("[ideas] mirando qué está petando en tu competencia")
+    d = ideas.analizar(inv, " ".join(s["texto"] for s in V["transcripcion"]), inv["idioma"], corto)
+    guardar(sal / "ideas.json", d)
+    sel = ideas.unicos(d["temas"], 12)
+    L = ["# Qué grabar después", "",
+         f"Sale de {len(inv['corpus']) + len(inv['nuevos'])} vídeos de {inv['canales']} competidores"
+         + ("" if corto else " y de lo más visto del último mes en tu nicho") + ". «x3» = el triple de visitas que un vídeo normal de ese canal.", ""]
+    if d["motivo"]:
+        L += [f"Sin temas: {d['motivo']}.", ""]
+    for rel in ("mismo tema que tu vídeo", "parecido a tu vídeo", "otro tema de tu nicho"):
+        g = [t for t in sel if t["relacion"] == rel]
+        if g:
+            L += [f"## Temas: {rel}", ""]
+        for t in g:
+            L += [f"### {t['tema'] or t['videos'][0]['titulo']} · nota {t['nota']} · {t['confianza']}",
+                  f"Peta en {t['canales']} {'canal' if t['canales'] == 1 else 'canales'}. De {t['intentos']} vídeos sobre esto, {round(t['tasa'] * 100)} % superó x{ideas.BUENO}."
+                  + ("" if corto else f" Subidos en los últimos 60 días: {t['recientes']}.")]
+            L += [f"- {linea(v)}" for v in t["videos"]]
+            L += [f"- OJO, ya lo tienes: {x}" for x in t["ya_hecho"]] + [""]
+    if d["mes"]:
+        L += ["## Lo que más ha superado a su canal este mes", ""] + [f"- {linea(v)}" for v in d["mes"]] + [""]
+    if d["huecos"]:
+        L += ["## Búsquedas que tu vídeo no cubre", "Pocos títulos que la lleven = hueco.", "", "| Búsqueda | Visitas/día de lo que sale | La llevan en el título | Ejemplo |", "|---|---|---|---|"]
+        L += [f"| {h['frase']} | {h['visitas_dia']} | {h['la_llevan']:.0%} | {h['ejemplo'].replace('|', '/')} |" for h in d["huecos"]] + [""]
+    L += ["## Cuánto fiarse", ("- Muestra corta para comprobar si copiar un tema que funcionó en otro canal da resultado." if d["n"] < 30 else
+          f"- Comprobado con {d['n']} vídeos: que un tema funcionara antes en otros canales tuvo una relación de {d['r']:+.2f} con que volviera a funcionar "
+          f"(0 = ninguna, 1 = total). " + ("Es una pista real, pero modesta." if d["r"] >= .1 and d["n"] >= 300 else "El tema por sí solo casi no predice: cuentan más el ángulo, el título y la miniatura.")),
+          "- «confirmado» = 3 canales o más; «prometedor» = 2; «apuesta» = solo 1 (puede ser mérito del canal, no del tema)."]
+    (sal / "IDEAS.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+    vs = [t["videos"][0] | {"_t": t} for t in sel]
+    pares = [(im, f"{v['_t']['confianza']} · x{v['x']} · {v['titulo']}") for v in vs if (im := yt.miniatura(v))]
+    if pares:
+        ver.hoja(pares, sal / "ideas.jpg", 6 if corto else 4, 210 if corto else 330, 3)
+    print(f"{len(d['temas'])} temas · {sum(t['confianza'] == 'confirmado' for t in d['temas'])} confirmados · {len(d['mes'])} éxitos del mes · {len(d['huecos'])} búsquedas\n→ {sal / 'IDEAS.md'}")
 
 
 def modelos(inv: dict, con_imagen: bool) -> tuple[modelo.Modelo, modelo.Modelo]:
@@ -257,10 +317,10 @@ def candidatos_auto(V: dict, inv: dict) -> dict:
             if 2 <= len(c.split()) <= 4 and len(c) <= 24 and contenido(c):
                 ms.append(c[:1].upper() + c[1:])
     if V.get("idioma") == "en":
-        ts += [f"What Nobody Tells You About {T}", f"The Truth About {T}", f"Why {T} Matters More Than You Think"]
+        ts += [] if len(ts) >= 3 else [f"What Nobody Tells You About {T}", f"The Truth About {T}", f"Why {T} Matters More Than You Think"]
         ms += ["The truth", "Why?", "Look closer", "Nobody says it"]
     else:
-        ts += [f"¿Qué esconde {T}?", f"La verdad sobre {T}", f"Por qué {T} importa más de lo que crees"]
+        ts += [] if len(ts) >= 3 else [f"¿Qué esconde {T}?", f"La verdad sobre {T}", f"Por qué {T} importa más de lo que crees"]
         ms += ["La verdad", "¿Por qué?", "Mira bien", "Nadie lo cuenta"]
     return {"titulos": ts, "miniaturas": [{"plantilla": "marco" if i % 2 else "foto", "fotograma": i % nf + 1, "texto": t}
                                           for i, t in enumerate(dict.fromkeys(ms)) if nf][:8]}
@@ -450,7 +510,7 @@ def cmd_final(a, pid: str) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest="cmd", required=True)
-    for c in ("ver", "investigar", "final", "auto"):
+    for c in ("ver", "investigar", "final", "ideas", "auto"):
         q = sp.add_parser(c)
         q.add_argument("video" if c in ("ver", "auto") else "id")
         if c in ("ver", "auto"):
@@ -462,6 +522,8 @@ def main() -> int:
             q.add_argument("--nicho", help="2-5 búsquedas que describan el canal, separadas por ;")
             q.add_argument("--canal", help="opcional: tu @handle o enlace, para mirar qué te ha funcionado")
             q.add_argument("--competidores", help="opcional: @handles separados por ;")
+            q.add_argument("--pais", help="ES, MX, CO… si el tema depende del país (leyes, ayudas, impuestos)")
+            q.add_argument("--excluir", help="palabras que delatan vídeos que no te sirven, separadas por ;")
             q.add_argument("--tema", help="cómo lo buscaría la gente, en pocas palabras")
             q.add_argument("--busquedas", help="otras búsquedas relacionadas, separadas por ;")
     a = ap.parse_args()
@@ -471,10 +533,14 @@ def main() -> int:
         return 2
     if a.cmd in ("investigar", "auto"):
         cmd_investigar(a, pid)
-    if a.cmd in ("final", "auto"):
+    if a.cmd in ("final", "ideas", "auto"):
         if not (SALIDA / pid / "investigacion.json").is_file():
             print("Ejecuta antes «investigar»", file=sys.stderr)
             return 2
+        if a.cmd != "final":
+            cmd_ideas(pid)
+            if a.cmd == "ideas":
+                return 0
         return cmd_final(a, pid)
     return 0
 

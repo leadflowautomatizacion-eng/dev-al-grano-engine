@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import empaquetar as e  # noqa: E402
-from motor import minis, modelo, ver, yt  # noqa: E402
+from motor import ideas, minis, modelo, ver, yt  # noqa: E402
 from motor.texto import cifras, simbolos  # noqa: E402
 
 for s, n in {"534.206 visualizaciones": 534206, "1,2 M de visualizaciones": 1200000, "53 mil visualizaciones": 53000,
@@ -74,4 +74,13 @@ t = d / "s.srt"
 t.write_text("1\n00:00:01,000 --> 00:00:03,500\nHola <i>mundo</i>\n\n2\n00:01:02,000 --> 00:01:04,000\nAdiós\n", encoding="utf-8")
 assert [(x["ini"], x["texto"]) for x in ver.leer_subs(t)] == [(1.0, "Hola mundo"), (62.0, "Adiós")]
 json.dumps(col)
+
+# ideas: agrupa por tema, quita otros países e idiomas
+B = np.array([[1, .9, 0, 0], [.9, 1, 0, 0], [0, 0, 1, .8], [0, 0, .8, 1]])
+assert sorted(map(sorted, ideas.agrupar(B, .5))) == [[0, 1], [2, 3]] and len(ideas.agrupar(B, .95)) == 4
+pat = yt.de_fuera("ES", ["seguro social"])
+vs = [{"titulo": t} for t in ("Pensión en España", "Aviso del IMSS", "El Seguro Social sube")]
+assert [v["titulo"] for v in yt.quitar(vs, pat)] == ["Pensión en España"] and yt.quitar(vs, yt.de_fuera(None, [])) == vs
+assert yt.RARO.search("posso me aposentar? não") and not yt.RARO.search("¿cuánto cobrarás de pensión?")
+assert ideas.etiqueta(["Jubilación anticipada ya", "La jubilación anticipada"], __import__("collections").Counter(), 10).startswith(("jubilación", "anticipada"))
 print("PRUEBAS: OK")
