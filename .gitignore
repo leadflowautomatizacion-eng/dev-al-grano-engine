@@ -10,3 +10,6 @@ entregas/
 
 # Muestras de voz para clonar (NUNCA en un repo público)
 voces/
+
+# Rust
+inochi/render/target/

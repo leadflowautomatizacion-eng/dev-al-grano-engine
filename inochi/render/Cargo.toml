@@ -1,0 +1,16 @@
+[package]
+name = "inochi-render"
+version = "0.1.0"
+edition = "2021"
+description = "Renderiza un títere Inochi2D sin ventana (EGL pbuffer) a RGBA crudo, con parámetros por fotograma."
+
+[dependencies]
+inox2d = { git = "https://github.com/Inochi2D/inox2d" }
+inox2d-opengl = { git = "https://github.com/Inochi2D/inox2d" }
+glam = "0.29.0"
+glow = "0.14.1"
+khronos-egl = { version = "6", features = ["dynamic"] }
+libloading = "0.8"
+
+[profile.release]
+opt-level = 3
