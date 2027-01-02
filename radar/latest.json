@@ -1,6 +1,6 @@
 {
- "generado": "2026-12-07T06:40:03+00:00",
- "semana": "2026-W50",
+ "generado": "2026-12-28T16:38:34+00:00",
+ "semana": "2026-W53",
  "canal": "Dev Al Grano",
  "parametros": {
   "consulta": null,
@@ -47,21 +47,21 @@
   "transcripciones": "no disponibles (RequestBlocked); textos clave desde descripción/extracto"
  },
  "estadisticas": {
-  "unicos": 327,
-  "en_nicho": 77,
+  "unicos": 338,
+  "en_nicho": 88,
   "seleccionados": 12,
   "busquedas_fallidas": 0,
   "descartes": {
    "directo": 0,
    "fecha": 0,
-   "vistas": 188,
-   "duracion": 2,
-   "idioma": 15,
-   "nicho": 45
+   "vistas": 169,
+   "duracion": 4,
+   "idioma": 17,
+   "nicho": 60
   },
   "por_pilar": {
-   "open_source": 2,
-   "ia_local": 6,
+   "open_source": 4,
+   "ia_local": 4,
    "cli": 2,
    "sin_humo": 2
   }
@@ -69,61 +69,109 @@
  "temas_calientes": [
   {
    "tema": "qwen4",
-   "videos": 23,
-   "vistas": 899067,
-   "canales": 20,
-   "mejor": "https://www.youtube.com/watch?v=9jSWQ9V5RUU",
-   "mejor_titulo": "Qwen4 35B Is INSANE – Is THIS the BEST Local AI Model?"
+   "videos": 18,
+   "vistas": 592733,
+   "canales": 17,
+   "mejor": "https://www.youtube.com/watch?v=gWXFq8H3C5E",
+   "mejor_titulo": "Qwen 4 35B & Hermes Agent – Has Big Tech Just Lost Control of AI? Local AI Vs Cloud AI Who Will Win?"
   },
   {
-   "tema": "ollama",
-   "videos": 8,
-   "vistas": 278775,
-   "canales": 6,
-   "mejor": "https://www.youtube.com/watch?v=6B0rdCDR7E8",
-   "mejor_titulo": "Ollama Isn't the Fastest Way to Run Local AI Anymore"
+   "tema": "nvidia",
+   "videos": 4,
+   "vistas": 236245,
+   "canales": 4,
+   "mejor": "https://www.youtube.com/watch?v=7QZ7DuR8fdc",
+   "mejor_titulo": "Your GPU Falls Asleep During Local AI (NVIDIA's Hidden Switch)"
   },
   {
    "tema": "llama.cpp",
-   "videos": 7,
-   "vistas": 71404,
-   "canales": 6,
-   "mejor": "https://www.youtube.com/watch?v=kMtTGVYqZvw",
-   "mejor_titulo": "Qwen4-35B-A3B on a 12GB GPU: 7x+ Speed Gap Across LM Studio, Ollama, llama.cpp & Strata [Local LLM]"
+   "videos": 3,
+   "vistas": 142384,
+   "canales": 3,
+   "mejor": "https://www.youtube.com/watch?v=yZVJL5sxkXk",
+   "mejor_titulo": "You Can Run a 250GB AI Model on a 24GB GPU (Magnitude & llama.cpp)"
+  },
+  {
+   "tema": "glimmer1",
+   "videos": 3,
+   "vistas": 130209,
+   "canales": 3,
+   "mejor": "https://www.youtube.com/watch?v=G1toYWm_vOA",
+   "mejor_titulo": "Muse Glimmer 1.5 vs Qwen 4: I Ran Every Test So You Don't Have To"
+  },
+  {
+   "tema": "chatgpt",
+   "videos": 3,
+   "vistas": 129293,
+   "canales": 3,
+   "mejor": "https://www.youtube.com/watch?v=Y7U8K0AUXcQ",
+   "mejor_titulo": "Forget ChatGPT Skydive: China’s Qwen Controls Your Computer 100% FREE (No Paid API)"
+  },
+  {
+   "tema": "ollama",
+   "videos": 5,
+   "vistas": 114707,
+   "canales": 5,
+   "mejor": "https://www.youtube.com/watch?v=cde2yBmQ7aA",
+   "mejor_titulo": "Project Local AI: Splash, Ollama or Hermes? What I Kept."
+  },
+  {
+   "tema": "mistral5",
+   "videos": 3,
+   "vistas": 60724,
+   "canales": 3,
+   "mejor": "https://www.youtube.com/watch?v=1b1uSHlmhLA",
+   "mejor_titulo": "Mistral 5 Nano 95B A7B - first look and test"
+  },
+  {
+   "tema": "openai",
+   "videos": 3,
+   "vistas": 49480,
+   "canales": 3,
+   "mejor": "https://www.youtube.com/watch?v=uavgdLdABY4",
+   "mejor_titulo": "$0 FREE Alternative to OpenAI Skydive! Windows AI Jarvis 🤯 | Freefall + Antigravity (In Tamil)"
+  },
+  {
+   "tema": "opencode",
+   "videos": 3,
+   "vistas": 45018,
+   "canales": 3,
+   "mejor": "https://www.youtube.com/watch?v=Ap4WGOxOC0c",
+   "mejor_titulo": "Use DeepSeek V4.1 Flash 100% FREE in OpenCode (No API Key)"
   }
  ],
  "candidatos": [
   {
-   "id": "MN3gutdJ_-I",
-   "url": "https://www.youtube.com/watch?v=MN3gutdJ_-I",
-   "titulo": "LiberNT: A New Windows Alternative? This OS Is Surprisingly Interesting!",
-   "canal": "ZacsTech",
+   "id": "y3iiko9AFZc",
+   "url": "https://www.youtube.com/watch?v=y3iiko9AFZc",
+   "titulo": "Is Skydive Even Worth It for 5 Hours a Week?",
+   "canal": "Better Stack",
    "pilar": "open_source",
    "consulta": "open source alternative to",
-   "publicado": "2026-12-06",
-   "publicado_txt": "21h ago",
-   "dias": 0.875,
-   "vistas": 93212,
-   "vistas_dia": 106528,
+   "publicado": "2026-12-27",
+   "publicado_txt": "1d ago",
+   "dias": 1.0,
+   "vistas": 131672,
+   "vistas_dia": 131672,
    "likes": null,
    "comentarios": null,
    "engagement": null,
    "suscriptores": null,
    "ratio_vistas_suscriptores": null,
-   "duracion_s": 614,
+   "duracion_s": 673,
    "cc": false,
-   "relevancia": 0.67,
+   "relevancia": 1.0,
    "claves_nicho": [
     "alternative",
+    "free",
+    "open source",
     "open-source"
    ],
-   "temas": [
-    "libernt"
-   ],
-   "score_viral": 113985.0,
+   "temas": [],
+   "score_viral": 184340.8,
    "fuente_metadatos": "busqueda_youtube",
    "tags": [],
-   "extracto": "Discover LiberNT, an interesting open-source operating system taking a different approach to Windows compatibility.",
+   "extracto": "Freefall is a free, open-source alternative to OpenAI's Skydive: a voice and screen agent that controls your Mac with any AI model, ... ... freef fall open sky these are new okay so we got to be careful here there is another open source alternative that you've probably ...",
    "descripcion": null,
    "transcripcion": {
     "disponible": false,
@@ -132,14 +180,16 @@
    },
    "textos_clave": {
     "fuente": "extracto_busqueda",
-    "gancho_original": "Discover LiberNT, an interesting open-source operating system taking a different approach to Windows compatibility.",
+    "gancho_original": "Freefall is a free, open-source alternative to OpenAI's Skydive:.",
     "frases_clave": [
-     "Discover LiberNT, an interesting open-source operating system taking a different approach to Windows compatibility."
+     "Freefall is a free, open-source alternative to OpenAI's Skydive:.",
+     "freef fall open sky these are new okay so we got to be careful here there is another open source alternative that you've probably."
     ],
     "datos_y_cifras": [],
     "cierre_original": null,
     "herramientas": [
-     "LiberNT"
+     "OpenAI",
+     "Skydive"
     ],
     "hashtags": [],
     "capitulos": []
@@ -148,7 +198,7 @@
     "pilar": "Alternativas Open Source a software de pago",
     "formato_sugerido": "largo",
     "short_puente": true,
-    "angulo_dev_al_grano": "LiberNT: probado en local, en español, sin humo y a 0 $/mes",
+    "angulo_dev_al_grano": "OpenAI, Skydive: probado en local, en español, sin humo y a 0 $/mes",
     "checklist": [
      "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
      "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
@@ -159,165 +209,37 @@
    }
   },
   {
-   "id": "9jSWQ9V5RUU",
-   "url": "https://www.youtube.com/watch?v=9jSWQ9V5RUU",
-   "titulo": "Qwen4 35B Is INSANE – Is THIS the BEST Local AI Model?",
-   "canal": "Bijan Bowen",
+   "id": "7QZ7DuR8fdc",
+   "url": "https://www.youtube.com/watch?v=7QZ7DuR8fdc",
+   "titulo": "Your GPU Falls Asleep During Local AI (NVIDIA's Hidden Switch)",
+   "canal": "Review Bites ",
    "pilar": "ia_local",
    "consulta": "local ai",
-   "publicado": "2026-12-05",
-   "publicado_txt": "2d ago",
-   "dias": 2.0,
-   "vistas": 154199,
-   "vistas_dia": 77100,
-   "likes": null,
-   "comentarios": null,
-   "engagement": null,
-   "suscriptores": null,
-   "ratio_vistas_suscriptores": null,
-   "duracion_s": 2646,
-   "cc": false,
-   "relevancia": 1.0,
-   "claves_nicho": [
-    "local",
-    "model",
-    "qwen"
-   ],
-   "temas": [
-    "qwen4"
-   ],
-   "score_viral": 107939.3,
-   "fuente_metadatos": "busqueda_youtube",
-   "tags": [],
-   "extracto": "Thanks to Switch AI for sponsoring this video: https://devtoolsacademy.link/Bijan Timestamps: 00:00 - Intro 01:45 - First Look 02:29 ...",
-   "descripcion": null,
-   "transcripcion": {
-    "disponible": false,
-    "palabras": 0,
-    "archivo": null
-   },
-   "textos_clave": {
-    "fuente": "extracto_busqueda",
-    "gancho_original": "Qwen4 35B Is INSANE – Is THIS the BEST Local AI Model?",
-    "frases_clave": [],
-    "datos_y_cifras": [],
-    "cierre_original": null,
-    "herramientas": [
-     "Qwen4 35B"
-    ],
-    "hashtags": [],
-    "capitulos": []
-   },
-   "adaptacion": {
-    "pilar": "IA y automatización en local sin pagar APIs",
-    "formato_sugerido": "largo",
-    "short_puente": true,
-    "angulo_dev_al_grano": "Qwen4 35B: probado en local, en español, sin humo y a 0 $/mes",
-    "checklist": [
-     "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
-     "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
-     "Bucle abierto cada 90–120 s y cambio visual cada 4–6 s",
-     "Veredicto final propio (¿merece la pena frente a la opción de pago?)",
-     "Añadir términos nuevos a diccionario_fonetico.json o al campo 'fonetica' del episodio"
-    ]
-   }
-  },
-  {
-   "id": "E4OfA1fs22A",
-   "url": "https://www.youtube.com/watch?v=E4OfA1fs22A",
-   "titulo": "Project Local AI: Running Qwen 4 locally as a total beginner",
-   "canal": "Klein Projects",
-   "pilar": "ia_local",
-   "consulta": "run llm locally",
-   "publicado": "2026-12-06",
-   "publicado_txt": "1d ago",
-   "dias": 1.0,
-   "vistas": 73305,
-   "vistas_dia": 73305,
-   "likes": null,
-   "comentarios": null,
-   "engagement": null,
-   "suscriptores": null,
-   "ratio_vistas_suscriptores": null,
-   "duracion_s": 826,
-   "cc": false,
-   "relevancia": 1.0,
-   "claves_nicho": [
-    "local",
-    "locally",
-    "qwen"
-   ],
-   "temas": [
-    "qwen4"
-   ],
-   "score_viral": 102627.0,
-   "fuente_metadatos": "busqueda_youtube",
-   "tags": [],
-   "extracto": "I bought a Mac Studio to run AI locally. No cloud, my data stays on my desk. One day in, I wasn't sure if it was a smart decision or a ...",
-   "descripcion": null,
-   "transcripcion": {
-    "disponible": false,
-    "palabras": 0,
-    "archivo": null
-   },
-   "textos_clave": {
-    "fuente": "extracto_busqueda",
-    "gancho_original": "I bought a Mac Studio to run AI locally.",
-    "frases_clave": [
-     "No cloud, my data stays on my desk."
-    ],
-    "datos_y_cifras": [],
-    "cierre_original": null,
-    "herramientas": [
-     "Qwen 4"
-    ],
-    "hashtags": [],
-    "capitulos": []
-   },
-   "adaptacion": {
-    "pilar": "IA y automatización en local sin pagar APIs",
-    "formato_sugerido": "largo",
-    "short_puente": true,
-    "angulo_dev_al_grano": "Qwen 4: probado en local, en español, sin humo y a 0 $/mes",
-    "checklist": [
-     "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
-     "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
-     "Bucle abierto cada 90–120 s y cambio visual cada 4–6 s",
-     "Veredicto final propio (¿merece la pena frente a la opción de pago?)",
-     "Añadir términos nuevos a diccionario_fonetico.json o al campo 'fonetica' del episodio"
-    ]
-   }
-  },
-  {
-   "id": "OtcBaPBcCJA",
-   "url": "https://www.youtube.com/watch?v=OtcBaPBcCJA",
-   "titulo": "Hermes Agent just had it's biggest update yet",
-   "canal": "Alex Finn",
-   "pilar": "ia_local",
-   "consulta": "local ai agent",
-   "publicado": "2026-12-04",
+   "publicado": "2026-12-25",
    "publicado_txt": "3d ago",
    "dias": 3.0,
-   "vistas": 145013,
-   "vistas_dia": 48338,
+   "vistas": 212952,
+   "vistas_dia": 70984,
    "likes": null,
    "comentarios": null,
    "engagement": null,
    "suscriptores": null,
    "ratio_vistas_suscriptores": null,
-   "duracion_s": 974,
-   "cc": false,
+   "duracion_s": 615,
+   "cc": true,
    "relevancia": 1.0,
    "claves_nicho": [
-    "agent",
-    "deepseek",
-    "local"
+    "llm",
+    "local",
+    "model"
    ],
-   "temas": [],
-   "score_viral": 67672.7,
+   "temas": [
+    "nvidia"
+   ],
+   "score_viral": 99377.6,
    "fuente_metadatos": "busqueda_youtube",
    "tags": [],
-   "extracto": "... Follow my Instagram! http://instagram.com/alexfinnai MASSIVE database of AI agent use cases: https://agentusecases.ai/ Sign ... ... different Hermes agents on there claud which is my anthropic agent DeepSeek which is my local AI agent that's actually running ...",
+   "extracto": "Why is my local LLM slow on an NVIDIA GPU? On Windows the driver can put your graphics card to sleep while the AI model is ...",
    "descripcion": null,
    "transcripcion": {
     "disponible": false,
@@ -326,14 +248,16 @@
    },
    "textos_clave": {
     "fuente": "extracto_busqueda",
-    "gancho_original": "MASSIVE database of AI agent use cases:.",
+    "gancho_original": "Why is my local LLM slow on an NVIDIA GPU?.",
     "frases_clave": [
-     "MASSIVE database of AI agent use cases:.",
-     "different Hermes agents on there claud which is my anthropic agent DeepSeek which is my local AI agent that's actually running."
+     "Why is my local LLM slow on an NVIDIA GPU?.",
+     "On Windows the driver can put your graphics card to sleep while the AI model is."
     ],
     "datos_y_cifras": [],
     "cierre_original": null,
-    "herramientas": [],
+    "herramientas": [
+     "NVIDIA"
+    ],
     "hashtags": [],
     "capitulos": []
    },
@@ -341,7 +265,7 @@
     "pilar": "IA y automatización en local sin pagar APIs",
     "formato_sugerido": "largo",
     "short_puente": true,
-    "angulo_dev_al_grano": "la herramienta del vídeo: probado en local, en español, sin humo y a 0 $/mes",
+    "angulo_dev_al_grano": "NVIDIA: probado en local, en español, sin humo y a 0 $/mes",
     "checklist": [
      "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
      "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
@@ -352,35 +276,35 @@
    }
   },
   {
-   "id": "Qzupb-fqTxU",
-   "url": "https://www.youtube.com/watch?v=Qzupb-fqTxU",
-   "titulo": "I spent hours vibe coding with local Ai to find out who is KING",
-   "canal": "Max Blade",
+   "id": "7bZ2o3K7_Kw",
+   "url": "https://www.youtube.com/watch?v=7bZ2o3K7_Kw",
+   "titulo": "This Made My Ryzen AI Box 3x Faster",
+   "canal": "Lawrence Systems",
    "pilar": "ia_local",
-   "consulta": "local ai",
-   "publicado": "2026-12-05",
-   "publicado_txt": "2d ago",
-   "dias": 2.0,
-   "vistas": 93328,
-   "vistas_dia": 46664,
+   "consulta": "llama.cpp",
+   "publicado": "2026-12-27",
+   "publicado_txt": "1d ago",
+   "dias": 1.0,
+   "vistas": 46475,
+   "vistas_dia": 46475,
    "likes": null,
    "comentarios": null,
    "engagement": null,
    "suscriptores": null,
    "ratio_vistas_suscriptores": null,
-   "duracion_s": 908,
+   "duracion_s": 407,
    "cc": false,
    "relevancia": 1.0,
    "claves_nicho": [
+    "llama",
     "local",
-    "locally",
-    "qwen"
+    "model"
    ],
    "temas": [],
-   "score_viral": 65329.6,
+   "score_viral": 65065.0,
    "fuente_metadatos": "busqueda_youtube",
    "tags": [],
-   "extracto": "Alibaba just dropped Qwen4 35B — it's free, open weights, and you can run it locally on a laptop. A few days ago I spent 100 ...",
+   "extracto": "Same box, same model: over 3x faster at reading prompts & about 1.7x faster at writing answers. After my last local AI video, a lot ... Analogy think of Llama CPP as an adjustable wrench it fits almost any GPU and almost any model which is why so many of us are ...",
    "descripcion": null,
    "transcripcion": {
     "disponible": false,
@@ -389,12 +313,13 @@
    },
    "textos_clave": {
     "fuente": "extracto_busqueda",
-    "gancho_original": "Alibaba just dropped Qwen4 35B — it's free, open weights, and you can run it locally on a laptop.",
+    "gancho_original": "over 3x faster at reading prompts & about 1.7x faster at writing answers.",
     "frases_clave": [
-     "Alibaba just dropped Qwen4 35B — it's free, open weights, and you can run it locally on a laptop."
+     "over 3x faster at reading prompts & about 1.7x faster at writing answers.",
+     "Analogy think of Llama CPP as an adjustable wrench it fits almost any GPU and almost any model which is why so many of us are."
     ],
     "datos_y_cifras": [
-     "Alibaba just dropped Qwen4 35B — it's free, open weights, and you can run it locally on a laptop."
+     "over 3x faster at reading prompts & about 1.7x faster at writing answers."
     ],
     "cierre_original": null,
     "herramientas": [],
@@ -416,34 +341,34 @@
    }
   },
   {
-   "id": "5Gu2EQz-ptg",
-   "url": "https://www.youtube.com/watch?v=5Gu2EQz-ptg",
-   "titulo": "Linus Is Hooked on His Local AI Agent",
-   "canal": "LMGClips",
-   "pilar": "ia_local",
+   "id": "meMyJjp_c1w",
+   "url": "https://www.youtube.com/watch?v=meMyJjp_c1w",
+   "titulo": "The Most Affordable 32GB VRAM GPU for AI? | AMD Radeon AI Pro R9700",
+   "canal": "Venom's Tech",
+   "pilar": "sin_humo",
    "consulta": "run llm locally",
-   "publicado": "2026-12-02",
+   "publicado": "2026-12-23",
    "publicado_txt": "5d ago",
    "dias": 5.0,
-   "vistas": 219412,
-   "vistas_dia": 43882,
+   "vistas": 299452,
+   "vistas_dia": 59890,
    "likes": null,
    "comentarios": null,
    "engagement": null,
    "suscriptores": null,
    "ratio_vistas_suscriptores": null,
-   "duracion_s": 777,
+   "duracion_s": 1402,
    "cc": false,
    "relevancia": 0.67,
    "claves_nicho": [
-    "agent",
-    "local"
+    "gpu",
+    "vram"
    ],
    "temas": [],
-   "score_viral": 46954.2,
+   "score_viral": 64082.7,
    "fuente_metadatos": "busqueda_youtube",
    "tags": [],
-   "extracto": "Thanks to our WAN clips sponsors Dell, dbrand and Razer. You can check them out at the links below: dbrand: ...",
+   "extracto": "#AMD #AMDUnlocked #Ryzen99950X3D2 \nKnow More👇\n\n👉AMD Radeon™ AI PRO R9700 👇\n\nhttps://www.amd.com/en/products/graphics ...",
    "descripcion": null,
    "transcripcion": {
     "disponible": false,
@@ -452,72 +377,86 @@
    },
    "textos_clave": {
     "fuente": "extracto_busqueda",
-    "gancho_original": "Linus Is Hooked on His Local AI Agent",
+    "gancho_original": "Know More👇 👉AMD Radeon™ AI PRO R9700 👇.",
+    "frases_clave": [
+     "Know More👇 👉AMD Radeon™ AI PRO R9700 👇."
+    ],
+    "datos_y_cifras": [],
+    "cierre_original": null,
+    "herramientas": [
+     "Radeon"
+    ],
+    "hashtags": [
+     "AMD",
+     "AMDUnlocked",
+     "Ryzen99950X3D2"
+    ],
+    "capitulos": []
+   },
+   "adaptacion": {
+    "pilar": "Análisis sin humo con pruebas reales",
+    "formato_sugerido": "largo",
+    "short_puente": true,
+    "angulo_dev_al_grano": "Radeon: probado en local, en español, sin humo y a 0 $/mes",
+    "checklist": [
+     "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
+     "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
+     "Bucle abierto cada 90–120 s y cambio visual cada 4–6 s",
+     "Veredicto final propio (¿merece la pena frente a la opción de pago?)",
+     "Añadir términos nuevos a diccionario_fonetico.json o al campo 'fonetica' del episodio"
+    ]
+   }
+  },
+  {
+   "id": "qO9BC97ouU4",
+   "url": "https://www.youtube.com/watch?v=qO9BC97ouU4",
+   "titulo": "Edge0 145B IS INSANE! Beats Opus 4.6 BUT ONLY 29GB & Runs on ONE GPU! (Fully Tested)",
+   "canal": "WorldofAI",
+   "pilar": "sin_humo",
+   "consulta": "run llm locally",
+   "publicado": "2026-12-28",
+   "publicado_txt": "9h ago",
+   "dias": 0.375,
+   "vistas": 25199,
+   "vistas_dia": 50398,
+   "likes": null,
+   "comentarios": null,
+   "engagement": null,
+   "suscriptores": null,
+   "ratio_vistas_suscriptores": null,
+   "duracion_s": 713,
+   "cc": false,
+   "relevancia": 0.67,
+   "claves_nicho": [
+    "gpu",
+    "tested"
+   ],
+   "temas": [
+    "edge0",
+    "opus4"
+   ],
+   "score_viral": 53925.9,
+   "fuente_metadatos": "busqueda_youtube",
+   "tags": [],
+   "extracto": "Explore Edge0-145B on GitHub, get the model weights on Hugging Face, and join the community on Discord. Try Edge0 ...",
+   "descripcion": null,
+   "transcripcion": {
+    "disponible": false,
+    "palabras": 0,
+    "archivo": null
+   },
+   "textos_clave": {
+    "fuente": "extracto_busqueda",
+    "gancho_original": "Edge0 145B IS INSANE! Beats Opus 4.6 BUT ONLY 29GB & Runs on ONE GPU! (Fully Tested)",
     "frases_clave": [],
     "datos_y_cifras": [],
     "cierre_original": null,
-    "herramientas": [],
-    "hashtags": [],
-    "capitulos": []
-   },
-   "adaptacion": {
-    "pilar": "IA y automatización en local sin pagar APIs",
-    "formato_sugerido": "largo",
-    "short_puente": true,
-    "angulo_dev_al_grano": "la herramienta del vídeo: probado en local, en español, sin humo y a 0 $/mes",
-    "checklist": [
-     "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
-     "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
-     "Bucle abierto cada 90–120 s y cambio visual cada 4–6 s",
-     "Veredicto final propio (¿merece la pena frente a la opción de pago?)",
-     "Añadir términos nuevos a diccionario_fonetico.json o al campo 'fonetica' del episodio"
-    ]
-   }
-  },
-  {
-   "id": "n9KCTsRGwjc",
-   "url": "https://www.youtube.com/watch?v=n9KCTsRGwjc",
-   "titulo": "AI LOCAL vs CLAUDE: we tested it BLIND on a 4-graph server",
-   "canal": "Epical-Q",
-   "pilar": "sin_humo",
-   "consulta": "local ai",
-   "publicado": "2026-12-02",
-   "publicado_txt": "5d ago",
-   "dias": 5.0,
-   "vistas": 179067,
-   "vistas_dia": 35813,
-   "likes": null,
-   "comentarios": null,
-   "engagement": null,
-   "suscriptores": null,
-   "ratio_vistas_suscriptores": null,
-   "duracion_s": 1665,
-   "cc": false,
-   "relevancia": 0.67,
-   "claves_nicho": [
-    "tested",
-    "vs"
-   ],
-   "temas": [],
-   "score_viral": 38320.3,
-   "fuente_metadatos": "busqueda_youtube",
-   "tags": [],
-   "extracto": "The Epical-Q Pro Series: https://epical-q.com/pro-series/\n\nYou've asked us a thousand times to talk about AMD graphics cards ...",
-   "descripcion": null,
-   "transcripcion": {
-    "disponible": false,
-    "palabras": 0,
-    "archivo": null
-   },
-   "textos_clave": {
-    "fuente": "extracto_busqueda",
-    "gancho_original": "You've asked us a thousand times to talk about AMD graphics cards.",
-    "frases_clave": [
-     "You've asked us a thousand times to talk about AMD graphics cards."
+    "herramientas": [
+     "Edge0 145B",
+     "Opus 4.6",
+     "Hugging Face",
+     "GitHub"
     ],
-    "datos_y_cifras": [],
-    "cierre_original": null,
-    "herramientas": [],
     "hashtags": [],
     "capitulos": []
    },
@@ -525,7 +464,7 @@
     "pilar": "Análisis sin humo con pruebas reales",
     "formato_sugerido": "largo",
     "short_puente": true,
-    "angulo_dev_al_grano": "la herramienta del vídeo: probado en local, en español, sin humo y a 0 $/mes",
+    "angulo_dev_al_grano": "Edge0 145B, Opus 4.6, Hugging Face, GitHub: probado en local, en español, sin humo y a 0 $/mes",
     "checklist": [
      "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
      "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
@@ -536,34 +475,36 @@
    }
   },
   {
-   "id": "rF50NzSIpik",
-   "url": "https://www.youtube.com/watch?v=rF50NzSIpik",
-   "titulo": "Why the Ghostty Creator Stopped Using Ghostty | Mitchell Hashimoto",
-   "canal": "Julia Rosenberg",
-   "pilar": "cli",
-   "consulta": "terminal tools developers",
-   "publicado": "2026-12-03",
-   "publicado_txt": "4d ago",
-   "dias": 4.0,
-   "vistas": 141157,
-   "vistas_dia": 35289,
+   "id": "cde2yBmQ7aA",
+   "url": "https://www.youtube.com/watch?v=cde2yBmQ7aA",
+   "titulo": "Project Local AI: Splash, Ollama or Hermes? What I Kept.",
+   "canal": "Klein Projects",
+   "pilar": "ia_local",
+   "consulta": "ollama",
+   "publicado": "2026-12-27",
+   "publicado_txt": "1d ago",
+   "dias": 1.0,
+   "vistas": 46367,
+   "vistas_dia": 46367,
    "likes": null,
    "comentarios": null,
    "engagement": null,
    "suscriptores": null,
    "ratio_vistas_suscriptores": null,
-   "duracion_s": 1346,
+   "duracion_s": 843,
    "cc": false,
    "relevancia": 0.67,
    "claves_nicho": [
-    "command line",
-    "terminal"
+    "local",
+    "ollama"
    ],
-   "temas": [],
-   "score_viral": 37759.5,
+   "temas": [
+    "ollama"
+   ],
+   "score_viral": 49612.7,
    "fuente_metadatos": "busqueda_youtube",
    "tags": [],
-   "extracto": "Mitchell Hashimoto built Ghostty, the most favored terminal by developers which continuously showed up in Season 1 of Show Me ... ... like all of Hash Corp was command line tools and Yeah i didn't love to be in the terminal like it it just was Yeah a place and yeah ...",
+   "extracto": "Three weeks ago I called myself a local AI beginner, and a lot of you very kindly told me what I did wrong. To be honest, you were ...",
    "descripcion": null,
    "transcripcion": {
     "disponible": false,
@@ -572,17 +513,79 @@
    },
    "textos_clave": {
     "fuente": "extracto_busqueda",
-    "gancho_original": "Mitchell Hashimoto built Ghostty, the most favored terminal by developers which continuously showed up in Season 1 of Show Me.",
+    "gancho_original": "Three weeks ago I called myself a local AI beginner, and a lot of you very kindly told me what I did wrong.",
     "frases_clave": [
-     "Mitchell Hashimoto built Ghostty, the most favored terminal by developers which continuously showed up in Season 1 of Show Me.",
-     "like all of Hash Corp was command line tools and Yeah i didn't love to be in the terminal like it it just was Yeah a place and yeah."
+     "Three weeks ago I called myself a local AI beginner, and a lot of you very kindly told me what I did wrong."
     ],
     "datos_y_cifras": [],
     "cierre_original": null,
     "herramientas": [
-     "Ghostty",
-     "Mitchell",
-     "Hashimoto"
+     "Ollama"
+    ],
+    "hashtags": [],
+    "capitulos": []
+   },
+   "adaptacion": {
+    "pilar": "IA y automatización en local sin pagar APIs",
+    "formato_sugerido": "largo",
+    "short_puente": true,
+    "angulo_dev_al_grano": "Ollama: probado en local, en español, sin humo y a 0 $/mes",
+    "checklist": [
+     "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
+     "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
+     "Bucle abierto cada 90–120 s y cambio visual cada 4–6 s",
+     "Veredicto final propio (¿merece la pena frente a la opción de pago?)",
+     "Añadir términos nuevos a diccionario_fonetico.json o al campo 'fonetica' del episodio"
+    ]
+   }
+  },
+  {
+   "id": "Z2TFlB1_4ic",
+   "url": "https://www.youtube.com/watch?v=Z2TFlB1_4ic",
+   "titulo": "Zerodha Launched Kite CLI, Zerodha Kite Terminal - How to Use & Install? Step by Step Demo",
+   "canal": "Apna Trader",
+   "pilar": "cli",
+   "consulta": "cli tools",
+   "publicado": "2026-12-23",
+   "publicado_txt": "5d ago",
+   "dias": 5.0,
+   "vistas": 206317,
+   "vistas_dia": 41263,
+   "likes": null,
+   "comentarios": null,
+   "engagement": null,
+   "suscriptores": null,
+   "ratio_vistas_suscriptores": null,
+   "duracion_s": 509,
+   "cc": false,
+   "relevancia": 0.67,
+   "claves_nicho": [
+    "cli",
+    "terminal"
+   ],
+   "temas": [],
+   "score_viral": 44151.8,
+   "fuente_metadatos": "busqueda_youtube",
+   "tags": [],
+   "extracto": "Zerodha Kite CLI kaise use kare? In this video, I have explained Zerodha's new Kite CLI using the web terminal mode with a ...",
+   "descripcion": null,
+   "transcripcion": {
+    "disponible": false,
+    "palabras": 0,
+    "archivo": null
+   },
+   "textos_clave": {
+    "fuente": "extracto_busqueda",
+    "gancho_original": "Zerodha Kite CLI kaise use kare?.",
+    "frases_clave": [
+     "Zerodha Kite CLI kaise use kare?.",
+     "In this video, I have explained Zerodha's new Kite CLI using the web terminal mode with a."
+    ],
+    "datos_y_cifras": [],
+    "cierre_original": null,
+    "herramientas": [
+     "Kite",
+     "Zerodha"
     ],
     "hashtags": [],
     "capitulos": []
@@ -591,7 +594,7 @@
     "pilar": "Herramientas Dev y CLI al grano",
     "formato_sugerido": "largo",
     "short_puente": true,
-    "angulo_dev_al_grano": "Ghostty, Mitchell, Hashimoto: probado en local, en español, sin humo y a 0 $/mes",
+    "angulo_dev_al_grano": "Kite, Zerodha: probado en local, en español, sin humo y a 0 $/mes",
     "checklist": [
      "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
      "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
@@ -602,23 +605,23 @@
    }
   },
   {
-   "id": "1ZySF0P9NT4",
-   "url": "https://www.youtube.com/watch?v=1ZySF0P9NT4",
-   "titulo": "Meet Stacki: Open Source Framer Alternative for Claude",
-   "canal": "Timothy Ricks",
+   "id": "EoWHjt12Tf4",
+   "url": "https://www.youtube.com/watch?v=EoWHjt12Tf4",
+   "titulo": "New Free Meta Human Alternative on Steroids",
+   "canal": "CG Vortex",
    "pilar": "open_source",
    "consulta": "open source alternative to",
-   "publicado": "2026-12-06",
-   "publicado_txt": "1d ago",
-   "dias": 1.0,
-   "vistas": 26665,
-   "vistas_dia": 26665,
+   "publicado": "2026-12-22",
+   "publicado_txt": "6d ago",
+   "dias": 6.0,
+   "vistas": 151020,
+   "vistas_dia": 25170,
    "likes": null,
    "comentarios": null,
    "engagement": null,
    "suscriptores": null,
    "ratio_vistas_suscriptores": null,
-   "duracion_s": 659,
+   "duracion_s": 722,
    "cc": false,
    "relevancia": 1.0,
    "claves_nicho": [
@@ -627,10 +630,10 @@
     "open source"
    ],
    "temas": [],
-   "score_viral": 37331.0,
+   "score_viral": 35238.0,
    "fuente_metadatos": "busqueda_youtube",
    "tags": [],
-   "extracto": "Get Stacki (Free & open source) https://stacki.build/ Join the community https://discord.gg/z2BRMXkbvz Project GitHub ...",
+   "extracto": "Humanoit: https://github.com/azakhary/humanoit/tree/main Thumbnail art: https://www.artstation.com/artwork/nEyYV4 Resources: ... Only a few days ago this open source project showed up on GitHub and it is trying to bring several different character creation ...",
    "descripcion": null,
    "transcripcion": {
     "disponible": false,
@@ -639,15 +642,14 @@
    },
    "textos_clave": {
     "fuente": "extracto_busqueda",
-    "gancho_original": "Get Stacki (Free & open source) Join the community Project GitHub.",
+    "gancho_original": "Only a few days ago this open source project showed up on GitHub and it is trying to bring several different character creation.",
     "frases_clave": [
-     "Get Stacki (Free & open source) Join the community Project GitHub."
+     "Only a few days ago this open source project showed up on GitHub and it is trying to bring several different character creation."
     ],
     "datos_y_cifras": [],
     "cierre_original": null,
     "herramientas": [
-     "GitHub",
-     "Stacki"
+     "GitHub"
     ],
     "hashtags": [],
     "capitulos": []
@@ -656,7 +658,7 @@
     "pilar": "Alternativas Open Source a software de pago",
     "formato_sugerido": "largo",
     "short_puente": true,
-    "angulo_dev_al_grano": "GitHub, Stacki: probado en local, en español, sin humo y a 0 $/mes",
+    "angulo_dev_al_grano": "GitHub: probado en local, en español, sin humo y a 0 $/mes",
     "checklist": [
      "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
      "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
@@ -667,37 +669,37 @@
    }
   },
   {
-   "id": "4NgKHjjNVZ8",
-   "url": "https://www.youtube.com/watch?v=4NgKHjjNVZ8",
-   "titulo": "Never Pay For AI Again? ASUS ProArt P14 with NVIDIA RTX Spark",
-   "canal": "GadgetMatch",
+   "id": "gWXFq8H3C5E",
+   "url": "https://www.youtube.com/watch?v=gWXFq8H3C5E",
+   "titulo": "Qwen 4 35B & Hermes Agent – Has Big Tech Just Lost Control of AI? Local AI Vs Cloud AI Who Will Win?",
+   "canal": "Mark Timberlake",
    "pilar": "ia_local",
-   "consulta": "local ai agent",
-   "publicado": "2026-12-04",
-   "publicado_txt": "3d ago",
-   "dias": 3.0,
-   "vistas": 97326,
-   "vistas_dia": 32442,
+   "consulta": "local ai",
+   "publicado": "2026-12-24",
+   "publicado_txt": "4d ago",
+   "dias": 4.0,
+   "vistas": 98558,
+   "vistas_dia": 24640,
    "likes": null,
    "comentarios": null,
    "engagement": null,
    "suscriptores": null,
    "ratio_vistas_suscriptores": null,
-   "duracion_s": 897,
+   "duracion_s": 1844,
    "cc": false,
-   "relevancia": 0.67,
+   "relevancia": 1.0,
    "claves_nicho": [
     "agent",
-    "local"
+    "local",
+    "qwen"
    ],
    "temas": [
-    "proart",
-    "nvidia"
+    "qwen4"
    ],
-   "score_viral": 34712.9,
+   "score_viral": 34495.3,
    "fuente_metadatos": "busqueda_youtube",
    "tags": [],
-   "extracto": "In this video, I explore local AI on the ASUS ProArt P14 powered by NVIDIA RTX Spark. From using Hermes as an AI agent to plan ... ... AI agent from a group called nose research asus has actually been working with the team behind Hermes to make local AI ...",
+   "extracto": "Has Big Tech just lost control of artificial intelligence? And why do I think Qwen 4 35B, Hermes Agent and Strata have created ...",
    "descripcion": null,
    "transcripcion": {
     "disponible": false,
@@ -706,17 +708,18 @@
    },
    "textos_clave": {
     "fuente": "extracto_busqueda",
-    "gancho_original": "In this video, I explore local AI on the ASUS ProArt P14 powered by NVIDIA RTX Spark.",
+    "gancho_original": "Has Big Tech just lost control of artificial intelligence?.",
     "frases_clave": [
-     "In this video, I explore local AI on the ASUS ProArt P14 powered by NVIDIA RTX Spark."
+     "And why do I think Qwen 4 35B, Hermes Agent and Strata have created."
     ],
-    "datos_y_cifras": [],
+    "datos_y_cifras": [
+     "And why do I think Qwen 4 35B, Hermes Agent and Strata have created."
+    ],
     "cierre_original": null,
     "herramientas": [
-     "ProArt",
-     "NVIDIA",
-     "Spark",
-     "Hermes"
+     "Qwen 4 35B",
+     "Hermes",
+     "Tech"
     ],
     "hashtags": [],
     "capitulos": []
@@ -725,7 +728,7 @@
     "pilar": "IA y automatización en local sin pagar APIs",
     "formato_sugerido": "largo",
     "short_puente": true,
-    "angulo_dev_al_grano": "ProArt, NVIDIA, Spark, Hermes: probado en local, en español, sin humo y a 0 $/mes",
+    "angulo_dev_al_grano": "Qwen 4 35B, Hermes, Tech: probado en local, en español, sin humo y a 0 $/mes",
     "checklist": [
      "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
      "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
@@ -736,34 +739,36 @@
    }
   },
   {
-   "id": "nIXJqlpVrN0",
-   "url": "https://www.youtube.com/watch?v=nIXJqlpVrN0",
-   "titulo": "You Don't Need VRAM For Local AI Anymore",
-   "canal": "Locally",
-   "pilar": "sin_humo",
-   "consulta": "run llm locally",
-   "publicado": "2026-12-04",
-   "publicado_txt": "3d ago",
-   "dias": 3.0,
-   "vistas": 22402,
-   "vistas_dia": 7467,
+   "id": "uavgdLdABY4",
+   "url": "https://www.youtube.com/watch?v=uavgdLdABY4",
+   "titulo": "$0 FREE Alternative to OpenAI Skydive! Windows AI Jarvis 🤯 | Freefall + Antigravity (In Tamil)",
+   "canal": "Prompt Thedal Official",
+   "pilar": "open_source",
+   "consulta": "open source alternative to",
+   "publicado": "2026-12-27",
+   "publicado_txt": "1d ago",
+   "dias": 1.0,
+   "vistas": 29615,
+   "vistas_dia": 29615,
    "likes": null,
    "comentarios": null,
    "engagement": null,
    "suscriptores": null,
    "ratio_vistas_suscriptores": null,
-   "duracion_s": 822,
-   "cc": true,
+   "duracion_s": 1071,
+   "cc": false,
    "relevancia": 0.67,
    "claves_nicho": [
-    "gpu",
-    "vram"
+    "alternative",
+    "free"
    ],
-   "temas": [],
-   "score_viral": 7990.0,
+   "temas": [
+    "openai"
+   ],
+   "score_viral": 31688.1,
    "fuente_metadatos": "busqueda_youtube",
    "tags": [],
-   "extracto": "OpenAI's gpt-oss-120b runs on an 8GB GPU, and a 1T Kimi runs on a 12GB RTX 3060. The record at every VRAM size.",
+   "extracto": "Is OpenAI Skydive too expensive ($100–$500/month)? Don't worry! In this video, we have built the Freefall (walidboulanouar ... Free opensource alternative voice local whisper screen. Local direcept. Windows So freeall Okay. Windows Linux only Macron.",
    "descripcion": null,
    "transcripcion": {
     "disponible": false,
@@ -772,26 +777,30 @@
    },
    "textos_clave": {
     "fuente": "extracto_busqueda",
-    "gancho_original": "OpenAI's gpt-oss-120b runs on an 8GB GPU, and a 1T Kimi runs on a 12GB RTX 3060.",
+    "gancho_original": "Is OpenAI Skydive too expensive ($100–$500/month)?.",
     "frases_clave": [
-     "OpenAI's gpt-oss-120b runs on an 8GB GPU, and a 1T Kimi runs on a 12GB RTX 3060.",
-     "The record at every VRAM size."
+     "Is OpenAI Skydive too expensive ($100–$500/month)?.",
+     "Free opensource alternative voice local whisper screen.",
+     "Windows Linux only Macron."
     ],
     "datos_y_cifras": [
-     "OpenAI's gpt-oss-120b runs on an 8GB GPU, and a 1T Kimi runs on a 12GB RTX 3060."
+     "Is OpenAI Skydive too expensive ($100–$500/month)?."
     ],
     "cierre_original": null,
     "herramientas": [
-     "OpenAI"
+     "OpenAI",
+     "Whisper",
+     "Skydive",
+     "Freefall"
     ],
     "hashtags": [],
     "capitulos": []
    },
    "adaptacion": {
-    "pilar": "Análisis sin humo con pruebas reales",
+    "pilar": "Alternativas Open Source a software de pago",
     "formato_sugerido": "largo",
     "short_puente": true,
-    "angulo_dev_al_grano": "OpenAI: probado en local, en español, sin humo y a 0 $/mes",
+    "angulo_dev_al_grano": "OpenAI, Whisper, Skydive, Freefall: probado en local, en español, sin humo y a 0 $/mes",
     "checklist": [
      "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
      "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
@@ -802,34 +811,34 @@
    }
   },
   {
-   "id": "z0PfYBZ5z-o",
-   "url": "https://www.youtube.com/watch?v=z0PfYBZ5z-o",
-   "titulo": "How to Use Antigravity CLI Better Than 99% of People",
-   "canal": "AI with Surya",
-   "pilar": "cli",
-   "consulta": "cli tools",
-   "publicado": "2026-12-02",
-   "publicado_txt": "5d ago",
-   "dias": 5.0,
-   "vistas": 9734,
-   "vistas_dia": 1947,
+   "id": "2D3Z2L79Wk0",
+   "url": "https://www.youtube.com/watch?v=2D3Z2L79Wk0",
+   "titulo": "We Reverse Engineered Higgsfield, Made it Better and Open-Sourced It (FREE)",
+   "canal": "SimpliGen",
+   "pilar": "open_source",
+   "consulta": "open source alternative to",
+   "publicado": "2026-12-27",
+   "publicado_txt": "18h ago",
+   "dias": 0.75,
+   "vistas": 20393,
+   "vistas_dia": 27191,
    "likes": null,
    "comentarios": null,
    "engagement": null,
    "suscriptores": null,
    "ratio_vistas_suscriptores": null,
-   "duracion_s": 532,
+   "duracion_s": 554,
    "cc": false,
    "relevancia": 0.67,
    "claves_nicho": [
-    "cli",
-    "terminal"
+    "free",
+    "open source"
    ],
    "temas": [],
-   "score_viral": 2083.1,
+   "score_viral": 29094.0,
    "fuente_metadatos": "busqueda_youtube",
    "tags": [],
-   "extracto": "This Antigravity CLI tutorial shows you how to use Google Antigravity right in your terminal, even if the terminal scares you.",
+   "extracto": "We successfully reverse engineered higgsfield, made it the better version and gave it out as open source. It runs free on your own ... ... a picture to life open source on your own GPU inside Simply Genen and everything you'll see in this video runs 100% locally on ...",
    "descripcion": null,
    "transcripcion": {
     "disponible": false,
@@ -838,15 +847,79 @@
    },
    "textos_clave": {
     "fuente": "extracto_busqueda",
-    "gancho_original": "This Antigravity CLI tutorial shows you how to use Google Antigravity right in your terminal, even if the terminal scares you.",
+    "gancho_original": "We successfully reverse engineered higgsfield, made it the better version and gave it out as open source.",
     "frases_clave": [
-     "This Antigravity CLI tutorial shows you how to use Google Antigravity right in your terminal, even if the terminal scares you."
+     "We successfully reverse engineered higgsfield, made it the better version and gave it out as open source.",
+     "It runs free on your own.",
+     "a picture to life open source on your own GPU inside Simply Genen and everything you'll see in this video runs 100% locally on."
+    ],
+    "datos_y_cifras": [
+     "a picture to life open source on your own GPU inside Simply Genen and everything you'll see in this video runs 100% locally on."
+    ],
+    "cierre_original": null,
+    "herramientas": [],
+    "hashtags": [],
+    "capitulos": []
+   },
+   "adaptacion": {
+    "pilar": "Alternativas Open Source a software de pago",
+    "formato_sugerido": "largo",
+    "short_puente": true,
+    "angulo_dev_al_grano": "la herramienta del vídeo: probado en local, en español, sin humo y a 0 $/mes",
+    "checklist": [
+     "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
+     "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
+     "Bucle abierto cada 90–120 s y cambio visual cada 4–6 s",
+     "Veredicto final propio (¿merece la pena frente a la opción de pago?)",
+     "Añadir términos nuevos a diccionario_fonetico.json o al campo 'fonetica' del episodio"
+    ]
+   }
+  },
+  {
+   "id": "u2EwYJrVVq4",
+   "url": "https://www.youtube.com/watch?v=u2EwYJrVVq4",
+   "titulo": "CLI Tools 2027: 10 Upgrades for Your Linux Terminal",
+   "canal": "CodeOps HQ",
+   "pilar": "cli",
+   "consulta": "cli tools",
+   "publicado": "2026-12-26",
+   "publicado_txt": "2d ago",
+   "dias": 2.0,
+   "vistas": 17236,
+   "vistas_dia": 8618,
+   "likes": null,
+   "comentarios": null,
+   "engagement": null,
+   "suscriptores": null,
+   "ratio_vistas_suscriptores": null,
+   "duracion_s": 552,
+   "cc": false,
+   "relevancia": 1.0,
+   "claves_nicho": [
+    "cli",
+    "shell",
+    "terminal"
+   ],
+   "temas": [],
+   "score_viral": 12065.2,
+   "fuente_metadatos": "busqueda_youtube",
+   "tags": [],
+   "extracto": "Build your own grep, Shell, Redis & more: codecrafters.io: https://app.codecrafters.io/join?via=kalidyasin (Partner link: I earn a ...",
+   "descripcion": null,
+   "transcripcion": {
+    "disponible": false,
+    "palabras": 0,
+    "archivo": null
+   },
+   "textos_clave": {
+    "fuente": "extracto_busqueda",
+    "gancho_original": "Build your own grep, Shell, Redis & more:.",
+    "frases_clave": [
+     "Build your own grep, Shell, Redis & more:."
     ],
     "datos_y_cifras": [],
     "cierre_original": null,
-    "herramientas": [
-     "Antigravity"
-    ],
+    "herramientas": [],
     "hashtags": [],
     "capitulos": []
    },
@@ -854,7 +927,7 @@
     "pilar": "Herramientas Dev y CLI al grano",
     "formato_sugerido": "largo",
     "short_puente": true,
-    "angulo_dev_al_grano": "Antigravity: probado en local, en español, sin humo y a 0 $/mes",
+    "angulo_dev_al_grano": "la herramienta del vídeo: probado en local, en español, sin humo y a 0 $/mes",
     "checklist": [
      "Reproducir la prueba en tu máquina (comandos y cifras propias; no copiar números)",
      "Gancho en 0–15 s sin saludo, con el dato más fuerte ya verificado por ti",
