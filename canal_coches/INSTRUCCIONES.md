@@ -50,7 +50,7 @@ Python 3.13 (es lo que pide `bpy` 5.3.1). Chromium + Playwright para las tarjeta
 El modelo del coche (Car Concept, Khronos Group, CC BY 4.0) se descarga solo la primera vez a `~/.cache/maquinas/khronos/`.
 
 ### 4.2 La granja (Nacho Farm)
-`nacho_farm/` es código de NACHO y **no está en el repo**. Pídele a NACHO `nacho-farm.zip` y descomprímelo en la raíz:
+`nacho_farm/` es código de NACHO y **no está en el repo**. Si no la tienes ya, pídele a NACHO `nacho-farm.zip` y descomprímelo en la raíz:
 ```bash
 unzip nacho-farm.zip -d .
 ```
@@ -59,6 +59,23 @@ Tiene que quedar `nacho_farm/granja.py`.
 ### 4.3 GitHub Actions
 La voz (`tts_lineas.yml`) y los planos `bucle` y `actions` (`render_bucle.yml`) se hacen gratis en GitHub Actions.
 Hace falta `gh` con acceso al repositorio. Sin Actions: `--bucles-aqui` (mucho más lento).
+
+### 4.4 Cómo se usa la granja
+- **No hay que lanzarla a mano**: la máquina prepara `produccion/<id>/proyecto.json` y llama sola a
+  `nacho_farm/granja.py hacer proyecto.json --blender-aqui` para los planos `vuelo` y las tarjetas web.
+- `--blender-aqui` = renderiza en esta máquina, **gratis**. La granja también sabe usar GPU de pago (`modal_gpu.py`):
+  **no la uses nunca** sin decirle a NACHO el precio y esperar su «sí».
+- El manual completo de la granja es `nacho_farm/INSTRUCCIONES.md` (de NACHO; léelo, no lo modifiques).
+- Comandos útiles, desde `produccion/<id>/`:
+  ```bash
+  python3 ../../../nacho_farm/granja.py plan proyecto.json
+  ```
+  (cuántas imágenes reales, cuánto tarda y cuánto costaría; no gasta nada)
+  ```bash
+  python3 ../../../nacho_farm/granja.py revisar proyecto.json
+  ```
+  (examen del resultado: parecido entre lo calculado y lo real por plano)
+- Si la granja da un plano por malo, mira la sección 10 (Problemas conocidos).
 
 ## 5. Flujo de trabajo de un vídeo
 1. **Elegir tema** en `canal_coches/ideas.json` o uno nuevo que NACHO apruebe.
