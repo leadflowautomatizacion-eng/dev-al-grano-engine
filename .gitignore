@@ -9,3 +9,10 @@ qa_frames/
 entregas/
 paquetes/
 nichos/
+# Voces clonadas de personas: nunca a git. Solo las inventadas
+.claude/skills/voz-propia/voces/*
+!.claude/skills/voz-propia/voces/narrador/
+!.claude/skills/voz-propia/voces/mateo/
+!.claude/skills/voz-propia/voces/leo/
+!.claude/skills/voz-propia/voces/daniela/
+voz_*/

@@ -115,3 +115,8 @@ Si falla cualquier punto técnico o visual, corrige el código, vuelve a renderi
 - «busca nichos» usa la misma skill (`NICHOS.md`, `nichos.py`): mercado inglés frente a hueco español, dinero estimado, meses hasta monetizar y panel. Salida en `nichos/`.
 - Salida en `paquetes/<id>/` (no se sube a git). Entregar solo con `QA: OK` y tras **mirar** las miniaturas.
 - Sin vidIQ ni API de pago. **Nunca presentar la nota como visitas garantizadas.**
+
+## 12. Voz (skill `voz-propia`)
+- Locución propia y gratuita, sin ElevenLabs en ningún paso, para **cualquier canal**: guion con marcas de emoción → WAV, MP3 y SRT. Seguir `.claude/skills/voz-propia/SKILL.md`.
+- Solo se clonan voces del usuario o con permiso de su dueño. Sus grabaciones no se suben a git.
+- Entregar solo con `QA: OK`. `pipeline.py` sigue con `edge-tts` hasta que se pida cambiarlo.

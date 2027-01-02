@@ -1,0 +1,6 @@
+# Entorno para dar emociones a una voz nueva (Python 3.11). Lo monta «preparar.sh emociones»
+chatterbox-tts==0.1.7
+transformers==5.2.0
+faster-whisper==1.2.1
+num2words==0.5.14
+pyloudnorm==0.2.0

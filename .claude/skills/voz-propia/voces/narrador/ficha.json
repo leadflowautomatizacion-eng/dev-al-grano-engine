@@ -1,0 +1,16 @@
+{
+ "texto": {
+  "normal": "La ciudad amanecía en silencio. Hacia las diez, cinco comerciantes cruzaron la plaza con decisión. ¿Conocían ya la noticia? Parecía difícil, casi imposible.",
+  "triste": "Ya no queda nadie en la casa. Hacía años que no cruzaba esa puerta... y ahora solo hay silencio. Ojalá le hubiera dicho cuánto le quería.",
+  "triste_suave": "Ya no queda nadie en la casa. Hacía años que no cruzaba esa puerta... y ahora solo hay silencio. Ojalá le hubiera dicho cuánto le quería.",
+  "alegre": "¡Lo conseguimos! ¡Cinco años intentándolo y por fin funciona! Es increíble, de verdad, no os hacéis una idea de lo feliz que estoy.",
+  "alegre_suave": "¡Lo conseguimos! ¡Cinco años intentándolo y por fin funciona! Es increíble, de verdad, no os hacéis una idea de lo feliz que estoy.",
+  "enfadado": "¡Es una vergüenza! Nos mintieron a la cara, durante diez años. ¡Y nadie, absolutamente nadie, ha pedido perdón!",
+  "enfadado_suave": "¡Es una vergüenza! Nos mintieron a la cara, durante diez años. ¡Y nadie, absolutamente nadie, ha pedido perdón!",
+  "misterio": "Nadie sabe qué había detrás de aquella puerta. Algunos dicen que se oían voces... A las doce, siempre a las doce, la luz se apagaba.",
+  "misterio_suave": "Nadie sabe qué había detrás de aquella puerta. Algunos dicen que se oían voces... A las doce, siempre a las doce, la luz se apagaba.",
+  "epico": "Mil años de historia. Cien mil hombres a las puertas. Y una sola noche para decidir el destino del mundo.",
+  "epico_suave": "Mil años de historia. Cien mil hombres a las puertas. Y una sola noche para decidir el destino del mundo."
+ },
+ "origen": "Voz inventada por esta máquina con Qwen3-TTS VoiceDesign, sin audio de nadie. Hombre de mediana edad, medio-grave, cálido y claro: documental, historia y ciencia"
+}

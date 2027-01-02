@@ -1,0 +1,4 @@
+// Guion corto de prueba: cifras, siglas, nombres, pausa y cambio de tono.
+En 1453, tras 53 días de asedio, 80.000 hombres rodeaban la ciudad. Dentro quedaban apenas 7.000 defensores. [pausa 1]
+[enfadado] ¡Nadie vino a ayudarles!
+[triste suave] Hoy la muralla mide 5,7 km, y visitarla cuesta 10 €. ¿Cuántos de los que pasan por delante saben lo que ocurrió aquí?

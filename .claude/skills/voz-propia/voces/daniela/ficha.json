@@ -1,0 +1,16 @@
+{
+ "texto": {
+  "normal": "Over the next eleven months, four hundred million dollars disappeared, and every person who asked a question was quietly removed from the room.",
+  "triste": "There is no one left in the house. I had not walked through that door in years... and now there is only silence. I wish I had told her how much I loved her.",
+  "triste_suave": "There is no one left in the house. I had not walked through that door in years... and now there is only silence. I wish I had told her how much I loved her.",
+  "alegre": "We did it! Five years of trying, and it finally works! It's incredible, honestly, you have no idea how happy I am right now.",
+  "alegre_suave": "We did it! Five years of trying, and it finally works! It's incredible, honestly, you have no idea how happy I am right now.",
+  "enfadado": "This is a disgrace! They lied to our faces for ten years. And nobody, absolutely nobody, has ever apologized!",
+  "enfadado_suave": "This is a disgrace! They lied to our faces for ten years. And nobody, absolutely nobody, has ever apologized!",
+  "misterio": "Nobody knows what was behind that door. Some say they heard voices... At midnight, always at midnight, the light went out.",
+  "misterio_suave": "Nobody knows what was behind that door. Some say they heard voices... At midnight, always at midnight, the light went out.",
+  "epico": "A thousand years of history. A hundred thousand men at the gates. And a single night to decide the fate of the world.",
+  "epico_suave": "A thousand years of history. A hundred thousand men at the gates. And a single night to decide the fate of the world."
+ },
+ "origen": "Voz inventada por esta máquina con Qwen3-TTS VoiceDesign, sin audio de nadie. Mujer de 30 años, inglés americano, fría y seria: investigación"
+}

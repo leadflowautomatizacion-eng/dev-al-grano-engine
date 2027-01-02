@@ -1,0 +1,9 @@
+# Entorno de la voz (Python 3.11). Lo monta preparar.sh
+qwen-tts==0.1.1
+transformers==4.57.3
+faster-whisper==1.2.1
+num2words==0.5.14
+pyloudnorm==0.2.0
+librosa==0.11.0
+soundfile
+scipy
