@@ -1,0 +1,38 @@
+[
+ {
+  "id": "e1",
+  "voz": "es-ES-AlvaroNeural",
+  "rate": "+6%",
+  "texto": "¿Pones la N en cada semáforo con tu coche automático? Mira lo que pasa por dentro."
+ },
+ {
+  "id": "e2",
+  "voz": "es-ES-AlvaroNeural",
+  "rate": "+6%",
+  "texto": "Con la D puesta y el pie en el freno, el motor sigue girando, pero las ruedas no."
+ },
+ {
+  "id": "e3",
+  "voz": "es-ES-AlvaroNeural",
+  "rate": "+6%",
+  "texto": "Entre las dos hay aceite. Resbala, y por eso el motor no se cala aunque el coche esté parado."
+ },
+ {
+  "id": "e4",
+  "voz": "es-ES-AlvaroNeural",
+  "rate": "+6%",
+  "texto": "Si pasas a N, se sueltan los embragues de dentro de la caja. Y al volver a D, se tienen que apretar otra vez."
+ },
+ {
+  "id": "e5",
+  "voz": "es-ES-AlvaroNeural",
+  "rate": "+6%",
+  "texto": "Según el RACE, poner la N en un semáforo corto no supone un ahorro significativo de combustible. Y por sí solo, tampoco suele provocar una avería."
+ },
+ {
+  "id": "e6",
+  "voz": "es-ES-AlvaroNeural",
+  "rate": "+6%",
+  "texto": "Así que en un semáforo normal: D y pie en el freno. La N, solo si hay un motivo. Y si tu manual dice otra cosa, manda el manual."
+ }
+]
