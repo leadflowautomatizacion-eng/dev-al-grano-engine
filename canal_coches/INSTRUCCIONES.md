@@ -62,7 +62,7 @@ Hace falta `gh` con acceso al repositorio. Sin Actions: `--bucles-aqui` (mucho m
 
 ### 4.4 Cómo se usa la granja
 - **No hay que lanzarla a mano**: la máquina prepara `produccion/<id>/proyecto.json` y llama sola a
-  `nacho_farm/granja.py hacer proyecto.json --blender-aqui` para los planos `vuelo` y las tarjetas web.
+  `nacho_farm/granja.py hacer proyecto.json --blender-aqui` para las tarjetas web (los planos 3D se renderizan en GitHub Actions, gratis y en paralelo).
 - `--blender-aqui` = renderiza en esta máquina, **gratis**. La granja también sabe usar GPU de pago (`modal_gpu.py`):
   **no la uses nunca** sin decirle a NACHO el precio y esperar su «sí».
 - El manual completo de la granja es `nacho_farm/INSTRUCCIONES.md` (de NACHO; léelo, no lo modifiques).

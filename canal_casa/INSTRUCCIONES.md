@@ -53,15 +53,15 @@ Python 3.13 (es lo que pide `bpy` 5.3.1). Chromium + Playwright para las tarjeta
 ```bash
 unzip nacho-farm.zip -d .
 ```
-Tiene que quedar `nacho_farm/granja.py`. Sin ella no salen los planos de tipo `vuelo` ni las tarjetas.
+Tiene que quedar `nacho_farm/granja.py`. Sin ella no salen las tarjetas.
 
 ### 4.3 GitHub Actions
-La voz (`tts_lineas.yml`) y los planos en bucle (`render_bucle.yml`) se hacen gratis en GitHub Actions.
+La voz (`tts_lineas.yml`) y todos los planos 3D (`render_bucle.yml`, tipos `actions` y `bucle`) se hacen gratis en GitHub Actions, hasta 20 máquinas a la vez.
 Hace falta `gh` con acceso al repositorio. Sin Actions: `--bucles-aqui` (mucho más lento).
 
 ### 4.4 Cómo se usa la granja
 - **No hay que lanzarla a mano**: la máquina prepara `produccion/<id>/proyecto.json` y llama sola a
-  `nacho_farm/granja.py hacer proyecto.json --blender-aqui` para los planos `vuelo` y las tarjetas web.
+  `nacho_farm/granja.py hacer proyecto.json --blender-aqui` para las tarjetas web (los planos 3D se renderizan en GitHub Actions, gratis y en paralelo).
 - `--blender-aqui` = renderiza en esta máquina, **gratis**. La granja también sabe usar GPU de pago (`modal_gpu.py`):
   **no la uses nunca** sin decirle a NACHO el precio y esperar su «sí».
 - El manual completo de la granja es `nacho_farm/INSTRUCCIONES.md` (de NACHO; léelo, no lo modifiques).
@@ -144,6 +144,6 @@ En `qa_hoja.png` y, si hace falta, en fotogramas del `.mp4`:
 - Normativa: `canal_casa/datos/normativa.json` (verificar en el BOE).
 
 ## 10. Problemas conocidos
-- La granja puede fallar su QA en planos `vuelo` con mucho desenfoque o brillos fuertes. Arreglo: bajar `"cada"` en el visual (p. ej. `cada: 20`) o pasarlo a tipo `actions`.
+- Todos los planos 3D son tipo `actions` (render completo en Actions) o `bucle`. El tipo `vuelo` (granja en local) sigue existiendo pero es mucho más lento: no lo uses salvo que Actions no esté disponible.
 - La granja guarda los trozos en `produccion/<id>/produccion/`. Si cambias una escena, borra la carpeta de ese plano para que se renderice de nuevo.
 - Si el render se corta a mitad, relanza el mismo comando: aprovecha lo ya hecho.
