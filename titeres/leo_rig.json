@@ -233,7 +233,8 @@
    832
   ],
   "dentro": 55,
-  "solape": 26
+  "solape": 26,
+  "mano": "abierta_izq_baja"
  },
  "antebrazo_der": {
   "reg": [
@@ -251,7 +252,8 @@
    1088
   ],
   "dentro": 55,
-  "solape": 26
+  "solape": 26,
+  "mano": "abierta_der_baja"
  },
  "manos": {
   "abierta_izq_baja": {
@@ -366,5 +368,14 @@
    "dir": 0,
    "s": 0.85
   }
- }
+ },
+ "bocas": [
+  "cerrada",
+  "O",
+  "E",
+  "A",
+  "sonrisa",
+  "triste"
+ ],
+ "nombre": "Leo"
 }
