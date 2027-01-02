@@ -38,8 +38,10 @@ class Titere:
         fa = R["antebrazo_" + lado]
         (ex, ey), (wx, wy) = fa["codo"], fa["muneca"]
         L = math.hypot(wx - ex, wy - ey)
-        self.h.pieza(c, fa["reg"], (ex, ey), codo[0], codo[1], ang - 90)
-        mx = codo[0] + L * math.cos(math.radians(ang)); my = codo[1] + L * math.sin(math.radians(ang))
+        self.h.pieza(c, fa["reg"], (ex, ey - fa.get("dentro", 0)), codo[0], codo[1], ang - 90)
+        L += fa.get("dentro", 0)
+        L2 = L - fa.get("solape", 22)
+        mx = codo[0] + L2 * math.cos(math.radians(ang)); my = codo[1] + L2 * math.sin(math.radians(ang))
         m = R["manos"][mano]
         self.h.pieza(c, m["reg"], m["muneca"], mx, my, ang - m["dir"], s=m.get("s", 1))
 
@@ -62,10 +64,10 @@ class Titere:
         H = R["cabeza"]; hx, hy = H["piv"]
         c.save()
         c.translate(nx + st.get("cabeza_dx", 0), ny - 14 * resp + st.get("cabeza_dy", 0))
-        c.rotate(st.get("cabeza_rot", 0))
+        c.rotate(max(-2.5, min(2.5, st.get("cabeza_rot", 0))))
         c.translate(-hx, -hy)
         self.h.pieza(c, H["reg"], (hx, hy), hx, hy)
-        giro = st.get("giro", 0) * 14                          # pseudo-giro: la cara se desplaza
+        giro = 0  # sin pseudo-giro: deformaba la cara                          # pseudo-giro: la cara se desplaza
         F = R["cara"]; fs = F["esc"]
         for k in ("cicatriz",):
             if k in R: self.h.pieza(c, R[k]["reg"], self._c(k)[1], R[k]["pos"][0] + giro * .8, R[k]["pos"][1], s=R[k]["s"])
