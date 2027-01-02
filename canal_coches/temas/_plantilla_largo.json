@@ -20,7 +20,7 @@
  "escenas": [
   {
    "id": "gancho",
-   "visual": "palanca",
+   "visual": "intro_coche",
    "texto": "[0-15 s. La duda del espectador en una frase y una promesa: «Mira lo que pasa por dentro»]",
    "titulo": "[2-4 PALABRAS]",
    "miniatura": true
