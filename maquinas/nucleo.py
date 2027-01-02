@@ -6,7 +6,8 @@ etiquetas que siguen a las piezas, títulos, efectos, música propia, -14 LUFS) 
 
 Cada canal define un dict CANAL:
   raiz:       carpeta del canal
-  visuales:   {visual: {"archivo": "escenas/x.py", "plano": "nombre", "tipo": "vuelo"|"bucle"|"todo"|"web", "bucle": frames}}
+  visuales:   {visual: {"archivo": "escenas/x.py", "plano": "nombre", "tipo": "vuelo"|"bucle"|"actions"|"todo"|"web", "bucle": frames}}
+              vuelo = granja aquí (solo cámara); bucle = una vuelta en Actions y se repite; actions = plano entero en Actions
   color:      color de acento (palabra dicha en los subtítulos, etiquetas)
   ambiente:   "interior" | "taller" | "calle"
   musica:     {"tono": "re", "tempo": 84, "animo": "intriga"|"tecnico"|"calido"}
@@ -126,6 +127,13 @@ def planificar(t: dict, d: Path, canal: dict) -> dict:
             tiempos[v["plano"]] = v.get("bucle", 60)
             esc.append({"id": e["id"], "motor": "video", "archivo": f"bucles/{e['id']}.mp4", "segundos": n / FPS,
                         "_bucle": {"escena": str(arch), "plano": v["plano"], "frames": v.get("bucle", 60)}})
+        elif tipo == "actions":                                           # plano entero renderizado en Actions, sin atajos
+            tiempos[v["plano"]] = n
+            ini = por_archivo.get(str(arch), 0) + 1
+            por_archivo[str(arch)] = ini + n - 1
+            tiempos[v["plano"] + "_inicio"] = ini
+            esc.append({"id": e["id"], "motor": "video", "archivo": f"bucles/{e['id']}.mp4", "segundos": n / FPS,
+                        "_bucle": {"escena": str(arch), "plano": v["plano"], "frames": n, "desde": ini}})
         else:
             esc.append({"id": e["id"], "motor": "web", "archivo": rel_base, "segundos": n / FPS, "datos": e.get("datos", {})})
         linea.append({"id": e["id"], "t0": t0, "t1": t0 + n / FPS, "voz": t0 + .12, "sub": e.get("sub", e["texto"]),
@@ -146,11 +154,12 @@ def planificar(t: dict, d: Path, canal: dict) -> dict:
 RENDER_BUCLE = r'''
 import sys, os, runpy, bpy
 escena, plano, frames, salida = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4]
+d0 = int(sys.argv[5]) if len(sys.argv) > 5 else 1
 os.environ["PLANO"] = plano
 runpy.run_path(escena, run_name="escena")
 S = bpy.context.scene
 S.render.image_settings.file_format = "PNG"
-for f in range(1, frames + 1):
+for f in range(d0, d0 + frames):
     d = os.path.join(salida, f"{f:05d}.png")
     if os.path.exists(d):
         continue
@@ -161,13 +170,14 @@ for f in range(1, frames + 1):
 '''
 
 
-def _bucle_en_actions(escena: Path, plano: str, frames: int, carpeta: Path, por_trabajo=4):
+def _bucle_en_actions(escena: Path, plano: str, frames: int, carpeta: Path, por_trabajo=4, desde=1, tiempos="{}"):
     """Lanza el workflow render_bucle.yml (muchas máquinas gratis en paralelo) y baja los fotogramas a `carpeta`."""
     api = f"repos/{GH_REPO}/actions/workflows/render_bucle.yml"
     etiqueta = f"{int(time.time())}"
     rel = escena.relative_to(REPO).as_posix()
     sh("gh", "api", "-X", "POST", f"{api}/dispatches", "-f", "ref=main", "-f", f"inputs[escena]={rel}", "-f", f"inputs[plano]={plano}",
-       "-f", f"inputs[frames]={frames}", "-f", f"inputs[por_trabajo]={por_trabajo}", "-f", f"inputs[etiqueta]={etiqueta}")
+       "-f", f"inputs[frames]={frames}", "-f", f"inputs[por_trabajo]={por_trabajo}", "-f", f"inputs[etiqueta]={etiqueta}",
+       "-f", f"inputs[desde]={desde}", "-f", f"inputs[tiempos]={tiempos}")
     return etiqueta
 
 
@@ -223,10 +233,11 @@ def bucles(d: Path, plan: dict, donde="actions"):
         if len(list(carpeta.glob("*.png"))) >= b["frames"]:
             continue
         if donde == "actions":
-            pedidos[_bucle_en_actions(Path(b["escena"]), b["plano"], b["frames"], carpeta)] = (b["plano"], carpeta)
+            pedidos[_bucle_en_actions(Path(b["escena"]), b["plano"], b["frames"], carpeta, desde=b.get("desde", 1),
+                                      tiempos=(d / "tiempos.json").read_text())] = (b["plano"], carpeta)
             time.sleep(3)
         else:
-            r = subprocess.run([sys.executable, str(sc), b["escena"], b["plano"], str(b["frames"]), str(carpeta)], env=env)
+            r = subprocess.run([sys.executable, str(sc), b["escena"], b["plano"], str(b["frames"]), str(carpeta), str(b.get("desde", 1))], env=env)
             if r.returncode:
                 raise SystemExit(f"bucle {b['plano']}: Blender falló")
     if pedidos:
@@ -235,7 +246,8 @@ def bucles(d: Path, plan: dict, donde="actions"):
         b = x["_bucle"]
         carpeta = d / "bucles" / b["plano"]
         clip = d / "bucles" / f"{x['id']}.mp4"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-framerate", str(FPS), "-i", str(carpeta / "%05d.png"),
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-framerate", str(FPS), "-start_number", str(b.get("desde", 1)),
+                        "-i", str(carpeta / "%05d.png"),
                         "-t", f"{x['segundos'] + .2:.3f}", "-c:v", "libx264", "-crf", "12", "-pix_fmt", "yuv420p", str(clip)], check=True)
 
 
@@ -501,7 +513,7 @@ def montar(t: dict, d: Path, plan: dict, canal: dict) -> Path:
     anclas = json.loads((d / "anclas.json").read_text()) if (d / "anclas.json").exists() else {}
     tiempos = json.loads((d / "tiempos.json").read_text())
     for l in linea:
-        if l["tipo"] in ("vuelo", "todo") and l.get("plano"):
+        if l["tipo"] in ("vuelo", "todo", "actions") and l.get("plano"):
             l["_ancla_ini"] = 0                       # las anclas de cada plano se guardan desde su primer fotograma
     audio = mezclar(d, plan, canal)
     rot = Rotulos(canal)

@@ -12,6 +12,8 @@ on:
       frames: {description: "fotogramas del bucle", required: true, default: "60", type: string}
       por_trabajo: {description: "fotogramas por máquina", required: true, default: "4", type: string}
       etiqueta: {description: "identificador de la petición", required: false, default: "", type: string}
+      desde: {description: "primer fotograma (planos enteros, no bucles)", required: false, default: "1", type: string}
+      tiempos: {description: "tiempos.json de la producción (fotogramas por plano)", required: false, default: "{}", type: string}
 
 jobs:
   plan:
@@ -20,7 +22,7 @@ jobs:
       trozos: ${{ steps.p.outputs.trozos }}
     steps:
       - id: p
-        run: python3 -c "import json;n=int('${{ inputs.frames }}');k=int('${{ inputs.por_trabajo }}');print('trozos='+json.dumps([[a,min(n,a+k-1)] for a in range(1,n+1,k)]))" >> "$GITHUB_OUTPUT"
+        run: python3 -c "import json;n=int('${{ inputs.frames }}');k=int('${{ inputs.por_trabajo }}');d=int('${{ inputs.desde }}');print('trozos='+json.dumps([[a,min(d+n-1,a+k-1)] for a in range(d,d+n,k)]))" >> "$GITHUB_OUTPUT"
   render:
     needs: plan
     runs-on: ubuntu-latest
@@ -42,8 +44,11 @@ jobs:
       - name: Render
         env:
           PLANO: ${{ inputs.plano }}
+          TIEMPOS_JSON: ${{ inputs.tiempos }}
+          CASA_TIEMPOS: ${{ github.workspace }}/tiempos.json
         run: |
           mkdir -p out
+          printf '%s' "$TIEMPOS_JSON" > tiempos.json
           python - <<'PY'
           import os, runpy, bpy
           a, b = ${{ matrix.trozo[0] }}, ${{ matrix.trozo[1] }}

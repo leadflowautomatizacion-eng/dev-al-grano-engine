@@ -14,7 +14,7 @@ CANAL = {
     "musica": {"tono": "mi", "tempo": 96, "animo": "tecnico"},
     "visuales": {
         "grafica": {"archivo": "../maquinas/web/grafica.html", "tipo": "web"},
-        "palanca": {"archivo": "escenas/palanca.py", "plano": "palanca", "tipo": "vuelo"},
+        "palanca": {"archivo": "escenas/palanca.py", "plano": "palanca", "tipo": "actions"},
         "conv_general": {"archivo": "escenas/convertidor.py", "plano": "conv_general", "tipo": "bucle", "bucle": 60},
         "conv_aceite": {"archivo": "escenas/convertidor.py", "plano": "conv_aceite", "tipo": "bucle", "bucle": 60},
         "embragues": {"archivo": "escenas/embragues.py", "plano": "embragues", "tipo": "bucle", "bucle": 60},
