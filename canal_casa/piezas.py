@@ -4,7 +4,17 @@ Unidades en metros. Todo determinista (semillas fijas)."""
 import math
 import random
 
+import sys
+from pathlib import Path
+
 import bpy
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "maquinas"))
+try:
+    import recursos                       # texturas, cielos y muebles CC0 de Poly Haven (si no hay red, se usa lo de código)
+except Exception:  # noqa: BLE001
+    recursos = None
+REALISTA = True                           # False = solo materiales de código (más rápido, sin descargas)
 
 S = None
 
@@ -62,9 +72,14 @@ def mat(nombre, color, rug=.8, emite=0.0, metal=0.0, ruido=.25, escala_ruido=6):
 
 
 def mat_ladrillo(nombre="ladrillo", c1="#9a4a2c", c2="#b8643c", mortero="#cdbfa8", escala=4.2):
-    """ladrillo visto con llaga: textura Brick sobre (x+y, z) para que valga en cualquier fachada"""
+    """ladrillo visto con llaga: textura real (Poly Haven) o, sin red, textura Brick sobre (x+y, z)"""
     if nombre in _M:
         return _M[nombre]
+    if REALISTA and recursos and nombre == "ladrillo":
+        m = recursos.mat_pbr("ladrillo_pbr", "ladrillo_visto", escala=1.0, tinte="#f0c8b0")
+        if m:
+            _M[nombre] = m
+            return m
     m = bpy.data.materials.new(nombre)
     m.use_nodes = True
     nt = m.node_tree
@@ -126,6 +141,9 @@ def atardecer(fuerza_sol=3.2, elev=14, azim=-38, cielo=.9):
     sol.data.color = (1.0, .78, .55)
     sol.rotation_euler = (math.radians(90 - elev), 0, math.radians(azim))
     S.collection.objects.link(sol)
+    if REALISTA and recursos and recursos.cielo("cielo_atardecer", fuerza=cielo * .55, giro=azim + 180):
+        sol.data.energy = fuerza_sol * 1.05
+        return sol
     w = bpy.data.worlds.new("cielo")
     S.world = w
     w.use_nodes = True
@@ -242,6 +260,9 @@ def bloque_70(x0=0.0, y0=0.0, plantas=7, ancho=16.0, fondo=12.0, alto_planta=2.8
 def calle(x0=-60, x1=80, y_acera=0.0):
     asf = mat("asfalto", "#3b3c3f", rug=.95, ruido=.35, escala_ruido=30)
     acera = mat("acera", "#a39c90", ruido=.3, escala_ruido=14)
+    if REALISTA and recursos:
+        asf = recursos.mat_pbr("asfalto_pbr", "asfalto", escala=3.0) or asf
+        acera = recursos.mat_pbr("acera_pbr", "acera", escala=1.6, tinte="#e8e2d8") or acera
     bord = mat("bordillo", "#c8c2b6")
     caja(x0, y_acera - 14, -.2, x1, y_acera - 3.5, 0, asf, "asfalto")
     caja(x0, y_acera - 3.5, -.2, x1, y_acera + 30, .14, acera, "acera")
@@ -291,8 +312,13 @@ def salones(x_tab, y0, y1, z, alto, ancho=4.2):
     for lado, col_sofa, col_tv in ((-1, "#7b4b3a", "#8fd0ff"), (1, "#3f566b", "#ffd3a0")):
         s = mat("sofa" + col_sofa, col_sofa, ruido=.2)
         sx = x_tab + lado * (ancho - 1.0)
-        caja(sx - .45, y0 + 1.2, z, sx + .45, y0 + 3.4, z + .45, s, "sofa")
-        caja(sx + lado * .3 - .15, y0 + 1.2, z, sx + lado * .3 + .15, y0 + 3.4, z + .9, s, "respaldo")
+        real = REALISTA and recursos and recursos.modelo("Sofa_01" if lado < 0 else "sofa_02", (sx, y0 + 2.3, z), giro=90 if lado < 0 else -90, alto=.82)
+        if not real:
+            caja(sx - .45, y0 + 1.2, z, sx + .45, y0 + 3.4, z + .45, s, "sofa")
+            caja(sx + lado * .3 - .15, y0 + 1.2, z, sx + lado * .3 + .15, y0 + 3.4, z + .9, s, "respaldo")
+        if REALISTA and recursos:
+            recursos.modelo("potted_plant_01", (x_tab + lado * (ancho - .45), y0 + .6, z), alto=.9)
+            recursos.modelo("modern_coffee_table_01", (x_tab + lado * (ancho - 2.0), y0 + 2.3, z), giro=90, alto=.42)
         tx = x_tab + lado * .35                                  # la tele, pegada al tabique
         caja(tx - .04, y0 + 1.6, z + .9, tx + .04, y0 + 2.9, z + 1.65, mat("marco_tv", "#111111", ruido=0), "tv")
         caja(tx - lado * .045 - .005, y0 + 1.65, z + .94, tx - lado * .045 + .005, y0 + 2.85, z + 1.61,

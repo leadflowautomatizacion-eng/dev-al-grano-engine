@@ -1,0 +1,146 @@
+{
+ "_como_usarla": "Copia este archivo a temas/<id>.json, cambia cada [texto] por el tuyo y pasa  python maquinas/revisar_guion.py  antes de renderizar. Repite bloques hasta llegar a 8-10 min (unas 1.300-1.500 palabras). Un bucle abierto cada 90-120 s. Cada cifra, con su fuente en 'fuentes' y dicha en voz.",
+ "id": "[id_sin_espacios]",
+ "formato": "largo",
+ "titulo": "[Título: la duda del espectador, 50-60 caracteres]",
+ "descripcion": "[2-3 frases]",
+ "voz": "es-ES-AlvaroNeural",
+ "rate": "+6%",
+ "miniatura": {
+  "texto": "[LÍNEA 1|LÍNEA 2|LÍNEA 3]",
+  "resalta": 0,
+  "sello": "[SELLO]"
+ },
+ "fuentes": [
+  "[Organismo, título, fecha. dominio/ruta]"
+ ],
+ "etiquetas_yt": [
+  "[5-8 etiquetas]"
+ ],
+ "escenas": [
+  {
+   "id": "gancho",
+   "visual": "palanca",
+   "texto": "[0-15 s. La duda del espectador en una frase y una promesa: «Mira lo que pasa por dentro»]",
+   "titulo": "[2-4 PALABRAS]",
+   "miniatura": true
+  },
+  {
+   "id": "promesa",
+   "visual": "conv_general",
+   "texto": "[Qué va a saber al final del vídeo y por qué le importa: dinero, seguridad, averías]",
+   "capitulo": "La duda"
+  },
+  {
+   "id": "contexto1",
+   "visual": "conv_general",
+   "texto": "[Cómo funciona la pieza, parte 1. Una idea por escena, 6-12 s de voz]"
+  },
+  {
+   "id": "contexto2",
+   "visual": "embragues",
+   "texto": "[Parte 2, con etiquetas sobre las piezas]",
+   "etiquetas": [
+    {
+     "ancla": "[plano:pieza]",
+     "texto": "[nombre]",
+     "desde": 0.5
+    }
+   ]
+  },
+  {
+   "id": "bucle1",
+   "visual": "embragues",
+   "texto": "[Bucle abierto: «Pero hay un detalle que casi nadie sabe, y te lo enseño en un minuto»]",
+   "bucle_abierto": true
+  },
+  {
+   "id": "bloque1_0",
+   "visual": "motor_general",
+   "texto": "[Bloque 1: la opción A, qué pasa por dentro]",
+   "capitulo": "[Opción A]"
+  },
+  {
+   "id": "bloque1_1",
+   "visual": "freno_frio",
+   "texto": "[Bloque 1: la opción A, qué pasa por dentro]"
+  },
+  {
+   "id": "bloque1_2",
+   "visual": "ev_general",
+   "texto": "[Bloque 1: la opción A, qué pasa por dentro]"
+  },
+  {
+   "id": "dato1",
+   "visual": "grafica",
+   "texto": "[Cifra real con su fuente, dicha en voz: «Según [fuente], ...»]",
+   "datos": {
+    "titulo": "[Título de la gráfica]",
+    "tipo": "linea",
+    "fuente": "[RACE / DGT / IDAE / manual del fabricante, fecha]",
+    "acento": "#ff5a4f"
+   }
+  },
+  {
+   "id": "bucle2",
+   "visual": "motor_general",
+   "texto": "[Bucle abierto 2: adelanta el veredicto sin darlo]",
+   "bucle_abierto": true
+  },
+  {
+   "id": "bloque2_0",
+   "visual": "conv_general",
+   "texto": "[Bloque 2: la opción B, qué cambia por dentro]",
+   "capitulo": "[Opción B]"
+  },
+  {
+   "id": "bloque2_1",
+   "visual": "embragues",
+   "texto": "[Bloque 2: la opción B, qué cambia por dentro]"
+  },
+  {
+   "id": "bloque2_2",
+   "visual": "motor_general",
+   "texto": "[Bloque 2: la opción B, qué cambia por dentro]"
+  },
+  {
+   "id": "mito",
+   "visual": "palanca",
+   "texto": "[El mito más repetido y por qué no es así, con la fuente]",
+   "capitulo": "El mito"
+  },
+  {
+   "id": "bucle3",
+   "visual": "embragues",
+   "texto": "[Bucle abierto 3: «Y ahora, lo que de verdad te conviene»]",
+   "bucle_abierto": true
+  },
+  {
+   "id": "veredicto",
+   "visual": "tarjeta",
+   "texto": "[Veredicto claro en una frase y qué hacer mañana]",
+   "veredicto": true,
+   "capitulo": "Veredicto",
+   "datos": {
+    "titulo": "[Veredicto]",
+    "lineas": [
+     {
+      "icono": "si",
+      "texto": "[haz esto]"
+     },
+     {
+      "icono": "no",
+      "texto": "[evita esto]"
+     }
+    ],
+    "fuente": "[RACE / DGT / IDAE / manual del fabricante, fecha]",
+    "acento": "#ff5a4f"
+   }
+  },
+  {
+   "id": "puente",
+   "visual": "palanca",
+   "texto": "[Puente al siguiente vídeo del canal: una pregunta relacionada que responde otro vídeo]"
+  }
+ ]
+}

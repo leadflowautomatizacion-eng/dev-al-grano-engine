@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}
+body{width:100vw;height:100vh;overflow:hidden;background:radial-gradient(110% 90% at 25% 15%,#18202c 0%,#0b1017 60%,#06080c 100%);color:#f4f6f8;font-family:Montserrat,Inter,"DejaVu Sans",Arial,sans-serif}
+#tit{position:absolute;left:7vw;top:8vh;font-weight:900;font-size:4.2vw}
+#valor{position:absolute;right:7vw;top:7vh;font-weight:900;font-size:6vw;color:var(--a);text-align:right}
+#f{position:absolute;right:6vw;bottom:5.5vh;font-size:1.25vw;color:#aeb7c4;max-width:70vw;text-align:right}
+svg{position:absolute;left:7vw;top:24vh;width:86vw;height:60vh;overflow:visible}
+text{font-family:inherit;fill:#c9d1dc;font-size:22px}
+</style><div id="tit"></div><div id="valor"></div><svg id="g" viewBox="0 0 1650 650"></svg><div id="f"></div><script>
+// Gráfica determinista: la línea (o las barras) crece con el tiempo t; el valor grande cuenta hasta el último dato.
+const e=x=>{x=Math.max(0,Math.min(1,x));return 1-(1-x)**3};
+let P=null;const F=(v,d)=>v.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
+function prep(x){const W=1650,H=650,y=x.y,n=y.length;let lo=Math.min(...y),hi=Math.max(...y);const pad=(hi-lo)*.12||1;lo=x.cero?0:lo-pad;hi+=pad;
+ const X=x.tipo==='barras'?(i=>60+(i+.5)*(W-120)/n):(i=>60+i*(W-120)/Math.max(1,n-1)),Y=v=>H-40-(v-lo)/(hi-lo)*(H-80);
+ let s='';for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4;s+=`<line x1="60" x2="${W-60}" y1="${Y(v)}" y2="${Y(v)}" stroke="#ffffff14"/><text x="0" y="${Y(v)+7}">${F(v,x.decimales??1)}</text>`}
+ const et=x.tipo==='barras'?[...Array(n).keys()]:[0,Math.floor(n/2),n-1];et.forEach(i=>s+=`<text x="${X(i)}" y="${H+10}" text-anchor="middle" style="font-size:${x.tipo==='barras'?26:22}px">${x.tipo==='barras'?x.x[i]:(x.x[i]||'').slice(0,7)}</text>`);
+ if(x.tipo==='barras'){y.forEach((v,i)=>s+=`<rect class="b" data-i="${i}" x="${X(i)-Math.min(40,(W-120)/n*.35)}" width="${Math.min(80,(W-120)/n*.7)}" y="${Y(v)}" height="${H-40-Y(v)}" fill="var(--a)" rx="6"/>`);
+  y.forEach((v,i)=>s+=`<text class="bv" data-i="${i}" x="${X(i)}" y="${Y(v)-14}" text-anchor="middle" style="font-size:26px;font-weight:700;fill:#fff">${F(v,x.decimales??1)}</text>`)}
+ else{const d=y.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join('');
+  s+=`<defs><clipPath id="cl"><rect id="clr" x="0" y="-50" width="0" height="${H+100}"/></clipPath></defs><path id="area" clip-path="url(#cl)" d="${d}L${X(n-1)},${H-40}L${X(0)},${H-40}Z" fill="var(--a)" opacity=".12"/><path id="lin" d="${d}" fill="none" stroke="var(--a)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle id="pt" r="12" fill="#fff" stroke="var(--a)" stroke-width="6"/>`}
+ document.getElementById('g').innerHTML=s;P={X,Y,n,y}}
+window.pintar=(t,d,x)=>{
+ document.body.style.setProperty('--a',x.acento||'#38bdf8');
+ if(!P){document.getElementById('tit').textContent=x.titulo||'';document.getElementById('f').textContent=x.fuente?('Fuente: '+x.fuente):'';prep(x)}
+ const k=e((t-.4)/Math.max(1,d*.6));
+ document.getElementById('tit').style.opacity=e(t/.4);
+ if(x.tipo==='barras'){document.querySelectorAll('.b').forEach(b=>{const i=+b.dataset.i,q=e((t-.4-i*.5)/1.0);b.style.transformBox='fill-box';b.style.transformOrigin='50% 100%';b.style.transform=`scaleY(${Math.max(.001,q)})`});
+  document.querySelectorAll('.bv').forEach(b=>{b.style.opacity=e((t-1.2-b.dataset.i*.5)/.4)})}
+ else{const L=document.getElementById('lin'),len=L.getTotalLength();L.style.strokeDasharray=len;L.style.strokeDashoffset=len*(1-k);
+  const p=L.getPointAtLength(len*k);const c=document.getElementById('pt');c.setAttribute('cx',p.x);c.setAttribute('cy',p.y);document.getElementById('clr').setAttribute('width',p.x)}
+ const i=Math.min(P.n-1,Math.round(k*(P.n-1)));
+ document.getElementById('valor').textContent=F(P.y[i],x.decimales??1)+' '+(x.unidad||'');
+ document.getElementById('f').style.opacity=e((t-1)/.5)*.95;
+}
+</script>

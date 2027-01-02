@@ -1,0 +1,20 @@
+{
+ "_uso": "Banco de temas. Cada uno: la duda tal como la busca la gente, qué se enseña por dentro (visuales que ya existen), y la fuente oficial de donde sacar las cifras. Ninguna cifra está puesta aquí: se sacan de la fuente al escribir el guion.",
+ "temas": [
+  {"duda": "¿N o D en el semáforo?", "visuales": ["palanca", "conv_general", "embragues"], "fuente": "RACE; manual del fabricante", "hecho": true},
+  {"duda": "¿Cuánto cuesta de verdad cargar un eléctrico en casa frente a llenar el depósito?", "visuales": ["ev_general", "grafica"], "fuente": "datos/pvpc.csv (REE) y datos/carburantes_es.csv (Ministerio); consumo homologado WLTP del modelo"},
+  {"duda": "¿Por qué el eléctrico recupera energía al frenar y cuánto?", "visuales": ["ev_frenada", "freno_frio"], "fuente": "ficha técnica del fabricante; IDAE"},
+  {"duda": "¿Por qué la gasolina sube como un cohete y baja como una pluma?", "visuales": ["grafica"], "fuente": "datos/brent.csv (FRED/EIA) y datos/boletin_ue_es.csv (Comisión Europea); CNMC"},
+  {"duda": "¿Cuántos impuestos pagas en cada litro?", "visuales": ["grafica", "tarjeta"], "fuente": "datos/boletin_ue_es.csv (con y sin impuestos); Agencia Tributaria (impuesto de hidrocarburos)"},
+  {"duda": "¿Gasolina de 98 o de 95? ¿Tu motor lo nota?", "visuales": ["motor_piston", "motor_general", "grafica"], "fuente": "manual del fabricante; datos/carburantes_es.csv"},
+  {"duda": "¿Calentar el motor antes de arrancar en invierno?", "visuales": ["motor_general", "termometro (efecto)"], "fuente": "RACE; manual del fabricante"},
+  {"duda": "¿Por qué huelen los frenos al bajar un puerto? (fatiga de frenos)", "visuales": ["freno_caliente", "freno_frio", "termometro (efecto)"], "fuente": "DGT; RACE"},
+  {"duda": "¿Bajar el puerto en punto muerto ahorra?", "visuales": ["manual_engranajes", "motor_general", "tacometro (efecto)"], "fuente": "DGT (Reglamento General de Circulación); IDAE conducción eficiente"},
+  {"duda": "¿Pisar el embrague en los semáforos lo desgasta?", "visuales": ["manual_embrague", "manual_engranajes"], "fuente": "manual del fabricante; RACE"},
+  {"duda": "¿Qué hace el start-stop y si daña el motor de arranque?", "visuales": ["motor_general", "tacometro (efecto)"], "fuente": "manual del fabricante; IDAE"},
+  {"duda": "¿Revolucionar el motor de vez en cuando limpia el filtro de partículas?", "visuales": ["motor_general", "tacometro (efecto)"], "fuente": "manual del fabricante; DGT ITV"},
+  {"duda": "¿Cargar siempre al 100 % estropea la batería del eléctrico?", "visuales": ["ev_general", "grafica"], "fuente": "manual del fabricante (recomendación de límite de carga)"},
+  {"duda": "¿Cuánto gasta el aire acondicionado del coche?", "visuales": ["motor_general", "contador (efecto)"], "fuente": "IDAE guía de conducción eficiente"},
+  {"duda": "Etiqueta de la DGT: ¿qué mide de verdad cada pegatina?", "visuales": ["motor_general", "ev_general", "tarjeta"], "fuente": "DGT (clasificación ambiental)"}
+ ]
+}

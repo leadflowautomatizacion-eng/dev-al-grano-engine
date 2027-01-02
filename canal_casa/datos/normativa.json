@@ -1,0 +1,34 @@
+{
+ "_aviso": "Normas reales de edificación en España. Antes de publicar, comprobar cada referencia en el BOE (boe.es) y dejar el enlace en la descripción. Campo 'verificado' = true solo cuando alguien lo haya mirado en el BOE.",
+ "aislamiento": {
+  "titulo": "Busca tu año: aislamiento",
+  "subtitulo": "Lo que exigía la norma cuando se construyó tu casa",
+  "filas": [
+   {"año": "antes de 1979", "texto": "<b>Sin norma térmica.</b> Los muros no tenían que llevar aislante.", "ref": "-", "verificado": false},
+   {"año": "1979", "texto": "<b>NBE-CT-79</b>: primera norma de condiciones térmicas. Aislamiento mínimo.", "ref": "Real Decreto 2429/1979", "verificado": false},
+   {"año": "2006", "texto": "<b>Código Técnico (CTE)</b>: ahorro de energía (DB-HE) mucho más exigente.", "ref": "Real Decreto 314/2006", "verificado": false},
+   {"año": "2013", "texto": "<b>CTE actualizado</b>: se endurece el DB-HE.", "ref": "Orden FOM/1635/2013", "verificado": false},
+   {"año": "2019", "texto": "<b>Edificios de consumo casi nulo</b>: el DB-HE vuelve a subir el listón.", "ref": "Real Decreto 732/2019", "verificado": false}
+  ],
+  "fuente": "BOE: RD 2429/1979, RD 314/2006, Orden FOM/1635/2013, RD 732/2019"
+ },
+ "ruido": {
+  "titulo": "Busca tu año: ruido entre vecinos",
+  "subtitulo": "Lo que exigía la norma acústica",
+  "filas": [
+   {"año": "antes de 1981", "texto": "<b>Sin norma acústica</b> para los tabiques entre viviendas.", "ref": "-", "verificado": false},
+   {"año": "1981", "texto": "<b>NBE-CA-81</b>: primeras condiciones acústicas (revisada en 1982 y 1988).", "ref": "Real Decreto 1909/1981", "verificado": false},
+   {"año": "2009", "texto": "<b>CTE DB-HR</b>: protección frente al ruido obligatoria y medible.", "ref": "Real Decreto 1371/2007", "verificado": false}
+  ],
+  "fuente": "BOE: RD 1909/1981, RD 1371/2007"
+ },
+ "electricidad": {
+  "titulo": "Busca tu año: instalación eléctrica",
+  "subtitulo": "El reglamento de baja tensión (REBT) de cada época",
+  "filas": [
+   {"año": "1973", "texto": "<b>REBT de 1973</b>: pocos circuitos, a veces sin toma de tierra en casas más antiguas.", "ref": "Decreto 2413/1973", "verificado": false},
+   {"año": "2002", "texto": "<b>REBT de 2002</b>: circuitos separados, diferencial y toma de tierra en todas las bases.", "ref": "Real Decreto 842/2002", "verificado": false}
+  ],
+  "fuente": "BOE: Decreto 2413/1973, RD 842/2002"
+ }
+}

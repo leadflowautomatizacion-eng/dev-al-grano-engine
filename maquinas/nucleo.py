@@ -118,7 +118,10 @@ def planificar(t: dict, d: Path, canal: dict) -> dict:
             ini = por_archivo.get(str(arch), 0) + 1
             por_archivo[str(arch)] = ini + n - 1
             tiempos[v["plano"] + "_inicio"] = ini
-            esc.append({"id": e["id"], "motor": "blender", "modo": tipo, "archivo": rel_base, "desde": ini, "hasta": ini + n - 1})
+            b = {"id": e["id"], "motor": "blender", "modo": tipo, "archivo": rel_base, "desde": ini, "hasta": ini + n - 1}
+            if v.get("cada"):                                             # menos fotogramas calculados: brillos o reflejos fuertes
+                b["cada"] = v["cada"]
+            esc.append(b)
         elif tipo == "bucle":
             tiempos[v["plano"]] = v.get("bucle", 60)
             esc.append({"id": e["id"], "motor": "video", "archivo": f"bucles/{e['id']}.mp4", "segundos": n / FPS,
@@ -128,7 +131,7 @@ def planificar(t: dict, d: Path, canal: dict) -> dict:
         linea.append({"id": e["id"], "t0": t0, "t1": t0 + n / FPS, "voz": t0 + .12, "sub": e.get("sub", e["texto"]),
                       "visual": e["visual"], "plano": v.get("plano"), "tipo": tipo, "n": n,
                       "palabras": [(a + t0 + .12, b + t0 + .12, w) for a, b, w in palabras(d, e, dv)],
-                      **{k: e[k] for k in ("titulo", "etiquetas", "capitulo", "miniatura", "datos") if k in e}})
+                      **{k: e[k] for k in ("titulo", "etiquetas", "capitulo", "miniatura", "datos", "efecto") if k in e}})
         t0 += n / FPS
     del rel
     (d / "tiempos.json").write_text(json.dumps(tiempos))
@@ -502,7 +505,10 @@ def montar(t: dict, d: Path, plan: dict, canal: dict) -> Path:
             l["_ancla_ini"] = 0                       # las anclas de cada plano se guardan desde su primer fotograma
     audio = mezclar(d, plan, canal)
     rot = Rotulos(canal)
-    efectos = canal.get("efectos", {})
+    import efectos as _ef
+    efectos = {**_ef.TODOS, **canal.get("efectos", {})}
+    for l in linea:
+        l["_color"] = canal.get("color", "#38bdf8")
     vin = _vineta()
     grano = np.random.default_rng(3).normal(0, 2.2, (8, H, W, 1)).astype(np.float32)
     salida = d / f"{t['id']}.mp4"
@@ -521,8 +527,9 @@ def montar(t: dict, d: Path, plan: dict, canal: dict) -> Path:
         buf = img.astype(np.uint8)
         c = skia.Surface(buf, colorType=skia.kRGBA_8888_ColorType).getCanvas()
         l = next((x for x in linea if x["t0"] <= tt < x["t1"]), linea[-1])
-        if l["visual"] in efectos:
-            efectos[l["visual"]](c, tt - l["t0"], l["t1"] - l["t0"], l)
+        nom = (l.get("efecto") or {}).get("tipo", l["visual"])       # efecto pedido en el guion, o el del visual
+        if nom in efectos:
+            efectos[nom](c, tt - l["t0"], l["t1"] - l["t0"], l)
         rot.etiquetas(c, l, tt, anclas)
         rot.titulo(c, l, tt)
         rot.subtitulo(c, l, tt)

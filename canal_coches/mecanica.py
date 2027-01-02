@@ -759,18 +759,27 @@ def freno_disco(r=.15, grosor=.028, temperatura=0.0, nombre="freno", eje="Y"):
     disco.parent = raiz
     m = acero()
     if temperatura > 0:
-        col = (1.0, .25 + .35 * temperatura, .05)
+        col = (1.0, .06 + .1 * temperatura, .01)
         m = _principled(f"disco_caliente_{temperatura:.2f}", "#6e6e70", 1, .35,
-                        **{"Emission Color": (*col, 1), "Emission Strength": 12 * temperatura ** 2})
+                        **{"Emission Color": (*col, 1), "Emission Strength": 4 * temperatura ** 2})
     for s in (-1, 1):
         _anillo_extruido(f"{nombre}_pista", _circulo(r * .55, 160), _circulo(r, 160), s * grosor * .2, s * grosor / 2, m, disco)
     for k in range(36):                                  # aletas de ventilación
         a = 2 * math.pi * k / 36
         caja(r * .56, -.002, -grosor * .2, r * .98, .002, grosor * .2, hierro_fundido(), "aleta").parent = disco
         disco.children[-1].rotation_euler.z = a
+    hueco = _principled("taladro", "#0b0b0c", 0, .8)
+    for k in range(30):                                  # taladros en tres coronas, desfasados
+        a = 2 * math.pi * k / 30
+        rr = r * (.66, .77, .88)[k % 3]
+        for s in (-1, 1):
+            h = cilindro(rr * math.cos(a), rr * math.sin(a), s * (grosor / 2 + .0004), r * .028, .0012, hueco, v=16)
+            h.parent = disco
     _anillo_extruido(f"{nombre}_campana", _circulo(r * .22, 96), _circulo(r * .56, 96), grosor / 2, grosor / 2 + .04, pintura("#2b2e33", "campana"), disco)
     pinza = caja(-r * .3, r * .62, -grosor * 1.6, r * .3, r * 1.12, grosor * 1.6, pintura("#c8222a", "pinza_roja"), "pinza")
     pinza.parent = raiz
+    bv = pinza.modifiers.new("bisel", "BEVEL"); bv.width, bv.segments = r * .06, 4
+    pinza.modifiers.new("suave", "WEIGHTED_NORMAL")
     for s in (-1, 1):
         caja(-r * .26, r * .66, s * grosor * .55, r * .26, r * .98, s * (grosor * .55 + .012), friccion(), "pastilla").parent = raiz
     return dict(raiz=raiz, disco=disco, pinza=pinza)
@@ -798,6 +807,122 @@ def rueda(r=.32, ancho=.22, radios=5, nombre="rueda"):
 
 
 # ───────────────────────── anclas para etiquetas ─────────────────────────
+
+# ───────────────────────── coche eléctrico ─────────────────────────
+def bateria_pack(filas=4, columnas=6, x0=0.0, y0=0.0, z=0.0, modulo=(.30, .17, .09), nombre="bateria", carga=1.0):
+    """pack de baterías de suelo: bandeja de aluminio, módulos con celdas cilíndricas y barras de cobre.
+    carga 0..1 ilumina los módulos (de verde a rojo) para enseñar el nivel."""
+    raiz = bpy.data.objects.new(nombre, None)
+    bpy.context.scene.collection.objects.link(raiz)
+    raiz.location = (x0, y0, z)
+    mx, my, mz = modulo
+    gap = .02
+    W, L = columnas * (mx + gap) + gap, filas * (my + gap) + gap
+    caja(-W / 2 - .02, -L / 2 - .02, -.02, W / 2 + .02, L / 2 + .02, 0, aluminio_fundido(), "bandeja").parent = raiz
+    for k, (a, b) in enumerate(((-W / 2 - .02, -W / 2), (W / 2, W / 2 + .02))):
+        caja(a, -L / 2 - .02, 0, b, L / 2 + .02, mz * .7, aluminio_fundido(), "borde").parent = raiz
+    col = (.1 + .9 * (1 - carga), .25 + .65 * carga, .2)
+    hexcol = "#%02x%02x%02x" % tuple(int(v * 255) for v in col)
+    celda = _principled("celda", "#20242a", .2, .35)
+    tapa = pintura("#e8edf2", "tapa_modulo", .5)
+    for i in range(columnas):
+        for j in range(filas):
+            cx = -W / 2 + gap + mx / 2 + i * (mx + gap)
+            cy = -L / 2 + gap + my / 2 + j * (my + gap)
+            caja(cx - mx / 2, cy - my / 2, 0, cx + mx / 2, cy + my / 2, mz * .12, tapa, "base_mod").parent = raiz
+            for a in range(6):
+                for b in range(3):
+                    cilindro(cx - mx / 2 + mx * (a + .5) / 6, cy - my / 2 + my * (b + .5) / 3, mz * .55, min(mx / 6, my / 3) * .42, mz * .8, celda, v=16).parent = raiz
+            caja(cx - mx / 2, cy - my / 2 - .002, mz * .95, cx + mx / 2, cy - my / 2 + .006, mz, luz_color(hexcol, 3), "led").parent = raiz
+            caja(cx - mx * .45, cy - .006, mz * .96, cx + mx * .45, cy + .006, mz * 1.02, cobre(), "barra").parent = raiz
+    return dict(raiz=raiz, ancho=W, largo=L)
+
+
+def motor_electrico(r=.11, largo=.16, polos=8, ranuras=36, z=0.0, nombre="emotor", rayosx=True):
+    """motor síncrono de imanes: estátor de chapas con bobinas de cobre, rotor con imanes (norte rojo, sur azul) y eje.
+    Eje a lo largo de X. Devuelve rotor para animarlo."""
+    raiz = bpy.data.objects.new(nombre, None)
+    bpy.context.scene.collection.objects.link(raiz)
+    raiz.location = (0, 0, z)
+    raiz.rotation_euler = (0, math.pi / 2, 0)
+    _anillo_extruido(f"{nombre}_estator", _circulo(r * .66, 144), _circulo(r, 144), -largo / 2, largo / 2, acero(), raiz)
+    for k in range(ranuras):                                   # bobinas: cobre asomando por delante y por detrás
+        a = 2 * math.pi * k / ranuras
+        for s in (-1, 1):
+            o = caja(r * .68, -.006, -.012, r * .9, .006, .012, cobre(), "bobina")
+            o.parent = raiz
+            o.location = (0, 0, s * (largo / 2 + .012))
+            o.rotation_euler.z = a
+    rotor = bpy.data.objects.new(f"{nombre}_rotor", None)
+    bpy.context.scene.collection.objects.link(rotor)
+    rotor.parent = raiz
+    _anillo_extruido(f"{nombre}_nucleo", _circulo(r * .12, 96), _circulo(r * .56, 96), -largo / 2, largo / 2, acero_pulido(), rotor)
+    norte, sur = pintura("#d63a3a", "iman_n", .3), pintura("#2f63d6", "iman_s", .3)
+    for k in range(polos):
+        a = 2 * math.pi * k / polos
+        o = caja(r * .555, -r * .17, -largo / 2, r * .645, r * .17, largo / 2, norte if k % 2 == 0 else sur, "iman")
+        o.parent = rotor
+        o.rotation_euler.z = a
+    cilindro(0, 0, 0, r * .11, largo * 2.2, acero_pulido(), v=32).parent = rotor
+    if rayosx:
+        _anillo_extruido(f"{nombre}_carcasa", _circulo(r * 1.02, 144), _circulo(r * 1.12, 144), -largo / 2 - .03, largo / 2 + .03, rayos_x(), raiz)
+    return dict(raiz=raiz, rotor=rotor, polos=polos)
+
+
+def inversor(x=0.0, y=0.0, z=0.0, nombre="inversor"):
+    """caja del inversor (corriente continua de la batería → alterna trifásica para el motor) con sus tres cables naranjas"""
+    raiz = bpy.data.objects.new(nombre, None)
+    bpy.context.scene.collection.objects.link(raiz)
+    raiz.location = (x, y, z)
+    caja(-.12, -.09, 0, .12, .09, .08, aluminio_fundido(), "caja_inv").parent = raiz
+    for k in range(9):
+        caja(-.11 + k * .0275, -.09, .08, -.1 + k * .0275, .09, .1, aluminio_fundido(), "aleta_inv").parent = raiz
+    return raiz
+
+
+def cable_alta(p0, p1, r=.012, nombre="cable_ht"):
+    """cable de alta tensión naranja (como en los coches reales) de p0 a p1, con una curva suave"""
+    import bmesh
+    curva = bpy.data.curves.new(nombre, "CURVE")
+    curva.dimensions, curva.bevel_depth, curva.bevel_resolution = "3D", r, 4
+    sp = curva.splines.new("BEZIER")
+    sp.bezier_points.add(1)
+    for bp, p in zip(sp.bezier_points, (p0, p1)):
+        bp.co = p
+        bp.handle_left_type = bp.handle_right_type = "AUTO"
+    o = bpy.data.objects.new(nombre, curva)
+    bpy.context.scene.collection.objects.link(o)
+    o.data.materials.append(pintura("#ff7a00", "naranja_ht", .45))
+    return o
+
+
+def flujo(puntos, n=24, color="#5fd1ff", r=.012, f0=1, f1=61, nombre="flujo"):
+    """partículas de energía que recorren una polilínea en bucle exacto (f0..f1)"""
+    import numpy as np
+    P = np.array(puntos, float)
+    seg = np.linalg.norm(np.diff(P, axis=0), axis=1)
+    acum = np.concatenate([[0], np.cumsum(seg)])
+    L = acum[-1]
+    m = luz_color(color, 10)
+
+    def en(d):
+        d = d % L
+        i = min(len(seg) - 1, int(np.searchsorted(acum, d, side="right") - 1))
+        u = (d - acum[i]) / max(seg[i], 1e-9)
+        return tuple(P[i] + (P[i + 1] - P[i]) * u)
+    objs = []
+    for k in range(n):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=r, segments=12, ring_count=6, location=en(L * k / n))
+        o = bpy.context.object
+        o.name = f"{nombre}_{k}"
+        o.data.materials.append(m)
+        for f in range(f0, f1 + 1, 2):                          # una vuelta completa por bucle: cierra perfecto
+            o.location = en(L * k / n + L * (f - f0) / (f1 - f0))
+            o.keyframe_insert("location", frame=f)
+        objs.append(o)
+    return objs
+
+
 def anclas(puntos: dict, ruta: Path, f0: int, f1: int):
     """Guarda {nombre: [[x, y, visible], …]} en píxeles de 1920x1080 por fotograma (f0..f1) para que el montaje dibuje
     etiquetas con línea que siguen a cada pieza aunque la cámara vuele. puntos: {nombre: objeto o (x, y, z)}"""

@@ -1,0 +1,17 @@
+{
+ "_uso": "Banco de temas. La duda, los visuales ya hechos y la fuente oficial. Ninguna cifra aquí: se sacan de la fuente al escribir el guion.",
+ "temas": [
+  {"duda": "¿Por qué oyes la tele del vecino?", "visuales": ["fachada", "seccion", "enchufe", "ondas"], "fuente": "CTE DB-HR; NBE-CA-81 (canal_casa/datos/normativa.json → ruido)", "hecho": true},
+  {"duda": "¿Por qué tu piso de los 70 es una nevera en invierno?", "visuales": ["clima_frio", "clima_aislado", "tabla"], "fuente": "normativa.json → aislamiento (NBE-CT-79, CTE); IDAE"},
+  {"duda": "¿Por qué sale moho en las esquinas del techo? (puentes térmicos)", "visuales": ["clima_humedad", "seccion"], "fuente": "CTE DB-HE / DB-HS; IDAE"},
+  {"duda": "Busca el año de tu casa: qué tiene por dentro", "visuales": ["epocas", "tabla", "seccion"], "fuente": "normativa.json (BOE)"},
+  {"duda": "¿Cuánto cuesta de verdad la calefacción eléctrica frente al gas?", "visuales": ["clima_frio", "grafica"], "fuente": "datos/pvpc.csv (REE); CNMC tarifa TUR de gas"},
+  {"duda": "¿Tu instalación eléctrica es de 1973? Cómo saberlo", "visuales": ["enchufe", "tabla"], "fuente": "normativa.json → electricidad (REBT 1973 y 2002)"},
+  {"duda": "¿Por qué tu piso es un horno en verano?", "visuales": ["clima_calor", "clima_aislado"], "fuente": "CTE DB-HE; AEMET (temperaturas)"},
+  {"duda": "¿Merece la pena cambiar las ventanas?", "visuales": ["clima_frio", "clima_aislado", "grafica"], "fuente": "IDAE; CTE DB-HE (transmitancias)"},
+  {"duda": "Tuberías de plomo: ¿las tiene tu edificio?", "visuales": ["seccion", "epocas"], "fuente": "Real Decreto 3/2023 de aguas de consumo (BOE)"},
+  {"duda": "Aluminosis y edificios de los 50-70: qué es de verdad", "visuales": ["epocas", "seccion"], "fuente": "publicaciones técnicas oficiales (CSIC IETcc)"},
+  {"duda": "¿Por qué el ascensor de tu bloque no se podía poner?", "visuales": ["fachada", "epocas"], "fuente": "Ley de Propiedad Horizontal (BOE); CTE DB-SUA"},
+  {"duda": "Certificado energético: qué significa la letra de tu piso", "visuales": ["clima_frio", "tabla", "grafica"], "fuente": "Real Decreto 390/2021 (BOE); IDAE"}
+ ]
+}
