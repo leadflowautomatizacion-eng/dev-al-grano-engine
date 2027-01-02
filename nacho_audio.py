@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""voz_clon.py — Voz clonada gratis con Chatterbox (multilingüe, licencia MIT).
+"""NachoAudio (nacho_audio.py) — Voz clonada gratis con Chatterbox (multilingüe, licencia MIT).
 
 Genera la locución de un guion con TU voz clonada a partir de una muestra de ~10 s.
 Por cada frase hace varias tomas y se queda con la mejor de forma automática:
@@ -8,8 +8,8 @@ Por cada frase hace varias tomas y se queda con la mejor de forma automática:
 Salida: <salida>.wav (48 kHz, -14 LUFS), <salida>.mp3, <salida>.srt y <salida>.json (informe).
 
 Uso:
-  python voz_clon.py guion.txt --ref voces/mi_voz.wav --salida build/voz/mi_video
-  python voz_clon.py episodios/ep.json --ref video.mp4 --ref-inicio 20 --tomas 3
+  python nacho_audio.py guion.txt --ref voces/mi_voz.wav --salida build/voz/mi_video
+  python nacho_audio.py episodios/ep.json --ref video.mp4 --ref-inicio 20 --tomas 3
 
 Guion: .txt (texto libre; se parte en frases) o .json con "escenas":[{"texto":...}].
 La muestra de voz debe ser tuya o de alguien que te haya dado permiso.
@@ -107,7 +107,7 @@ def main() -> int:
     salida = a.salida or Path("build/voz") / a.guion.stem
     salida.parent.mkdir(parents=True, exist_ok=True)
     trozos = leer_guion(a.guion)
-    print(f"[voz_clon] {len(trozos)} fragmentos · {a.tomas} tomas · dispositivo {dev}", flush=True)
+    print(f"[NachoAudio] {len(trozos)} fragmentos · {a.tomas} tomas · dispositivo {dev}", flush=True)
 
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
@@ -123,7 +123,7 @@ def main() -> int:
                 asr = WhisperModel(a.whisper, device="cuda" if dev == "cuda" else "cpu",
                                    compute_type="float16" if dev == "cuda" else "int8")
             except Exception as e:  # noqa: BLE001
-                print(f"[voz_clon] sin whisper ({e}); puntúo solo parecido", flush=True)
+                print(f"[NachoAudio] sin whisper ({e}); puntúo solo parecido", flush=True)
 
         piezas, informe, t_ini = [], [], 0.0
         silencio = torch.zeros(1, int(m.sr * a.pausa))
@@ -172,7 +172,7 @@ def main() -> int:
                "revisar": revisar, "ajustes": {"tomas": a.tomas, "exaggeration": a.exaggeration, "cfg": a.cfg},
                "detalle": informe}
     salida.with_suffix(".json").write_text(json.dumps(resumen, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[voz_clon] OK {wav} · {resumen['duracion_s']} s · parecido medio {resumen['parecido_medio']}"
+    print(f"[NachoAudio] OK {wav} · {resumen['duracion_s']} s · parecido medio {resumen['parecido_medio']}"
           + (f" · revisar fragmentos {revisar}" if revisar else ""), flush=True)
     return 0
 

@@ -1,0 +1,5 @@
+# Voz clonada gratis (NachoAudio: nacho_audio.py). Instalar en un entorno aparte:
+#   python -m venv .venv-nacho-audio && .venv-nacho-audio/bin/pip install -r requirements-nacho-audio.txt
+chatterbox-tts
+setuptools<81        # perth (marca de agua de Chatterbox) necesita pkg_resources
+faster-whisper       # opcional: puntúa palabras bien dichas en cada toma

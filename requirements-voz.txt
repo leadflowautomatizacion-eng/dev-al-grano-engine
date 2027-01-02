@@ -1,5 +1,0 @@
-# Voz clonada gratis (voz_clon.py). Instalar en un entorno aparte:
-#   python -m venv .venv-voz && .venv-voz/bin/pip install -r requirements-voz.txt
-chatterbox-tts
-setuptools<81        # perth (marca de agua de Chatterbox) necesita pkg_resources
-faster-whisper       # opcional: puntúa palabras bien dichas en cada toma
