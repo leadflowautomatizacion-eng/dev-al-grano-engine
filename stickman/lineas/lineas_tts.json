@@ -1,0 +1,6 @@
+[
+  {"id": "p1_morales", "voz": "es-MX-JorgeNeural", "rate": "+4%", "pitch": "-2Hz", "texto": "¿Qué demonios es esto?"},
+  {"id": "p4_keller1", "voz": "es-ES-AlvaroNeural", "rate": "-8%", "pitch": "-10Hz", "texto": "Te salvé la vida en el túnel, Cortés. Ahora hazme el mismo favor."},
+  {"id": "p4_keller2", "voz": "es-ES-AlvaroNeural", "rate": "-8%", "pitch": "-10Hz", "texto": "Tiene la sangre fuerte, y respira aquí arriba como si nada."},
+  {"id": "p5_vera", "voz": "es-ES-XimenaNeural", "rate": "+0%", "pitch": "+45Hz", "texto": "¡Papá!"}
+]

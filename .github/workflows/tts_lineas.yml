@@ -1,0 +1,40 @@
+name: Voces de personajes (edge-tts)
+
+# Genera un audio por línea de diálogo. Uso: Actions → "Voces de personajes" → lineas: ruta al JSON
+# JSON: [{"id","voz","rate","pitch","texto"}]. Artifact: voces-<nombre del json> con un .mp3 por línea.
+
+on:
+  workflow_dispatch:
+    inputs:
+      lineas:
+        description: "JSON de líneas"
+        required: true
+        default: "stickman/lineas/lineas_tts.json"
+        type: string
+
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q "edge-tts>=7.0"
+      - name: Generar
+        run: |
+          mkdir -p out
+          python - <<'PY'
+          import asyncio, json, edge_tts
+          lineas = json.load(open("${{ inputs.lineas }}", encoding="utf-8"))
+          async def main():
+              for l in lineas:
+                  await edge_tts.Communicate(l["texto"], l["voz"], rate=l.get("rate", "+0%"),
+                                             pitch=l.get("pitch", "+0Hz")).save(f"out/{l['id']}.mp3")
+                  print("ok", l["id"])
+          asyncio.run(main())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voces-lineas
+          path: out/*.mp3
