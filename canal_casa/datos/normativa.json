@@ -26,8 +26,8 @@
   "titulo": "Busca tu año: instalación eléctrica",
   "subtitulo": "El reglamento de baja tensión (REBT) de cada época",
   "filas": [
-   {"año": "1973", "texto": "<b>REBT de 1973</b>: pocos circuitos, a veces sin toma de tierra en casas más antiguas.", "ref": "Decreto 2413/1973", "verificado": false},
-   {"año": "2002", "texto": "<b>REBT de 2002</b>: circuitos separados, diferencial y toma de tierra en todas las bases.", "ref": "Real Decreto 842/2002", "verificado": false}
+   {"año": "1973", "texto": "<b>REBT de 1973</b>: toma de tierra obligatoria en edificio nuevo; contacto de tierra detallado para cocina y baño.", "ref": "Decreto 2413/1973; MI BT 022 y 023 (BOE 28-12-1973, págs. 25175-25176)", "verificado": true},
+   {"año": "2002", "texto": "<b>REBT de 2002</b>: circuitos separados, diferencial y toma de tierra en todas las bases.", "ref": "Real Decreto 842/2002; ITC-BT-25 y 26", "verificado": true}
   ],
   "fuente": "BOE: Decreto 2413/1973, RD 842/2002"
  }

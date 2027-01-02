@@ -1,0 +1,443 @@
+{
+ "id": "calambre_lavadora",
+ "formato": "largo",
+ "titulo": "¿Por qué te da calambre la lavadora si funciona bien?",
+ "descripcion": "Cinco pisos del mismo bloque, la misma lavadora y la misma avería. En dos se corta la luz a tiempo; en tres, no. Qué hay detrás de tus enchufes y qué mirar mañana en tu cuadro.",
+ "voz": "es-ES-AlvaroNeural",
+ "rate": "+6%",
+ "miniatura": {
+  "texto": "DETRÁS|NO HAY|NADA",
+  "resalta": 2,
+  "sello": "POR DENTRO 3D"
+ },
+ "fuentes": [
+  "BOE, Decreto 2413/1973 e Instrucciones MI BT 021, 022 y 023 (BOE núm. 311, 28-12-1973, págs. 25173, 25175 y 25176)",
+  "BOE, Real Decreto 842/2002, Reglamento electrotécnico para baja tensión: art. 2, ITC-BT-25 e ITC-BT-26 (BOE-A-2002-18099)",
+  "INSST, NTP 400: Corriente eléctrica, efectos al atravesar el organismo humano",
+  "INE, Censo de Población y Viviendas 2021, viviendas por año de construcción del edificio (tabla 59516)",
+  "Fluke, medida de corrientes de fuga (filtros con condensadores en la entrada de los aparatos)"
+ ],
+ "etiquetas_yt": [
+  "calambre lavadora",
+  "toma de tierra",
+  "diferencial",
+  "instalación eléctrica antigua",
+  "enchufes",
+  "pisos años 70",
+  "seguridad en casa"
+ ],
+ "escenas": [
+  {
+   "id": "gancho",
+   "visual": "cocina_mano",
+   "texto": "Tocas la lavadora y notas un cosquilleo. Funciona bien, lava bien. ¿Entonces por qué te da calambre? Mira por dónde está saliendo.",
+   "titulo": "¿CALAMBRE?",
+   "miniatura": true,
+   "plano_previsto": "Cocina de noche. Una mano se acerca a la lavadora; al rozarla, un hilo de luz sale de la chapa hacia los dedos. La cámara se cuela por detrás del aparato."
+  },
+  {
+   "id": "bloque",
+   "visual": "bloque_cinco",
+   "texto": "Este es un bloque de mil novecientos sesenta y nueve. Cinco pisos, cinco cocinas, la misma lavadora. Y esta noche las cinco van a tener la misma avería.",
+   "capitulo": "Cinco cocinas",
+   "sub": "Este es un bloque de 1969. Cinco pisos, cinco cocinas, la misma lavadora. Y esta noche las cinco van a tener la misma avería.",
+   "plano_previsto": "La cámara sale por la ventana y sube: la fachada se abre y se ven las cinco cocinas apiladas, encendidas."
+  },
+  {
+   "id": "promesa",
+   "visual": "bloque_apagon",
+   "texto": "En dos pisos la luz se corta a tiempo. En los otros tres, no. Y en uno de esos tres acaban de estrenar enchufes.",
+   "bucle_abierto": true,
+   "plano_previsto": "Misma fachada abierta desde abajo: dos cocinas se apagan, tres siguen encendidas; una brilla con enchufes nuevos."
+  },
+  {
+   "id": "averia",
+   "visual": "lavadora_cable",
+   "texto": "La avería es pequeña. Dentro de la lavadora, un cable lleva años vibrando contra el borde de la chapa. Hoy se le ha pelado la funda.",
+   "capitulo": "La avería",
+   "plano_previsto": "Lavadora cortada por la mitad en pleno centrifugado. Acercamiento al cable que roza el canto hasta que asoma el cobre."
+  },
+  {
+   "id": "chapa",
+   "visual": "lavadora_chapa",
+   "texto": "El cobre toca el metal. Desde ese segundo, toda la carcasa tiene corriente. Por fuera no cambia nada: ni humo, ni ruido, ni una luz.",
+   "plano_previsto": "El contacto enciende la carcasa entera con un brillo que se extiende; la cámara sale fuera y la lavadora se ve normal."
+  },
+  {
+   "id": "filtro",
+   "visual": "lavadora_filtro",
+   "texto": "Y ojo, el cosquilleo puede salir sin avería. Muchos aparatos llevan un filtro que suelta a la chapa una fuga minúscula. Es normal, si esa fuga tiene por dónde irse.",
+   "plano_previsto": "Pieza del filtro abierta, junto a la entrada del cable. Un goteo de luz muy fino pasa a la chapa y se queda allí, dando vueltas."
+  },
+  {
+   "id": "camino",
+   "visual": "corriente_ruta",
+   "texto": "Porque la corriente siempre quiere volver a la red, y uno de los caminos de vuelta es el suelo. Si tú eres lo único que une la chapa con el suelo, el camino eres tú.",
+   "plano_previsto": "Esquema en 3D del edificio, el suelo y el transformador de la calle: el hilo de luz busca salida, se para en la chapa y salta cuando aparece una figura."
+  },
+  {
+   "id": "p1",
+   "visual": "p1_cocina",
+   "texto": "Primer piso. Nadie ha tocado la instalación desde el sesenta y nueve. Enchufes de dos agujeros, dos cables, y nada más.",
+   "capitulo": "Primero: sin tocar",
+   "titulo": "PRIMERO",
+   "sub": "Primer piso. Nadie ha tocado la instalación desde el 69. Enchufes de dos agujeros, dos cables, y nada más.",
+   "plano_previsto": "Entramos por la ventana del primero: azulejo antiguo, enchufe redondo de dos agujeros; la pared se vuelve transparente y se ven solo dos cables."
+  },
+  {
+   "id": "p1_cuadro",
+   "visual": "p1_plomos",
+   "texto": "En la entrada tiene sus plomos. Con la chapa en tensión, los plomos ni se enteran.",
+   "plano_previsto": "Recorrido por el pasillo siguiendo los dos cables hasta la caja de fusibles de porcelana. Todo sigue quieto."
+  },
+  {
+   "id": "p1_porque",
+   "visual": "fusible_dentro",
+   "texto": "Es lógico. Un fusible salta cuando pasa demasiada corriente por el cable. Está para que no arda la pared, no para cuidarte a ti.",
+   "plano_previsto": "Fusible cortado: el hilo interior aguanta tranquilo con una fuga pequeña; al subir mucho la corriente, se funde."
+  },
+  {
+   "id": "p1_umbral",
+   "visual": "cifra",
+   "texto": "¿Y cuánta corriente hace falta para notarla? Según el Instituto Nacional de Seguridad y Salud en el Trabajo, medio miliamperio.",
+   "sub": "¿Y cuánta corriente hace falta para notarla? Según el INSST, 0,5 miliamperios.",
+   "datos": {
+    "grande": "0,5 mA",
+    "texto": "Desde aquí se nota el paso de la corriente",
+    "nota": "INSST, NTP 400",
+    "fuente": "INSST, NTP 400"
+   },
+   "plano_previsto": "Tarjeta con la cifra."
+  },
+  {
+   "id": "p1_soltar",
+   "visual": "mano_agarre",
+   "texto": "Con diez, los músculos de la mano se cierran y puede que ya no puedas soltar lo que estás tocando. El enemigo no es el chispazo: es quedarse pegado.",
+   "sub": "Con 10, los músculos de la mano se cierran y puede que ya no puedas soltar lo que estás tocando. El enemigo no es el chispazo: es quedarse pegado.",
+   "plano_previsto": "Mano translúcida sobre el tirador: se iluminan los tendones y los dedos se cierran."
+  },
+  {
+   "id": "p1_caso",
+   "visual": "figura_ruta",
+   "texto": "Ese mismo instituto calcula un caso casi igual al nuestro: una máquina sin tierra, con ciento cincuenta voltios en la carcasa, y alguien que la toca.",
+   "sub": "Ese mismo instituto calcula un caso casi igual al nuestro: una máquina sin tierra, con 150 voltios en la carcasa, y alguien que la toca.",
+   "plano_previsto": "Figura de cristal, sin rostro, de pie frente a la máquina; el hilo entra por la mano, cruza el pecho y sale por los pies."
+  },
+  {
+   "id": "p1_cien",
+   "visual": "barras_corriente",
+   "texto": "Por esa persona pasan cien miliamperios. Diez veces el límite para soltar. Y el corazón entra en peligro en poco más de medio segundo.",
+   "sub": "Por esa persona pasan 100 miliamperios. 10 veces el límite para soltar. Y el corazón entra en peligro en poco más de medio segundo.",
+   "plano_previsto": "Tres columnas de luz que crecen en la cocina a oscuras: 0,5, 10 y 100. La tercera se sale del encuadre. Un reloj marca 0,55 s."
+  },
+  {
+   "id": "p1_fin",
+   "visual": "p1_espera",
+   "texto": "En el primero, la lavadora termina el programa y pita. La chapa sigue en tensión. Y va a seguir así hasta que alguien abra la puerta.",
+   "plano_previsto": "Cocina del primero vacía, luz de la lavadora parpadeando, la carcasa con su brillo. Se oyen pasos en el pasillo."
+  },
+  {
+   "id": "bucle2",
+   "visual": "escalera_sube",
+   "texto": "Lo peor es que el primero al menos lo sabe: se le ve en los enchufes. El del segundo está convencido de que lo suyo está arreglado.",
+   "bucle_abierto": true,
+   "plano_previsto": "La cámara atraviesa el forjado hacia arriba, cortado, con sus bovedillas y cables, y aparece la cocina reformada."
+  },
+  {
+   "id": "p2",
+   "visual": "p2_cocina",
+   "texto": "Segundo piso. Cocina nueva, y enchufes modernos, con sus dos patillas de metal. Esas patillas son la toma de tierra. La salida de emergencia de la corriente.",
+   "capitulo": "Segundo: enchufes nuevos",
+   "titulo": "SEGUNDO",
+   "plano_previsto": "Cocina blanca recién puesta. Acercamiento lento al enchufe hasta ver brillar las dos patillas laterales."
+  },
+  {
+   "id": "p2_dentro",
+   "visual": "enchufe_falso",
+   "texto": "Ahora vamos detrás. Cable azul. Cable marrón. Y el tornillo de la tierra, vacío. Cambiaron la tapa, pero nadie trajo el tercer cable.",
+   "titulo": "AQUÍ FALTA UNO",
+   "plano_previsto": "El enchufe se separa de la pared por capas: placa, mecanismo, caja. Dos cables atornillados y un tercer borne sin nada."
+  },
+  {
+   "id": "p2_fuga",
+   "visual": "p2_fuga",
+   "texto": "Así que la fuga llega a la patilla, busca el cable verde y amarillo, y no hay cable. Se queda en la chapa, igual que en el primero.",
+   "plano_previsto": "El hilo de luz recorre la clavija, llega a la patilla, se asoma al borne vacío y retrocede hasta encender la lavadora."
+  },
+  {
+   "id": "p2_trampa",
+   "visual": "p2_dos_enchufes",
+   "texto": "Por fuera, este enchufe y uno bueno son idénticos. Mirando no lo distingues. Con un aparato de medida, sí, y se tarda un momento.",
+   "plano_previsto": "Dos enchufes iguales flotando juntos; giran a la vez y por detrás uno tiene tres cables y el otro dos."
+  },
+  {
+   "id": "bucle3",
+   "visual": "piso_planta",
+   "texto": "Y hay una versión más rara: pisos donde la tierra existe, pero solo en la mitad de las habitaciones. No es una chapuza. Lo permitía el reglamento.",
+   "bucle_abierto": true,
+   "plano_previsto": "El segundo piso visto desde arriba, sin techo: cocina y baño se iluminan en verde; salón y dormitorios se quedan apagados."
+  },
+  {
+   "id": "ley73",
+   "visual": "plano_1973",
+   "texto": "En mil novecientos setenta y tres, España obliga a poner toma de tierra en todo edificio nuevo. Y detalla los enchufes, habitación por habitación.",
+   "capitulo": "La casa a medias",
+   "sub": "En 1973, España obliga a poner toma de tierra en todo edificio nuevo. Y detalla los enchufes, habitación por habitación.",
+   "plano_previsto": "Mesa de dibujo: un plano de vivienda de la época se levanta en volumen, con las paredes creciendo desde el papel."
+  },
+  {
+   "id": "ley73_b",
+   "visual": "plano_enchufes",
+   "texto": "En la cocina y el baño, con contacto de tierra. En el salón y los dormitorios de una vivienda corriente, el texto pide enchufes, y de la tierra no dice nada.",
+   "plano_previsto": "Sobre ese plano en volumen van brotando los enchufes: los de cocina y baño con cable verde, los demás sin él."
+  },
+  {
+   "id": "ley73_c",
+   "visual": "salon_ordenador",
+   "texto": "Entonces en el salón había una lámpara y una radio. Hoy tienes ahí el ordenador, la regleta y medio sueldo en aparatos.",
+   "plano_previsto": "El mismo salón cambia en un giro de cámara: de lámpara y radio de los setenta a mesa con ordenador, regleta y cargadores."
+  },
+  {
+   "id": "tabla",
+   "visual": "tabla",
+   "texto": "Busca tu año. Antes del setenta y tres, no cuentes con ella. Entre el setenta y tres y dos mil tres, quizá solo en cocina y baño. Con el reglamento actual, en todos los circuitos.",
+   "sub": "Busca tu año. Antes del 73, no cuentes con ella. Entre el 73 y 2003, quizá solo en cocina y baño. Con el reglamento actual, en todos los circuitos.",
+   "datos": {
+    "titulo": "Busca tu año: toma de tierra",
+    "subtitulo": "Lo que pedía el reglamento al hacer la instalación",
+    "filas": [
+     {
+      "año": "antes de 1973",
+      "texto": "<b>No cuentes con ella</b>, salvo que se haya reformado."
+     },
+     {
+      "año": "1973 a 2003",
+      "texto": "<b>Obligatoria en edificio nuevo.</b> Contacto de tierra detallado para cocina y baño."
+     },
+     {
+      "año": "desde sept. 2003",
+      "texto": "<b>En todos los circuitos</b> de la vivienda, con diferencial de 30 mA como máximo."
+     }
+    ],
+    "fuente": "BOE: Decreto 2413/1973, MI BT 022 y 023; RD 842/2002, ITC-BT-25 y 26"
+   },
+   "plano_previsto": "Tabla «Busca tu año», fila a fila."
+  },
+  {
+   "id": "ine",
+   "visual": "grafica",
+   "texto": "¿Cuántas casas son? El Instituto Nacional de Estadística cuenta más de ocho millones y medio de viviendas en edificios anteriores a mil novecientos setenta y uno.",
+   "sub": "¿Cuántas casas son? El INE cuenta más de 8,5 millones de viviendas en edificios anteriores a 1971.",
+   "datos": {
+    "titulo": "Viviendas en España por año del edificio (millones)",
+    "tipo": "barras",
+    "x": [
+     "hasta 1950",
+     "1951-60",
+     "1961-70",
+     "1971-80",
+     "1981-90",
+     "1991-00",
+     "2001-10",
+     "2011-20"
+    ],
+    "y": [
+     3.67,
+     1.43,
+     3.45,
+     4.49,
+     3.08,
+     3.56,
+     5.24,
+     0.73
+    ],
+    "fuente": "INE, Censo de Población y Viviendas 2021",
+    "acento": "#38bdf8",
+    "unidad": "millones",
+    "decimales": 2,
+    "cero": true
+   },
+   "plano_previsto": "Gráfica de barras: viviendas por década de construcción, con las anteriores a 1971 resaltadas."
+  },
+  {
+   "id": "ine_b",
+   "visual": "calle_noche",
+   "texto": "Cuántas se han reformado de verdad por dentro no lo dice nadie: no he encontrado ningún dato oficial. Por eso conviene mirar la tuya.",
+   "plano_previsto": "Calle de noche con bloques de varias épocas; se encienden ventanas sueltas y las fachadas se vuelven transparentes, unas con cable verde y otras sin él."
+  },
+  {
+   "id": "p3",
+   "visual": "p3_cocina",
+   "texto": "Tercer piso. Este vecino sí notó el calambre, y lo arregló. Tiró un cable desde el enchufe hasta la tubería del agua. Y el cosquilleo desapareció.",
+   "capitulo": "Tercero: a la tubería",
+   "titulo": "TERCERO",
+   "plano_previsto": "Cocina con azulejo de los ochenta. Un cable verde sale del enchufe, baja por el rincón y se abraza con una brida a la tubería de cobre."
+  },
+  {
+   "id": "p3_ok",
+   "visual": "tuberias_bloque",
+   "texto": "Durante años funciona, porque esa tubería baja por todo el edificio y se mete en la tierra. La fuga se escapa por ahí.",
+   "plano_previsto": "El bloque transparente con solo las tuberías visibles; el hilo de luz baja por la columna de agua hasta enterrarse."
+  },
+  {
+   "id": "bucle4",
+   "visual": "grifos_bloque",
+   "texto": "Con dos problemas. Uno: la avería del tercero puede pasearse por los grifos de los demás. Y el otro es un fontanero que viene el martes al primero.",
+   "bucle_abierto": true,
+   "plano_previsto": "La luz se desvía por los ramales y enciende los grifos de otros pisos. Abajo, una furgoneta aparca frente al portal."
+  },
+  {
+   "id": "p3_plastico",
+   "visual": "tuberia_corte",
+   "texto": "El fontanero cambia un tramo viejo de la tubería general por uno de plástico. El agua sube igual. La corriente, no: el plástico no la deja pasar.",
+   "plano_previsto": "La columna de cobre se corta, entra un tramo de plástico blanco, el agua vuelve a correr por dentro y el hilo de luz se detiene en la junta."
+  },
+  {
+   "id": "p3_nadie",
+   "visual": "p3_cable_muerto",
+   "texto": "Dos pisos más arriba, su tierra acaba de desaparecer. El cable sigue en su sitio, bien sujeto, y ya no va a ninguna parte. Nadie le ha avisado.",
+   "plano_previsto": "Subimos por la tubería hasta la brida del tercero: todo igual, pero el brillo se apaga y vuelve a la lavadora."
+  },
+  {
+   "id": "p3_ley",
+   "visual": "pagina_norma",
+   "texto": "Por cosas así, el reglamento prohíbe usar las tuberías del agua o del gas como cable de tierra. Lo prohíbe el actual, y lo prohibía ya el de mil novecientos setenta y tres.",
+   "sub": "Por cosas así, el reglamento prohíbe usar las tuberías del agua o del gas como cable de tierra. Lo prohíbe el actual, y lo prohibía ya el de 1973.",
+   "plano_previsto": "Dos tomos abiertos en 3D, el de 1973 y el de 2002, con el mismo párrafo subrayado por una línea de luz."
+  },
+  {
+   "id": "recuento",
+   "visual": "bloque_recuento",
+   "texto": "Van tres pisos. Tres lavadoras con la carcasa en tensión, y ni una luz se ha apagado. Falta el cuarto, que tampoco tiene toma de tierra.",
+   "bucle_abierto": true,
+   "plano_previsto": "La fachada abierta desde un lateral: tres cocinas con la lavadora brillando; la cámara sube al cuarto, aún a oscuras."
+  },
+  {
+   "id": "p4",
+   "visual": "p4_cuadro",
+   "texto": "Cuarto piso. Los mismos dos cables que el primero. Pero en la entrada hay una pieza distinta, con un botoncito. Se llama diferencial.",
+   "capitulo": "Cuarto: el botón",
+   "titulo": "CUARTO",
+   "plano_previsto": "Entrada del cuarto: cuadro moderno; acercamiento al diferencial y a su botón de prueba."
+  },
+  {
+   "id": "p4_como",
+   "visual": "diferencial_dentro",
+   "texto": "El diferencial hace una sola cuenta. Mide la corriente que sale hacia tu casa y la que vuelve. Si falta un poco, es que se está yendo por otro sitio.",
+   "plano_previsto": "El diferencial abierto: los dos cables cruzan un anillo; dos hilos de luz pasan en sentidos contrarios, equilibrados."
+  },
+  {
+   "id": "p4_treinta",
+   "visual": "diferencial_salta",
+   "texto": "El de las casas salta, como muy tarde, cuando faltan treinta miliamperios. Ni siquiera necesita saber por dónde se han ido.",
+   "sub": "El de las casas salta, como muy tarde, cuando faltan 30 miliamperios. Ni siquiera necesita saber por dónde se han ido.",
+   "plano_previsto": "Uno de los hilos pierde grosor, el anillo se desequilibra y la palanca cae de golpe."
+  },
+  {
+   "id": "p4_toca",
+   "visual": "p4_toque",
+   "texto": "Alguien entra en la cocina del cuarto y toca la lavadora. Nota la sacudida. Y antes de que le dé tiempo a asustarse, se apaga todo.",
+   "plano_previsto": "Mano que llega a la carcasa, destello y oscuridad total; solo queda la luz de la calle por la ventana."
+  },
+  {
+   "id": "p4_tiempo",
+   "visual": "carrera_tiempo",
+   "texto": "Vuelve al cálculo de antes. El corazón corre peligro a las cincuenta y cinco centésimas de segundo. El diferencial ha cortado antes de diez.",
+   "sub": "Vuelve al cálculo de antes. El corazón corre peligro a las 0,55 segundos. El diferencial ha cortado antes de 0,10.",
+   "plano_previsto": "Dos líneas de luz compiten sobre una regla de tiempo: la del diferencial llega a 0,10 s y frena a la otra muy lejos de 0,55 s."
+  },
+  {
+   "id": "p4_pero",
+   "visual": "p4_oscuras",
+   "texto": "Eso sí, el cuarto se ha llevado el calambre. El diferencial ha tenido que esperar a que la fuga pasara por una persona. ¿Y si no hiciera falta nadie?",
+   "bucle_abierto": true,
+   "plano_previsto": "Cocina a oscuras, respiración; la cámara se aleja de la lavadora y mira al techo, hacia el quinto."
+  },
+  {
+   "id": "p5",
+   "visual": "p5_cocina",
+   "texto": "Quinto piso. Instalación entera nueva: diferencial y, en cada enchufe, tres cables. Vamos a seguir el verde y amarillo, a ver dónde termina.",
+   "capitulo": "Quinto: los tres cables",
+   "titulo": "QUINTO",
+   "plano_previsto": "Cocina del quinto. El enchufe se abre: azul, marrón y verde-amarillo. La cámara se engancha al tercero."
+  },
+  {
+   "id": "p5_baja",
+   "visual": "cable_baja",
+   "texto": "Sale al patio de luces y baja pegado a la pared. Pasa por el cuarto, el tercero, el segundo y el primero. Llega al suelo. Y sigue bajando.",
+   "plano_previsto": "Caída continua pegada al cable por el patio de luces, ventana a ventana, hasta atravesar el suelo."
+  },
+  {
+   "id": "p5_anillo",
+   "visual": "anillo_cimientos",
+   "texto": "¿Y qué hay ahí abajo? En un edificio nuevo, un anillo de cobre enterrado antes de echar los cimientos, que da la vuelta entera al edificio. Eso es la tierra: tierra.",
+   "titulo": "ESTO ES LA TIERRA",
+   "plano_previsto": "El terreno cortado: zanja, zapatas y un aro de cobre desnudo que rodea toda la planta del edificio."
+  },
+  {
+   "id": "p5_viejo",
+   "visual": "pica_patio",
+   "texto": "En un bloque viejo como este se puede resolver clavando barras de metal en el patio. A una de esas barras llega el cable del quinto.",
+   "plano_previsto": "El patio de luces en sección: una pica de cobre entra en el suelo y el cable verde se atornilla a ella."
+  },
+  {
+   "id": "p5_averia",
+   "visual": "p5_salta",
+   "texto": "Así que en el quinto, el cable pelado toca la chapa, la fuga cae por el verde hasta el patio, y el diferencial corta. Con la cocina vacía.",
+   "plano_previsto": "De un tirón: chispa dentro de la lavadora, luz bajando cinco plantas, palanca que cae, cocina apagada y sin nadie."
+  },
+  {
+   "id": "final_bloque",
+   "visual": "bloque_final",
+   "texto": "La misma avería, la misma noche. Arriba, una cocina apagada y nadie herido. Abajo, tres lavadoras esperando a que alguien las toque.",
+   "capitulo": "Qué hacer mañana",
+   "plano_previsto": "El bloque entero de frente, alejándose: quinto y cuarto a oscuras, los otros tres encendidos."
+  },
+  {
+   "id": "obliga",
+   "visual": "p1_hoy",
+   "texto": "¿Y no obligan a ponerse al día? En general, no. El reglamento nuevo se aplica a lo que se instala o se reforma. Por eso el primero sigue como en el sesenta y nueve.",
+   "sub": "¿Y no obligan a ponerse al día? En general, no. El reglamento nuevo se aplica a lo que se instala o se reforma. Por eso el primero sigue como en el 69.",
+   "plano_previsto": "El enchufe de dos agujeros del primero, con luz de la mañana siguiente; encima, en transparencia, pasan las décadas."
+  },
+  {
+   "id": "haz1",
+   "visual": "cuadro_zoom",
+   "texto": "Mañana, ve a tu cuadro. Busca una pieza con un botón que pone T o test, y al lado treinta miliamperios, o cero coma cero tres amperios.",
+   "sub": "Mañana, ve a tu cuadro. Busca una pieza con un botón que pone T o test, y al lado 30 miliamperios, o 0,03 amperios.",
+   "plano_previsto": "Cuadro de una casa a la luz del día; recorrido por los interruptores hasta la pieza, con las dos inscripciones señaladas."
+  },
+  {
+   "id": "haz2",
+   "visual": "boton_test",
+   "texto": "Pulsa el botón. Tiene que saltar en el acto. Si no salta, o si en tu cuadro no hay ninguna pieza así, llama a un electricista. Eso es lo primero.",
+   "plano_previsto": "Un dedo aprieta el botón, la palanca cae y la casa se apaga; se rearma y vuelve la luz."
+  },
+  {
+   "id": "haz3",
+   "visual": "medidor_tierra",
+   "texto": "Pero ese botón no prueba tu toma de tierra: solo prueba el diferencial. Para la tierra, pide que la midan en el salón y los dormitorios, no solo en la cocina.",
+   "plano_previsto": "Un medidor enchufado en el salón, luego en el dormitorio: en uno marca bien, en el otro no encuentra nada."
+  },
+  {
+   "id": "haz4",
+   "visual": "lavadora_desenchufa",
+   "texto": "Y si hoy mismo un aparato te da calambre, no lo toques más. Corta la luz desde el cuadro, deja de usarlo, y que lo miren.",
+   "plano_previsto": "La mano del principio se detiene a un palmo de la lavadora, retrocede y se va hacia el cuadro."
+  },
+  {
+   "id": "veredicto",
+   "visual": "amanece_bloque",
+   "texto": "Veredicto: el calambre no es una manía de la lavadora, es tu casa avisando. Primero, el diferencial. Después, la tierra. Y nunca te fíes de un enchufe por fuera.",
+   "veredicto": true,
+   "titulo": "TU CASA AVISA",
+   "plano_previsto": "Amanece. El hilo de luz verde sube desde los cimientos y enciende las cinco cocinas, una a una."
+  },
+  {
+   "id": "puente",
+   "visual": "pared_fria",
+   "texto": "Y ya que estás mirando detrás de la pared, hay otra cosa que falta en muchas casas de esos años. Esa no da calambre. Da frío.",
+   "plano_previsto": "La pared de la cocina se abre por el otro lado: ladrillo, hueco vacío, ladrillo. Entra vaho de la calle."
+  }
+ ]
+}

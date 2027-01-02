@@ -6,6 +6,7 @@
   {"duda": "¿Por qué sale moho en las esquinas del techo? (puentes térmicos)", "visuales": ["clima_humedad", "seccion"], "fuente": "CTE DB-HE / DB-HS; IDAE"},
   {"duda": "Busca el año de tu casa: qué tiene por dentro", "visuales": ["epocas", "tabla", "seccion"], "fuente": "normativa.json (BOE)"},
   {"duda": "¿Cuánto cuesta de verdad la calefacción eléctrica frente al gas?", "visuales": ["clima_frio", "grafica"], "fuente": "datos/pvpc.csv (REE); CNMC tarifa TUR de gas"},
+  {"duda": "¿Por qué te da calambre la lavadora si funciona bien?", "visuales": ["cifra", "tabla", "grafica"], "fuente": "normativa.json → electricidad; INSST NTP 400; INE Censo 2021 (guion en temas/calambre_lavadora.json)"},
   {"duda": "¿Tu instalación eléctrica es de 1973? Cómo saberlo", "visuales": ["enchufe", "tabla"], "fuente": "normativa.json → electricidad (REBT 1973 y 2002)"},
   {"duda": "¿Por qué tu piso es un horno en verano?", "visuales": ["clima_calor", "clima_aislado"], "fuente": "CTE DB-HE; AEMET (temperaturas)"},
   {"duda": "¿Merece la pena cambiar las ventanas?", "visuales": ["clima_frio", "clima_aislado", "grafica"], "fuente": "IDAE; CTE DB-HE (transmitancias)"},
