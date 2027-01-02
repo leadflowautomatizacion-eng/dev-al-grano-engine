@@ -1,0 +1,6 @@
+[
+ {"id": "leo_p1_n1", "voz": "es-ES-AlvaroNeural", "rate": "-4%", "pitch": "+0Hz", "texto": "Era un martes de finales de otoño, y yo estaba cincuenta metros bajo Park Avenue, pensando en qué cenaría Vera aquella noche."},
+ {"id": "leo_p1_n2", "voz": "es-ES-AlvaroNeural", "rate": "-4%", "pitch": "+0Hz", "texto": "No hubo terremoto. Tampoco un trueno. Hubo un segundo en el que mi propio paso me levantó medio metro del suelo."},
+ {"id": "leo_p1_n1_grave", "voz": "es-ES-AlvaroNeural", "rate": "-8%", "pitch": "-6Hz", "texto": "Era un martes de finales de otoño, y yo estaba cincuenta metros bajo Park Avenue, pensando en qué cenaría Vera aquella noche."},
+ {"id": "leo_p1_n1_mx", "voz": "es-MX-JorgeNeural", "rate": "-4%", "pitch": "+0Hz", "texto": "Era un martes de finales de otoño, y yo estaba cincuenta metros bajo Park Avenue, pensando en qué cenaría Vera aquella noche."}
+]
