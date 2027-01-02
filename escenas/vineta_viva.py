@@ -67,9 +67,21 @@ class Vineta:
         self.idx = idx
         self.shaders = [t.makeShader(skia.TileMode.kClamp, skia.TileMode.kClamp, skia.SamplingOptions(skia.FilterMode.kLinear)) for t in texturas]
 
-    def dibujar(self, c, asas, t, zoom, cx, cy, dx=0, dy=0, rot=0, W=1920, H=1080, parpadeo=0, alpha=255):
-        """asas: [(x, y, radio, fn(t)->(ddx, ddy) | ('rot', ang_fn))] en píxeles de la imagen."""
+    def profundidad(self, npy):
+        """mapa de profundidad (0 lejos .. 1 cerca) muestreado en los vértices: cámara 2.5D"""
+        d = np.load(npy).astype(np.float32)
+        xi = np.clip(self.gx.astype(int), 0, d.shape[1] - 1); yi = np.clip(self.gy.astype(int), 0, d.shape[0] - 1)
+        self.prof = d[yi, xi]
+        return self
+
+    def dibujar(self, c, asas, t, zoom, cx, cy, dx=0, dy=0, rot=0, W=1920, H=1080, parpadeo=0, alpha=255, cam3d=None):
+        """asas: [(x, y, radio, fn(t)->(ddx, ddy) | ('rot', ang_fn))] en píxeles de la imagen.
+        cam3d=(px, py, dolly): lo cercano se desplaza px/py más que lo lejano y se acerca más con el dolly."""
         X, Y = self.gx.copy(), self.gy.copy()
+        if cam3d is not None and hasattr(self, "prof"):
+            px, py, dol = cam3d; d = self.prof - .35
+            X = X + d * px; Y = Y + d * py
+            X = cx + (X - cx) * (1 + dol * np.maximum(d, -.2)); Y = cy + (Y - cy) * (1 + dol * np.maximum(d, -.2))
         for hx, hy, r, fn in asas:
             wgt = np.exp(-((self.gx - hx) ** 2 + (self.gy - hy) ** 2) / (2 * r * r))
             v = fn(t)
