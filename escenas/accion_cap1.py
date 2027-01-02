@@ -7,6 +7,8 @@ import math, os, random, subprocess, sys
 import numpy as np, skia
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "stickman"))
 from motor import P, col, Post, Subs, mezclar, noise, W, H
+from vineta_viva import Vineta, texturas_parpadeo, nivel_parpadeo
+S = math.sin
 
 FPS = 30
 T_N2 = 9.2                       # entrada de la segunda frase
@@ -18,6 +20,29 @@ class Escena:
     def __init__(self, d):
         L = lambda n: skia.Image.open(os.path.join(d, n))
         self.caminar, self.cara, self.tunel, self.leo = L("caminar.jpg"), L("cara.jpg"), L("tunel_vacio.jpg"), L("leo_flota.png")
+        J = lambda n: os.path.join(d, n)
+        self.v_caminar = Vineta([self.caminar] * 3)
+        self.v_cara = Vineta(texturas_parpadeo(J("cara.jpg"), [(843, 418, 90, 54), (1160, 418, 88, 54)]))
+        self.v_leo = Vineta(texturas_parpadeo(J("leo_flota.png"), [(933, 189, 17, 13), (996, 189, 15, 13)]), nx=64, ny=36)
+        w = 2 * math.pi
+        self.asas_caminar = [(655, 830, 45, lambda t: (9 * S(w * .9 * t), 0)), (712, 835, 45, lambda t: (-9 * S(w * .9 * t), 0)),
+                             (612, 650, 35, lambda t: (-6 * S(w * .9 * t), 0)), (772, 650, 35, lambda t: (6 * S(w * .9 * t), 0)),
+                             (690, 520, 120, lambda t: (0, -3 * abs(S(w * .9 * t))))]
+        resp = lambda t: S(w * t / 2.1)
+        self.asas_cara = [(1000, 1050, 330, lambda t: (0, -7 * resp(t))),
+                          (680, 930, 200, lambda t: (0, -5 * resp(t))), (1320, 930, 200, lambda t: (0, -5 * resp(t))),
+                          (1000, 420, 520, lambda t: ("rot", .010 * noise(t * 1.3, 8) + .004 * S(t * 11), 1000, 880)),
+                          (690, 180, 160, lambda t: (6 * S(t * 1.7), 2 * S(t * 2.1))), (1320, 200, 160, lambda t: (-5 * S(t * 1.5 + 1), 2 * S(t * 1.9))),
+                          (1000, 40, 230, lambda t: (7 * S(t * 1.2 + 2), 0)),
+                          (985, 735, 38, lambda t: (0, 4 * (.5 + .5 * resp(t))))]
+        self.asas_leo = [(720, 430, 170, lambda t: ("rot", .13 * S(t * 2.3), 880, 330)),
+                         (1235, 385, 135, lambda t: ("rot", .11 * S(t * 2.0 + 1), 1100, 335)),
+                         (1010, 880, 170, lambda t: ("rot", .08 * S(t * 1.7), 990, 610)),
+                         (1245, 830, 165, lambda t: ("rot", .11 * S(t * 1.9 + 2), 1090, 610)),
+                         (945, 140, 70, lambda t: (5 * S(t * 3.1), -3 + 2 * S(t * 2.7))),
+                         (865, 430, 85, lambda t: (3 * S(t * 4.1), -6 * S(t * 3.3))), (1110, 490, 70, lambda t: (-3 * S(t * 3.7), -5 * S(t * 4.2))),
+                         (940, 205, 95, lambda t: ("rot", .05 * S(t * 1.4), 955, 280)),
+                         (1000, 480, 160, lambda t: (0, -5 * S(w * t / 1.6)))]
         self.post = Post(); rnd = random.Random(4)
         self.polvo = [(rnd.random() * W, rnd.random() * H, rnd.uniform(1, 3.2), rnd.random() * 9, rnd.uniform(.2, .8)) for _ in range(110)]
         self.gotas = [(rnd.random() * W, rnd.random() * H, rnd.uniform(5, 13), rnd.random() * 7) for _ in range(34)]
@@ -52,7 +77,7 @@ class Escena:
             u = t / CORTE_1
             z = 1.0 + .16 * ease(u); cx = 1000 - 240 * ease(u); cy = 580 + 10 * ease(u)
             bob = 4 * math.sin(t * 2 * math.pi * .9); sway = 3 * math.sin(t * math.pi * .9)
-            self.imagen(c, self.caminar, z, cx, cy, sway, bob)
+            self.v_caminar.dibujar(c, self.asas_caminar, t, z, cx, cy, sway, bob)
             self.luces(c, [(497, 292, 26), (983, 480, 12), (1137, 530, 8), (1688, 380, 26), (1520, 505, 10), (1470, 545, 7)],
                        z, cx, cy, t, sway, bob)
             self.polvo_draw(c, t)
@@ -66,7 +91,7 @@ class Escena:
             z = 1.05 + .14 * ease(u) + .012 * lat
             tr = .8 + 3.5 * u
             dx, dy = tr * noise(t * 9, 1), tr * noise(t * 9, 2)
-            self.imagen(c, self.cara, z, 1000, 470 - 40 * ease(u), dx, dy)
+            self.v_cara.dibujar(c, self.asas_cara, t, z, 1000, 470 - 40 * ease(u), dx, dy, parpadeo=nivel_parpadeo(t - CORTE_1 + 1.0, 3, 1.6))
             self.polvo_draw(c, t, alpha=.6)
             c.drawRect(skia.Rect(0, 0, W, H), P("#ff3b1f", int(26 * lat)))
         else:                                             # 3. la gravedad falla
@@ -80,7 +105,10 @@ class Escena:
             ly = 30 - 75 * sube + (6 * math.sin(lv * 2.1) if lv > 0 else 1.5 * math.sin(k * 8))
             rot = (1.8 * math.sin(lv * 1.3) if lv > 0 else 0)
             c.drawOval(skia.Rect(780, 900, 1240, 985), P("#000000", int(120 - 70 * sube), blur=26))
-            self.imagen(c, self.leo, z * 1.02, cx, cy, sx * 1.3, sy * 1.3 + ly, rot)
+            amp = .35 if lv < 0 else min(1.0, .35 + lv)
+            asas = [(x, y, r, (lambda f, a: (lambda tt: (lambda v: (v[0], v[1] * a, v[2], v[3]) if v[0] == "rot" else (v[0] * a, v[1] * a))(f(tt))))(f, amp))
+                    for x, y, r, f in self.asas_leo]
+            self.v_leo.dibujar(c, asas, t, z * 1.02, cx, cy, sx * 1.3, sy * 1.3 + ly, rot, parpadeo=nivel_parpadeo(t, 5, 2.2))
             # gotas y piedras suspendidas que suben despacio
             for x, y, r, ph in self.piedras:
                 Y = y - (0 if lv < 0 else (120 * back(lv / 1.6) + lv * 18)) + 4 * math.sin(t * 1.5 + ph)
