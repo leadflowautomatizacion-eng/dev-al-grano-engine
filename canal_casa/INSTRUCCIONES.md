@@ -76,6 +76,16 @@ Hace falta `gh` con acceso al repositorio. Sin Actions: `--bucles-aqui` (mucho m
   (examen del resultado: parecido entre lo calculado y lo real por plano)
 - Si la granja da un plano por malo, mira la sección 10 (Problemas conocidos).
 
+### 4.5 Máquinas gratis de GitHub (úsalas siempre)
+- Cada plano 3D se reparte en GitHub Actions entre **hasta unas 20 máquinas a la vez**, gratis (el repo es público: minutos sin límite).
+- **No hay que hacer nada a mano**: la máquina lanza el workflow `render_bucle.yml`, espera y se baja los fotogramas.
+- Para verlo: pestaña **Actions** del repo (runs «Bucle <plano>»), o
+  ```bash
+  gh api "repos/leadflowautomatizacion-eng/dev-al-grano-engine/actions/workflows/render_bucle.yml/runs?per_page=5" --jq '.workflow_runs[]|[.display_title,.status,.conclusion]|@tsv'
+  ```
+- Si el repo pasara a privado, los minutos gratis tendrían límite mensual: avisa a NACHO antes.
+- Un visual nuevo debe ser tipo `actions` (plano entero) o `bucle` (si se repite exacto): nunca `vuelo`, que va en local y es mucho más lento.
+
 ## 5. Flujo de trabajo de un vídeo
 1. **Elegir tema** en `canal_casa/ideas.json` (los que no tienen `"hecho": true`) o uno nuevo que NACHO apruebe.
 2. **Buscar la fuente oficial** y apuntarla. Ni una cifra sin fuente.
