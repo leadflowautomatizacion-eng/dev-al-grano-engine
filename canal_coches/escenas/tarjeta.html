@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}
+body{width:100vw;height:100vh;overflow:hidden;background:radial-gradient(110% 90% at 25% 15%,#1b2433 0%,#0c1119 60%,#07090d 100%);color:#f4f6f8;font-family:Montserrat,Inter,"DejaVu Sans",Arial,sans-serif}
+#rej{position:absolute;inset:0;background-image:linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px);background-size:5vw 5vw}
+#tit{position:absolute;left:8vw;top:13vh;font-weight:900;font-size:5.6vw;letter-spacing:-.01em;max-width:80vw;line-height:1.05}
+#acc{position:absolute;left:8vw;top:12vh;width:.5vw;height:0;background:var(--a)}
+.l{position:absolute;left:8vw;display:flex;align-items:center;gap:2vw;font-size:3.1vw;font-weight:700;max-width:78vw}
+.i{width:4.6vw;height:4.6vw;flex:none}
+#f{position:absolute;right:6vw;bottom:7vh;font-size:1.35vw;color:#aeb7c4;letter-spacing:.06em;text-align:right;max-width:60vw}
+</style><div id="rej"></div><div id="acc"></div><div id="tit"></div><div id="ls"></div><div id="f"></div><script>
+const e=x=>{x=Math.max(0,Math.min(1,x));return 1-(1-x)**3};
+const ico={si:'<svg class="i" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#19c37d"/><path d="M13 25l7 7 15-16" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ no:'<svg class="i" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#ef4444"/><path d="M15 15l18 18M33 15L15 33" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>',
+ ojo:'<svg class="i" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#f5b400"/><path d="M24 12v15" stroke="#111" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="35" r="3.2" fill="#111"/></svg>'};
+let hecho=false;
+window.pintar=(t,d,x)=>{
+ document.body.style.setProperty('--a',x.acento||'#ff5a4f');
+ if(!hecho){document.getElementById('tit').textContent=x.titulo||'';
+  document.getElementById('ls').innerHTML=(x.lineas||[]).map((l,i)=>`<div class="l" id="l${i}" style="top:${36+i*15}vh">${ico[l.icono]||''}<span>${l.texto}</span></div>`).join('');
+  document.getElementById('f').textContent=x.fuente?('Fuente: '+x.fuente):'';hecho=true}
+ const T=document.getElementById('tit');T.style.opacity=e(t/.35);T.style.transform=`translateY(${(1-e(t/.5))*3}vh)`;
+ document.getElementById('acc').style.height=(e((t-.1)/.5)*13)+'vh';
+ (x.lineas||[]).forEach((l,i)=>{const L=document.getElementById('l'+i),k=e((t-.55-i*(x.paso||.9))/.45);L.style.opacity=k;L.style.transform=`translateX(${(1-k)*-4}vw) scale(${.96+.04*k})`});
+ const F=document.getElementById('f');F.style.opacity=e((t-1)/.5)*.95;
+ document.getElementById('rej').style.transform=`translateY(${-t*.5}vh)`;
+}
+</script>
