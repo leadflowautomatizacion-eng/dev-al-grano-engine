@@ -234,6 +234,7 @@ def bucles(d: Path, plan: dict, donde="actions"):
             continue
         if donde == "actions":
             pedidos[_bucle_en_actions(Path(b["escena"]), b["plano"], b["frames"], carpeta, desde=b.get("desde", 1),
+                                      por_trabajo=max(4, math.ceil(b["frames"] / 200)),   # Actions admite 256 trabajos por run
                                       tiempos=(d / "tiempos.json").read_text())] = (b["plano"], carpeta)
             time.sleep(3)
         else:
@@ -431,12 +432,13 @@ class Rotulos:
                 dicha = a <= t
                 activa = a <= t < b + .05
                 col = self.acento if activa else ("#ffffff" if dicha else "#aab4c3")
-                esc = 1 + .08 * _suave(1 - abs((t - a) / .12 - 1)) if activa else 1
-                if esc != 1:
+                esc = 1 + .05 * _suave(1 - abs((t - a) / .12 - 1)) if activa else 1
+                if esc != 1:                                   # crece desde su centro: nunca se come el espacio
+                    ww = self.f_sub.measureText(w)
                     c.save()
-                    c.translate(x, y)
+                    c.translate(x + ww / 2, y)
                     c.scale(esc, esc)
-                    c.drawString(w, 0, 0, self.f_sub, _pintura(col, alfa))
+                    c.drawString(w, -ww / 2, 0, self.f_sub, _pintura(col, alfa))
                     c.restore()
                 else:
                     c.drawString(w, x, y, self.f_sub, _pintura(col, alfa))

@@ -3,13 +3,13 @@
 body{width:100vw;height:100vh;overflow:hidden;background:radial-gradient(110% 90% at 25% 15%,#18202c 0%,#0b1017 60%,#06080c 100%);color:#f4f6f8;font-family:Montserrat,Inter,"DejaVu Sans",Arial,sans-serif}
 #tit{position:absolute;left:7vw;top:7vh;font-weight:900;font-size:3.8vw}
 #sub{position:absolute;left:7vw;top:16.5vh;font-size:1.6vw;color:#aeb7c4}
-#filas{position:absolute;left:7vw;right:7vw;top:23vh;bottom:13vh;display:flex;flex-direction:column;justify-content:space-between}
+#filas{position:absolute;left:7vw;right:7vw;top:23vh;bottom:25vh;display:flex;flex-direction:column;justify-content:space-between}
 .f{display:flex;align-items:center;gap:2.2vw;padding:1.1vh 1.4vw;border-radius:1vw;background:#ffffff08;border:2px solid transparent}
 .f.on{background:color-mix(in srgb,var(--a) 18%,transparent);border-color:var(--a)}
-.a{font-weight:900;font-size:2.3vw;width:19vw;flex-shrink:0;white-space:nowrap;color:var(--a)}
-.t{font-size:1.7vw;line-height:1.25}
+.a{font-weight:900;font-size:2.0vw;width:19vw;flex-shrink:0;white-space:nowrap;color:var(--a)}
+.t{font-size:1.5vw;line-height:1.25}
 .t b{font-weight:800}
-#f{position:absolute;right:6vw;bottom:5vh;font-size:1.2vw;color:#aeb7c4;max-width:80vw;text-align:right}
+#f{position:absolute;right:6vw;top:8vh;font-size:1.1vw;color:#aeb7c4;max-width:40vw;text-align:right}
 </style><div id="tit"></div><div id="sub"></div><div id="filas"></div><div id="f"></div><script>
 // filas aparecen una a una; «resalta» (índice o lista) se ilumina al final. Determinista: depende solo de t.
 const e=x=>{x=Math.max(0,Math.min(1,x));return 1-(1-x)**3};let ok=false;

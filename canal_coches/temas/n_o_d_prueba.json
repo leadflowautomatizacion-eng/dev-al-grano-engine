@@ -2,39 +2,138 @@
  "id": "n_o_d_prueba",
  "titulo": "¿N o D en el semáforo? Tu caja automática por dentro",
  "descripcion": "Qué pasa dentro de una caja automática cuando paras en un semáforo con la D puesta, y qué cambia si pasas a N. Con la recomendación del RACE.",
- "voz": "es-ES-AlvaroNeural", "rate": "+6%",
- "miniatura": {"texto": "¿N O D?|EN EL|SEMÁFORO", "resalta": 0, "sello": "POR DENTRO 3D"},
- "fuentes": ["RACE, «¿Poner la N en los semáforos con un coche automático ahorra combustible o daña?», 20/10/2026. race.es/poner-n-semaforos-coche-automatico"],
- "etiquetas_yt": ["caja automática", "N o D semáforo", "convertidor de par", "coche automático", "mecánica 3D"],
+ "voz": "es-ES-AlvaroNeural",
+ "rate": "+6%",
+ "miniatura": {
+  "texto": "¿N O D?|EN EL|SEMÁFORO",
+  "resalta": 0,
+  "sello": "POR DENTRO 3D"
+ },
+ "fuentes": [
+  "RACE, «¿Poner la N en los semáforos con un coche automático ahorra combustible o daña?», 20/10/2026. race.es/poner-n-semaforos-coche-automatico"
+ ],
+ "etiquetas_yt": [
+  "caja automática",
+  "N o D semáforo",
+  "convertidor de par",
+  "coche automático",
+  "mecánica 3D"
+ ],
  "escenas": [
-  {"id": "e1", "visual": "palanca", "titulo": "¿N O D?", "miniatura": true,
+  {
+   "id": "e1",
+   "visual": "palanca",
+   "titulo": "¿N o D?",
+   "miniatura": true,
    "texto": "¿Pones la N en cada semáforo con tu coche automático? Mira lo que pasa por dentro.",
-   "sub": "¿Pones la N en cada semáforo con tu coche automático? Mira lo que pasa por dentro."},
-  {"id": "e2", "visual": "conv_general", "capitulo": "Qué pasa en D",
+   "sub": "¿Pones la N en cada semáforo con tu coche automático? Mira lo que pasa por dentro."
+  },
+  {
+   "id": "e2",
+   "visual": "conv_general",
+   "capitulo": "Qué pasa en D",
    "texto": "Con la D puesta y el pie en el freno, el motor sigue girando, pero las ruedas no.",
    "sub": "Con la D puesta y el pie en el freno, el motor sigue girando, pero las ruedas no.",
-   "etiquetas": [{"ancla": "conv_general:bomba", "texto": "Bomba: gira con el motor", "desde": 0.6, "lado": "izq"},
-                 {"ancla": "conv_general:turbina", "texto": "Turbina: va a las ruedas", "desde": 2.2, "lado": "der"}]},
-  {"id": "e3", "visual": "conv_aceite",
+   "etiquetas": [
+    {
+     "ancla": "conv_general:bomba",
+     "texto": "Bomba: gira con el motor",
+     "desde": 0.6,
+     "lado": "izq"
+    },
+    {
+     "ancla": "conv_general:turbina",
+     "texto": "Turbina: va a las ruedas",
+     "desde": 2.2,
+     "lado": "der"
+    }
+   ]
+  },
+  {
+   "id": "e3",
+   "visual": "conv_aceite",
    "texto": "Entre las dos hay aceite. Resbala, y por eso el motor no se cala aunque el coche esté parado.",
    "sub": "Entre las dos hay aceite. Resbala, y por eso el motor no se cala aunque el coche esté parado.",
-   "etiquetas": [{"ancla": "conv_aceite:aceite", "texto": "Aceite en circulación", "desde": 0.4, "lado": "der"}]},
-  {"id": "e4", "visual": "embragues", "capitulo": "Qué pasa en N",
+   "etiquetas": [
+    {
+     "ancla": "conv_aceite:aceite",
+     "texto": "Aceite en circulación",
+     "desde": 0.4,
+     "lado": "der"
+    }
+   ]
+  },
+  {
+   "id": "e4",
+   "visual": "embragues",
+   "capitulo": "Qué pasa en N",
    "texto": "Si pasas a N, se sueltan los embragues de dentro de la caja. Y al volver a D, se tienen que apretar otra vez.",
    "sub": "Si pasas a N, se sueltan los embragues de dentro de la caja. Y al volver a D, se tienen que apretar otra vez.",
-   "etiquetas": [{"ancla": "embragues:discos", "texto": "Discos de embrague", "desde": 0.5, "lado": "der"},
-                 {"ancla": "embragues:piston", "texto": "Pistón hidráulico", "desde": 1.6, "lado": "izq"}]},
-  {"id": "e5", "visual": "tarjeta", "capitulo": "¿Ahorra o rompe?",
+   "etiquetas": [
+    {
+     "ancla": "embragues:discos",
+     "texto": "Discos de embrague",
+     "desde": 0.5,
+     "lado": "der"
+    },
+    {
+     "ancla": "embragues:piston",
+     "texto": "Pistón hidráulico",
+     "desde": 1.6,
+     "lado": "izq"
+    }
+   ]
+  },
+  {
+   "id": "e5",
+   "visual": "tarjeta",
+   "capitulo": "¿Ahorra o rompe?",
    "texto": "Según el RACE, poner la N en un semáforo corto no supone un ahorro significativo de combustible. Y por sí solo, tampoco suele provocar una avería.",
    "sub": "Según el RACE, poner la N en un semáforo corto no supone un ahorro significativo de combustible. Y por sí solo, tampoco suele provocar una avería.",
-   "datos": {"titulo": "Poner la N en cada semáforo", "acento": "#ff5a4f", "paso": 2.6,
-             "lineas": [{"icono": "no", "texto": "No ahorra combustible de forma significativa"}, {"icono": "ojo", "texto": "Por sí solo no suele provocar una avería"}],
-             "fuente": "RACE, 20/10/2026"}},
-  {"id": "e6", "visual": "tarjeta", "capitulo": "Veredicto",
+   "datos": {
+    "titulo": "Poner la N en cada semáforo",
+    "acento": "#ff5a4f",
+    "paso": 2.6,
+    "lineas": [
+     {
+      "icono": "no",
+      "texto": "No ahorra combustible de forma significativa"
+     },
+     {
+      "icono": "ojo",
+      "texto": "Por sí solo no suele provocar una avería"
+     }
+    ],
+    "fuente": "RACE, 20/10/2026"
+   }
+  },
+  {
+   "id": "e6",
+   "visual": "tarjeta",
+   "capitulo": "Veredicto",
    "texto": "Así que en un semáforo normal: D y pie en el freno. La N, solo si hay un motivo. Y si tu manual dice otra cosa, manda el manual.",
    "sub": "Así que en un semáforo normal: D y pie en el freno. La N, solo si hay un motivo. Y si tu manual dice otra cosa, manda el manual.",
-   "datos": {"titulo": "Veredicto", "acento": "#19c37d", "paso": 2.0,
-             "lineas": [{"icono": "si", "texto": "Semáforo normal: D y freno pisado"}, {"icono": "ojo", "texto": "N solo con un motivo concreto"}, {"icono": "si", "texto": "Manda el manual de tu coche"}],
-             "fuente": "RACE, 20/10/2026"}}
+   "datos": {
+    "titulo": "Veredicto",
+    "acento": "#19c37d",
+    "paso": 2.0,
+    "lineas": [
+     {
+      "icono": "si",
+      "texto": "Semáforo normal: D y freno pisado"
+     },
+     {
+      "icono": "ojo",
+      "texto": "N solo con un motivo concreto"
+     },
+     {
+      "icono": "si",
+      "texto": "Manda el manual de tu coche"
+     }
+    ],
+    "fuente": "RACE, 20/10/2026"
+   },
+   "veredicto": true
+  }
  ]
 }
