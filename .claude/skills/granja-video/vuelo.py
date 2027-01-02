@@ -118,6 +118,34 @@ def alzar(cam: dict, zb: np.ndarray, m: np.ndarray, s: float) -> np.ndarray:
     return np.where(m, cv2.GaussianBlur(v, (3, 3), .8), cv2.GaussianBlur(v, (3, 3), .8) * .5)
 
 
+def alisar(z: np.ndarray) -> np.ndarray:
+    """En humo, polvo y follaje la distancia salta de un píxel a otro y deja puntos sueltos. Ahí, y solo ahí, manda la mediana."""
+    g = (1 / np.maximum(z, 1e-3)).astype(np.float32)
+    m = cv2.medianBlur(g, 5)
+    raro = np.abs(g - m) > .03 * np.maximum(m, 1e-6)
+    iguales = sum(np.abs(np.roll(g, (i, j), (0, 1)) - g) < .02 * g for i in (-1, 0, 1) for j in (-1, 0, 1) if i or j)
+    suelto = raro & (iguales < 2)              # un alminar o un mástil de un píxel sí tiene vecinos iguales
+    zona = cv2.dilate((cv2.blur(raro.astype(np.float32), (11, 11)) > .14).astype(np.uint8), np.ones((7, 7), np.uint8)) > 0
+    return np.where(zona, 1 / cv2.medianBlur(m, 5), np.where(suelto, 1 / m, z)).astype(np.float32)
+
+
+def nitidez(im: np.ndarray) -> float:
+    return float(cv2.Laplacian(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY), cv2.CV_32F).var())
+
+
+def enfocar(im: np.ndarray, meta: float) -> np.ndarray:
+    """Recolocar píxeles ablanda. Devuelve la nitidez justa de las imágenes reales: sin esto el vídeo «late» en cada una."""
+    x = im.astype(np.float32)
+    d = x - cv2.GaussianBlur(x, (0, 0), .8)
+    lx, ld = (cv2.Laplacian(cv2.cvtColor(q, cv2.COLOR_BGR2GRAY), cv2.CV_32F) for q in (x, d))
+    v, w = float(lx.var()), float(ld.var())
+    c = float(((lx - lx.mean()) * (ld - ld.mean())).mean())
+    if meta <= v or w <= 1e-6:
+        return im
+    k = min((-c + (c * c + w * (meta - v)) ** .5) / w, .6)
+    return np.clip(x + k * d + .5, 0, 255).astype(np.uint8)
+
+
 class Vuelo:
     def __init__(self, carpeta: Path):
         self.d = Path(carpeta)
@@ -129,7 +157,7 @@ class Vuelo:
         if f not in self._c:
             for k in sorted(self._c, key=lambda k: abs(k - f))[3:]:
                 del self._c[k]
-            self._c[f] = (cv2.imread(str(self.d / f"{f:06d}.png")), np.load(self.d / f"{f:06d}.npy").astype(np.float32))
+            self._c[f] = (cv2.imread(str(self.d / f"{f:06d}.png")), alisar(np.load(self.d / f"{f:06d}.npy").astype(np.float32)))
         return self._c[f]
 
     def fotograma(self, f: int, sin=()) -> tuple[np.ndarray, float]:
@@ -180,7 +208,8 @@ class Vuelo:
         borde = (cv2.dilate(g, np.ones((3, 3))) > 1.06 * cv2.erode(g, np.ones((3, 3)))).astype(np.float32)
         borde = (cv2.blur(borde, (3, 3)) * .8)[..., None]
         out = (out * (1 - borde) + cv2.GaussianBlur(out, (3, 3), .8) * borde + .5).astype(np.uint8)
-        return out, float(falta.mean())
+        u = sum(c[3] * nitidez(self.clave(c[4])[0]) for c in capas) / max(1e-6, sum(c[3] for c in capas))
+        return enfocar(out, u), float(falta.mean())
 
 
 def camaras_entre(reales: list[dict], ts: list[float]) -> dict:

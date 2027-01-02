@@ -279,8 +279,9 @@ def hacer_guion(p, e) -> bool:
     d.mkdir(parents=True, exist_ok=True)
     claves, reg = claves_guion(e), d / "registro.txt"
     hecha = lambda f: (d / f"{f:06d}.png").exists() and (d / f"{f:06d}.json").exists()  # noqa: E731
-    ex = e["desde"] + (e["hasta"] - e["desde"]) // 2
-    ex = next((f for f in range(ex, e["hasta"]) if f not in claves), None)
+    i = len(claves) // 2                       # examen a un tercio entre dos reales del centro: ni pegado a una ni donde irá una extra
+    ex = claves[i - 1] + (claves[i] - claves[i - 1] + 1) // 3 if i else None
+    ex = ex if ex not in claves else None
     previos = json.loads((d / "plan.json").read_text())["claves"] if (d / "plan.json").exists() else []
     claves = sorted({*claves, *[k for k in previos if e["desde"] <= k <= e["hasta"]]})
     for vuelta in range(2 if e["extra"] else 1):
@@ -399,7 +400,7 @@ def revisar(p) -> int:
         for f in w.plan["examen"]:
             real = cv2.imread(str(carpeta(p, e) / f"{f:06d}.png"))
             im, h = w.fotograma(f)
-            (db, ss), zona = parecido(im, real), peor_zona(im, real)
+            (db, ss), zona = parecido(*(cv2.resize(x, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA) for x in (im, real))), peor_zona(im, real)      # a mitad: el grano de cada render no cuenta; 2 px de desajuste ya bajan a 80 %
             cv2.imwrite(str(ex / f"{e['id']}_{f}.jpg"), np.vstack([im, real]))
             linea = f"{e['id']}: calculado frente a real, {ss:.1%} parecido, {db} dB, {h:.1%} sin dato, peor zona {zona:.0f}/255"
             crece = e["motor"] == "guion" and zona > 25 and ss >= .9      # obra a otra altura: se mira, no se suspende

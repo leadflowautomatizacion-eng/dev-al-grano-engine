@@ -38,7 +38,7 @@ General: `fps`, `ancho`, `alto`, `kbps` (80000 por defecto; para YouTube bastan 
 
 ## Blender sin GPU (0 $): prueba esto primero
 - `hacer` renderiza en la máquina de la sesión si no hay GPU. El ruido se limpia fuera de Blender y, si falta memoria, sigue donde iba.
-- Medido en una ciudad muy pesada con 2.600 personas (4 núcleos, 16 GB más 12 GB en disco, 1920×1080, 6 muestras): alrededor de 1 minuto por imagen real y 96 % de parecido con el mismo render en GPU. Mide tres imágenes antes de prometer plazos.
+- Medido en una ciudad muy pesada que crece, con 2.600 personas (4 núcleos, 16 GB más 12 GB en disco, 1920×1080, 6 muestras): 50-55 s por imagen real. Un minuto de vídeo a 30 fps = 74 imágenes reales, 70 min de render sin cortes y 9 min de montaje. Los 1.727 fotogramas restantes se calculan: 92-95 % de parecido con el render de verdad. Mide tres imágenes antes de prometer plazos.
 - Si se queda sin memoria, la granja añade disco como memoria cuando puede. Si aun así no cabe, baja `textura` a 512 y díselo al usuario: en planos cercanos se nota.
 - La sesión se borra si queda parada: lanza por partes y entrega cada plano según sale.
 
@@ -57,7 +57,7 @@ Lo que existe en una imagen real y en la siguiente no se detecta con la profundi
 Límites: lo que se mueve (gente cercana, barcos, sombras) sale doble o a saltos; en agua brillante, cristal y espejos los reflejos se funden; en follaje fino puede haber bordes sucios.
 
 ## Examen: no entregar sin `QA: OK`
-Compara un fotograma calculado con el mismo renderizado de verdad. Mira además las imágenes de `produccion/<id>/examen/` y un trozo en movimiento: gente pequeña duplicada puede no hacer saltar el aviso.
+Compara un fotograma calculado, lejos de las imágenes reales, con el mismo renderizado de verdad. Se mide a mitad de tamaño para no contar el grano: por debajo de 90 % suspende, y dos píxeles de desajuste ya dan 80 %. Mira además las imágenes de `produccion/<id>/examen/` y un trozo en movimiento: gente pequeña duplicada puede no hacer saltar el aviso.
 Si falla por movimiento, pasa esa escena a `todo` o saca lo que se mueve. Si falla por huecos, baja `hueco` a .002.
 
 ## IA de imagen a vídeo
