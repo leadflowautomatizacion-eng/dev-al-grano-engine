@@ -1,0 +1,14 @@
+{
+ "id": "enchufe_prueba",
+ "titulo": "¿Por qué oyes al vecino por el enchufe?",
+ "voz": "es-ES-AlvaroNeural", "rate": "+4%",
+ "fuentes": ["Real Decreto 1909/1981, NBE-CA-81 (condiciones acústicas)", "CTE DB-HR, apartado 2.1.1: DnT,A >= 50 dBA entre recintos protegidos de distintas unidades de uso"],
+ "escenas": [
+  {"id": "e1", "texto": "Si oyes la tele del vecino justo por el enchufe, no es mala suerte.", "sub": "Si oyes la tele del vecino justo por el enchufe, no es mala suerte.", "visual": "fachada"},
+  {"id": "e2", "texto": "En muchos pisos de los años setenta, tu enchufe y el del vecino comparten el mismo hueco de la pared, espalda con espalda.", "sub": "En muchos pisos de los años 70, tu enchufe y el del vecino comparten el mismo hueco de la pared, espalda con espalda.", "visual": "seccion"},
+  {"id": "e3", "texto": "Entre tu salón y el suyo solo quedan dos cajas de plástico y unos centímetros de ladrillo hueco.", "sub": "Entre tu salón y el suyo solo quedan dos cajas de plástico y unos centímetros de ladrillo hueco.", "visual": "enchufe"},
+  {"id": "e4", "texto": "Y el sonido siempre se cuela por el punto más débil.", "sub": "Y el sonido siempre se cuela por el punto más débil.", "visual": "ondas"},
+  {"id": "e5", "texto": "Esos pisos se hicieron antes de que existiera ninguna norma contra el ruido: la primera llegó en mil novecientos ochenta y uno.", "sub": "Esos pisos se hicieron antes de que existiera ninguna norma contra el ruido: la primera llegó en 1981.", "visual": "cifra", "datos": {"grande": "1981", "texto": "Primera norma de ruido en edificios", "nota": "NBE-CA-81"}},
+  {"id": "e6", "texto": "Hoy, el Código Técnico exige al menos cincuenta decibelios de aislamiento entre viviendas.", "sub": "Hoy, el Código Técnico exige al menos 50 decibelios de aislamiento entre viviendas.", "visual": "cifra", "datos": {"grande": "50 dBA", "texto": "Aislamiento mínimo entre viviendas", "nota": "CTE DB-HR"}}
+ ]
+}

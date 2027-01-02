@@ -1,0 +1,38 @@
+[
+ {
+  "id": "e1",
+  "voz": "es-ES-AlvaroNeural",
+  "rate": "+4%",
+  "texto": "Si oyes la tele del vecino justo por el enchufe, no es mala suerte."
+ },
+ {
+  "id": "e2",
+  "voz": "es-ES-AlvaroNeural",
+  "rate": "+4%",
+  "texto": "En muchos pisos de los años setenta, tu enchufe y el del vecino comparten el mismo hueco de la pared, espalda con espalda."
+ },
+ {
+  "id": "e3",
+  "voz": "es-ES-AlvaroNeural",
+  "rate": "+4%",
+  "texto": "Entre tu salón y el suyo solo quedan dos cajas de plástico y unos centímetros de ladrillo hueco."
+ },
+ {
+  "id": "e4",
+  "voz": "es-ES-AlvaroNeural",
+  "rate": "+4%",
+  "texto": "Y el sonido siempre se cuela por el punto más débil."
+ },
+ {
+  "id": "e5",
+  "voz": "es-ES-AlvaroNeural",
+  "rate": "+4%",
+  "texto": "Esos pisos se hicieron antes de que existiera ninguna norma contra el ruido: la primera llegó en mil novecientos ochenta y uno."
+ },
+ {
+  "id": "e6",
+  "voz": "es-ES-AlvaroNeural",
+  "rate": "+4%",
+  "texto": "Hoy, el Código Técnico exige al menos cincuenta decibelios de aislamiento entre viviendas."
+ }
+]
