@@ -48,3 +48,13 @@ Salida en `canal_casa/produccion/<id>/` (no se sube al repo): `<id>.mp4`, `qa/*.
 - Nada de imágenes o vídeo inventados por IA.
 - No se entrega sin `QA: OK` y sin revisar los fotogramas de `qa/`.
 - NACHO sube los vídeos: la máquina solo entrega el MP4.
+
+
+## Máquina actual (núcleo común)
+`python canal_casa/maquina.py canal_casa/temas/<id>.json` → voz con tiempos por palabra, render, montaje, música propia, miniatura, `publicacion.md` y QA.
+
+Visuales: `fachada`, `seccion`, `enchufe`, `ondas`, `clima_frio`, `clima_calor`, `clima_humedad`, `clima_aislado`, `epocas`, `cifra`, `tabla`, `grafica`.
+- Realismo: cielo HDRI, ladrillo, asfalto y acera PBR, sofás, mesas y plantas reales (Poly Haven CC0). `piezas.REALISTA = False` para volver a lo de código.
+- `datos/normativa.json`: tablas «Busca tu año» (aislamiento, ruido, electricidad) con su referencia del BOE. Marcar `verificado: true` tras mirarlas en boe.es.
+- `ideas.json`: banco de temas con fuente oficial. `temas/_plantilla_largo.json`: estructura de 8-10 min.
+- Revisar antes de renderizar: `python maquinas/revisar_guion.py canal_casa/temas/<id>.json`.
