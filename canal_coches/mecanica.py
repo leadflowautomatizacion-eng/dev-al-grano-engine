@@ -149,7 +149,7 @@ def pintura(color, nombre=None, rug=.25):
     return _principled(nombre or f"pintura_{color}", color, 0, rug, **{"Coat Weight": .6, "Coat Roughness": .08})
 
 
-def aceite(color="#ff8a1f", brillo=6.0):
+def aceite(color="#ff8a1f", brillo=14.0):
     return _principled(f"aceite_{color}", color, 0, .2, **{"Emission Color": (*_rgb(color), 1), "Emission Strength": brillo})
 
 
@@ -522,7 +522,7 @@ def convertidor_par(r=.15, prof=.11, alabes=28, cortar=True, z=0.0, nombre="conv
     ac = []
     mat_ac = aceite()
     for i in range(particulas):
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=r * .022, segments=10, ring_count=6)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=r * .03, segments=12, ring_count=8)
         o = bpy.context.object
         o.data.materials.append(mat_ac)
         o.parent = raiz

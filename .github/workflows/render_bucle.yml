@@ -1,0 +1,63 @@
+name: Render bucle 3D
+run-name: "Bucle ${{ inputs.plano }} ${{ inputs.etiqueta }}"
+
+# Reparte el render de un plano en bucle (piezas que giran) entre muchas máquinas gratuitas de GitHub Actions.
+# Lo lanza maquinas/nucleo.py; cada trabajo renderiza unos fotogramas con Blender (bpy) y los sube como artifact.
+
+on:
+  workflow_dispatch:
+    inputs:
+      escena: {description: "ruta de la escena .py", required: true, type: string}
+      plano: {description: "plano (variable PLANO)", required: true, type: string}
+      frames: {description: "fotogramas del bucle", required: true, default: "60", type: string}
+      por_trabajo: {description: "fotogramas por máquina", required: true, default: "4", type: string}
+      etiqueta: {description: "identificador de la petición", required: false, default: "", type: string}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      trozos: ${{ steps.p.outputs.trozos }}
+    steps:
+      - id: p
+        run: python3 -c "import json;n=int('${{ inputs.frames }}');k=int('${{ inputs.por_trabajo }}');print('trozos='+json.dumps([[a,min(n,a+k-1)] for a in range(1,n+1,k)]))" >> "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        trozo: ${{ fromJson(needs.plan.outputs.trozos) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/maquinas
+          key: recursos-polyhaven-v1
+      - run: pip install -q bpy==5.3.1 numpy
+      - name: Render
+        env:
+          PLANO: ${{ inputs.plano }}
+        run: |
+          mkdir -p out
+          python - <<'PY'
+          import os, runpy, bpy
+          a, b = ${{ matrix.trozo[0] }}, ${{ matrix.trozo[1] }}
+          runpy.run_path("${{ inputs.escena }}", run_name="escena")
+          S = bpy.context.scene
+          S.render.image_settings.file_format = "PNG"
+          for f in range(a, b + 1):
+              S.frame_set(f)
+              S.render.filepath = f"out/{f:05d}.png"
+              bpy.ops.render.render(write_still=True)
+              print("hecho", f, flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bucle-${{ inputs.plano }}-${{ matrix.trozo[0] }}
+          path: out/*.png
+          retention-days: 3

@@ -158,29 +158,86 @@ for f in range(1, frames + 1):
 '''
 
 
-def bucles(d: Path, plan: dict):
-    """Piezas que giran: se renderiza UNA vuelta exacta (la escena la hace cerrar) y se repite el tiempo que pida la voz."""
+def _bucle_en_actions(escena: Path, plano: str, frames: int, carpeta: Path, por_trabajo=4):
+    """Lanza el workflow render_bucle.yml (muchas máquinas gratis en paralelo) y baja los fotogramas a `carpeta`."""
+    api = f"repos/{GH_REPO}/actions/workflows/render_bucle.yml"
+    etiqueta = f"{int(time.time())}"
+    rel = escena.relative_to(REPO).as_posix()
+    sh("gh", "api", "-X", "POST", f"{api}/dispatches", "-f", "ref=main", "-f", f"inputs[escena]={rel}", "-f", f"inputs[plano]={plano}",
+       "-f", f"inputs[frames]={frames}", "-f", f"inputs[por_trabajo]={por_trabajo}", "-f", f"inputs[etiqueta]={etiqueta}")
+    return etiqueta
+
+
+def _esperar_actions(pedidos: dict):
+    """pedidos: {etiqueta: (plano, carpeta)}. Espera a que acaben los runs y descarga sus artifacts."""
+    api = f"repos/{GH_REPO}/actions/workflows/render_bucle.yml"
+    pend = dict(pedidos)
+    for _ in range(360):
+        runs = json.loads(sh("gh", "api", f"{api}/runs?per_page=30"))["workflow_runs"]
+        for r in runs:
+            for et, (plano, carpeta) in list(pend.items()):
+                if r["display_title"] == f"Bucle {plano} {et}" and r["status"] == "completed":
+                    if r["conclusion"] != "success":
+                        raise SystemExit(f"render en Actions de {plano} falló: {r['html_url']}")
+                    arts, pag = [], 1
+                    while True:
+                        a = json.loads(sh("gh", "api", f"repos/{GH_REPO}/actions/runs/{r['id']}/artifacts?per_page=100&page={pag}"))["artifacts"]
+                        arts += a
+                        if len(a) < 100:
+                            break
+                        pag += 1
+                    for a in arts:
+                        z = carpeta / "a.zip"
+                        z.write_bytes(subprocess.run(["gh", "api", f"repos/{GH_REPO}/actions/artifacts/{a['id']}/zip"], check=True, capture_output=True).stdout)
+                        zipfile.ZipFile(z).extractall(carpeta)
+                        z.unlink()
+                    print(f"[máquina] bucle {plano}: {len(list(carpeta.glob('*.png')))} fotogramas bajados de Actions", flush=True)
+                    del pend[et]
+        if not pend:
+            return
+        time.sleep(20)
+    raise SystemExit("los renders de Actions no terminaron en 2 horas")
+
+
+def bucles(d: Path, plan: dict, donde="actions"):
+    """Piezas que giran: se renderiza UNA vuelta exacta (la escena la hace cerrar) y se repite el tiempo que pida la voz.
+    donde = "actions" (reparte en GitHub Actions, gratis) o "aqui" (esta máquina)."""
     env = {**os.environ, "CASA_TIEMPOS": str(d / "tiempos.json"), "MAQ_PRODUCCION": str(d)}
     sc = d / "render_bucle.py"
     sc.write_text(RENDER_BUCLE)
     hechos: dict[str, Path] = {}
+    pedidos = {}
     for x in plan["bucles"]:
         b = x["_bucle"]
         clave = f"{b['escena']}::{b['plano']}"
         carpeta = d / "bucles" / b["plano"]
         carpeta.mkdir(parents=True, exist_ok=True)
-        if clave not in hechos:
+        if clave in hechos:
+            continue
+        hechos[clave] = carpeta
+        # anclas y créditos: se montan aquí sin renderizar (segundos)
+        subprocess.run([sys.executable, str(sc), b["escena"], b["plano"], "0", str(carpeta)], env=env, check=True, capture_output=True)
+        if len(list(carpeta.glob("*.png"))) >= b["frames"]:
+            continue
+        if donde == "actions":
+            pedidos[_bucle_en_actions(Path(b["escena"]), b["plano"], b["frames"], carpeta)] = (b["plano"], carpeta)
+            time.sleep(3)
+        else:
             r = subprocess.run([sys.executable, str(sc), b["escena"], b["plano"], str(b["frames"]), str(carpeta)], env=env)
             if r.returncode:
                 raise SystemExit(f"bucle {b['plano']}: Blender falló")
-            hechos[clave] = carpeta
+    if pedidos:
+        _esperar_actions(pedidos)
+    for x in plan["bucles"]:
+        b = x["_bucle"]
+        carpeta = d / "bucles" / b["plano"]
         clip = d / "bucles" / f"{x['id']}.mp4"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-framerate", str(FPS), "-i", str(carpeta / "%05d.png"),
                         "-t", f"{x['segundos'] + .2:.3f}", "-c:v", "libx264", "-crf", "12", "-pix_fmt", "yuv420p", str(clip)], check=True)
 
 
-def imagen(d: Path, plan: dict):
-    bucles(d, plan)
+def imagen(d: Path, plan: dict, donde="actions"):
+    bucles(d, plan, donde)
     env = {**os.environ, "CASA_TIEMPOS": str(d / "tiempos.json"), "MAQ_PRODUCCION": str(d)}
     r = subprocess.run([sys.executable, str(GRANJA / "granja.py"), "hacer", "proyecto.json", "--blender-aqui"], cwd=d, env=env)
     if r.returncode:
@@ -592,7 +649,7 @@ def ejecutar(canal: dict, argv=None):
     voz(t, d, canal)
     plan = planificar(t, d, canal)
     if "--solo-montaje" not in argv:
-        imagen(d, plan)
+        imagen(d, plan, "aqui" if "--bucles-aqui" in argv else "actions")
     salida = montar(t, d, plan, canal)
     ok = qa(t, d, salida, plan)
     miniatura(t, d, plan, canal, salida)
