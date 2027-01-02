@@ -1,0 +1,11 @@
+{
+  "id": "prueba_manitas",
+  "formato": "short",
+  "titulo": "Prueba de voz Manitas",
+  "voz": "es-ES-AlvaroNeural",
+  "velocidad": "+0%",
+  "escenas": [
+    { "texto": "Y la solución la lleva puesta. Esta piecita de la esquina. El purgador. Pero míralo bien, porque hay varios.", "clave": "purgador" },
+    { "texto": "El de ranura se abre con un destornillador plano. El de cuadradillo lleva su llave, que cuesta muy poco en cualquier ferretería.", "clave": "ferretería" }
+  ]
+}
