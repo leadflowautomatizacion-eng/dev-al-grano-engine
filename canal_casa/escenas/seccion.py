@@ -18,4 +18,5 @@ for p in (2, 3):
 arbol(-3, -2.6, semilla=1); arbol(15, -2.6, semilla=3)
 z3 = 3.6 + 3 * b["alto"]
 c = camara(30)
-vuelo(c, [(1, (8, -24, 8.5), (8, 3, 12.5)), (int(N * .55), (8, -7, 12.6), (8, 3, z3 + .9)), (N, (7.25, d["enchufe_y"] - .75, d["enchufe_z"] + .22), (8, d["enchufe_y"], d["enchufe_z"]))])   # termina en el enchufe del tabique
+vuelo(c, [(1, (8, -24, 8.5), (8, 3, 12.5)), (int(N * .55), (8, -7, 12.6), (8, 3, z3 + .9)), (int(N * .85), (6.4, d["enchufe_y"] - .6, d["enchufe_z"] + .9), (8, d["enchufe_y"], d["enchufe_z"])),   # rodea el mueble de la tele
+       (N, (7.25, d["enchufe_y"] - .75, d["enchufe_z"] + .22), (8, d["enchufe_y"], d["enchufe_z"]))])   # termina en el enchufe del tabique
