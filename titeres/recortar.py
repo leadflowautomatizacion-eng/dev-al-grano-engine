@@ -6,16 +6,15 @@ import numpy as np
 from PIL import Image
 
 def alfa_magenta(rgb):
-    r, g, b = [rgb[..., i].astype(np.float32) for i in range(3)]
-    # cuánto "magenta" hay: R y B altos, G bajo
-    m = np.minimum(r, b) - g
-    a = np.clip(1 - (m - 60) / 110, 0, 1)          # 60→opaco, 170→transparente
-    # quitar el tinte magenta del borde
-    lim = g + (np.minimum(r, b) - g) * (1 - a) * 0  # placeholder
-    r2 = np.where(a < 1, np.minimum(r, g + (r - g) * a), r)
-    b2 = np.where(a < 1, np.minimum(b, g + (b - g) * a), b)
-    out = np.dstack([r2, g, b2, a * 255]).clip(0, 255).astype(np.uint8)
-    return out
+    """Separa cada píxel en (color del dibujo, alfa) suponiendo mezcla lineal con magenta #FF00FF."""
+    p = rgb.astype(np.float32)
+    r, g, b = p[..., 0], p[..., 1], p[..., 2]
+    m = np.minimum(r, b) - g                       # cantidad de magenta mezclada
+    a = np.clip(1 - (m - 18) / 215, 0, 1)
+    a[a < 0.08] = 0
+    K = np.array([255, 0, 255], np.float32)
+    c = (p - (1 - a)[..., None] * K) / np.maximum(a, 1e-3)[..., None]
+    return np.dstack([c.clip(0, 255), a * 255]).astype(np.uint8)
 
 def tramos(mask1d, minimo, hueco):
     """tramos ocupados de un perfil 1D, uniendo huecos pequeños"""
